@@ -1,0 +1,64 @@
+{
+  "facts": [
+    {
+      "fact_id": "F1",
+      "kind": "fact",
+      "field": "included",
+      "scope": "Bench Check",
+      "value": "a brake inspection",
+      "source_id": "bell.html",
+      "quote": "Includes a brake inspection.",
+      "limits": [
+        "Parts and repairs are extra."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F2",
+      "kind": "fact",
+      "field": "extras",
+      "scope": "Bench Check",
+      "value": "Parts and repairs are extra",
+      "source_id": "bell.html",
+      "quote": "Parts and repairs are extra.",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F3",
+      "kind": "fact",
+      "field": "booking",
+      "scope": "Bench Check",
+      "value": "Tuesday mornings by appointment at the Delft workshop",
+      "source_id": "bell.html",
+      "quote": "Tuesday mornings by appointment at the Delft workshop.",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    }
+  ],
+  "corrections": [],
+  "excluded_claims": [
+    {
+      "claim": "Same-day fix with a Bench Check",
+      "reason": "The order states: No promise of a same-day fix."
+    },
+    {
+      "claim": "Book our full overhaul for same-day repairs on selected models.",
+      "reason": "Applies to the full overhaul, a different service outside the Bench Check scope."
+    },
+    {
+      "claim": "Customer testimonial or review",
+      "reason": "The order states that there is no testimonial to use."
+    },
+    {
+      "claim": "Any brake performance or safety result implied by showing the mechanic inspecting a brake lever",
+      "reason": "This is a request to depict an action, not proof of a performance claim."
+    }
+  ]
+}

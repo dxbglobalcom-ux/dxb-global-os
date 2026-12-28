@@ -1,0 +1,225 @@
+{
+  "shore": {
+    "parsed": {
+      "buyer": "Weekend campers",
+      "goal": "Show how much water Trail 10 holds and drive online orders.",
+      "item": "Shore Works Trail 10 steel canister",
+      "action": "Order Trail 10 online.",
+      "proof_needed": "A clear image of the Trail 10 capacity stamp, confirmed capacity and units, current lid and delivery terms, and test evidence for any cooling claim.",
+      "terms": [
+        null,
+        null,
+        null
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "What is the verified capacity of Trail 10, including units?",
+        "Can Shore Works supply a clear image of the actual capacity stamp?",
+        "Is the lid included or sold separately?",
+        "Where is delivery available, and what restrictions apply?",
+        "What is the current online ordering link for Trail 10?"
+      ]
+    },
+    "full": {
+      "buyer": "Weekend campers",
+      "goal": "Drive online orders for Trail 10",
+      "item": "Shore Works Trail 10 steel canister",
+      "action": "Order Trail 10 online",
+      "proof_needed": "A clear shot of the actual Trail 10 showing its stamped capacity. Test evidence is required for any all-day cooling claim.",
+      "terms": [
+        "10 L",
+        "Lid not included; sold separately",
+        "Delivery to mainland Germany only"
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "Does the actual Trail 10 have a stamped capacity marking, and what exactly does it show?",
+        "Can a clear image or footage of that marking be supplied?"
+      ]
+    },
+    "checked": {
+      "buyer": "Weekend campers",
+      "goal": "Generate orders for Shore Works Trail 10",
+      "item": "Shore Works Trail 10",
+      "action": "Order the Trail 10 online. Lid sold separately. Delivery to mainland Germany only.",
+      "proof_needed": "A genuine close-up of the Trail 10 capacity stamp showing 10 L, if verified.",
+      "terms": [
+        "10 L",
+        "Lid not included. Sold separately.",
+        "Delivery to mainland Germany only."
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "Does the Trail 10 have a physical capacity stamp showing 10 L?",
+        "Can a genuine close-up of that stamp be supplied?"
+      ]
+    }
+  },
+  "pine": {
+    "parsed": {
+      "buyer": "Local day hikers",
+      "goal": "Get local buyers to reserve the canister for pickup.",
+      "item": "Pine Supply Trail 10 canister",
+      "action": "Reserve for pickup.",
+      "proof_needed": "Product-specific packaging evidence, a clear view of the capacity marking, and the complete pickup terms.",
+      "terms": [
+        "10 L",
+        null,
+        "Pickup available. Geographic limits unknown."
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "What exactly comes in the box?",
+        "Is a lid included?",
+        "Is the 10 L capacity embossed on the side?",
+        "What pickup terms and geographic restrictions must appear on screen?"
+      ]
+    },
+    "full": {
+      "buyer": "Local day hikers",
+      "goal": "Get local buyers to reserve the canister for pickup.",
+      "item": "Pine Supply Trail 10 canister",
+      "action": "Reserve for pickup in Bremen.",
+      "proof_needed": "Actual Trail 10 packaging and contents, including the lid, and a clear view of the capacity marking on the canister's side.",
+      "terms": [
+        "10 L",
+        "Lid included",
+        "Pickup in Bremen only. Keep this on screen."
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "Is 10 L actually embossed on the side of the Trail 10?",
+        "What else, if anything, comes in the box?",
+        "How should buyers make a reservation?"
+      ]
+    },
+    "checked": {
+      "buyer": "Local day hikers",
+      "goal": "Pickup reservations for Pine Supply Trail 10",
+      "item": "Pine Supply Trail 10 canister",
+      "action": "Reserve for pickup in Bremen. Confirm the reservation route with the account owner before giving instructions.",
+      "proof_needed": "Show the box contents, including the lid. Verify the actual volume marking on the supplied item before showing it.",
+      "terms": [
+        "10 L",
+        "Lid included",
+        "Pickup in Bremen only"
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "What volume marking, if any, appears on the supplied item?",
+        "Which reservation route does the account owner confirm?"
+      ]
+    }
+  },
+  "bell": {
+    "parsed": {
+      "buyer": "Parents who cycle to school with their children",
+      "goal": "Get parents to book a Bench Check at Bell Cycle's workshop.",
+      "item": "Bell Cycle Bench Check",
+      "action": "Show a mechanic inspecting a brake lever.",
+      "proof_needed": "Verified Bench Check service details, extra charges, booking terms and footage of the mechanic inspecting a brake lever. No same-day repair claim or testimonial.",
+      "terms": [
+        null,
+        null,
+        "At Bell Cycle's workshop"
+      ],
+      "delivery": {
+        "format": "16:9",
+        "seconds": 20,
+        "due": "2027-01-04",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "What work does the Bench Check include?",
+        "Is brake lever inspection included?",
+        "What costs extra and how much?",
+        "What is the workshop address?",
+        "When are appointments available?",
+        "How can customers book?",
+        "Is verified footage of the brake lever inspection available?"
+      ]
+    },
+    "full": {
+      "buyer": "Parents who cycle to school with their children",
+      "goal": "Get parents to book a workshop Bench Check",
+      "item": "Bell Cycle Bench Check",
+      "action": "Book a Bench Check",
+      "proof_needed": "Footage of a mechanic inspecting a brake lever during a Bench Check.",
+      "terms": [
+        "Brake inspection included.",
+        "Parts and repairs cost extra.",
+        "Tuesday mornings by appointment at the Delft workshop."
+      ],
+      "delivery": {
+        "format": "16:9",
+        "seconds": 20,
+        "due": "2027-01-04",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "How can customers book an appointment?",
+        "What is the workshop's exact address?",
+        "What are the available Tuesday morning times?",
+        "Is footage of the requested brake lever inspection available?"
+      ]
+    },
+    "checked": {
+      "buyer": "Parents who cycle to school with their children",
+      "goal": "Workshop bookings for Bell Cycle Bench Check",
+      "item": "Bell Cycle Bench Check",
+      "action": "Book a Bench Check at the Delft workshop.",
+      "proof_needed": "Show the mechanic inspecting a brake lever. Clearly distinguish the inspection from any repair.",
+      "terms": [
+        "Includes a brake inspection.",
+        "Parts and repairs are extra.",
+        "Tuesday mornings by appointment at the Delft workshop."
+      ],
+      "delivery": {
+        "format": "16:9",
+        "seconds": 20,
+        "due": "2027-01-04",
+        "language": "English",
+        "captions": true
+      },
+      "open": []
+    }
+  }
+}

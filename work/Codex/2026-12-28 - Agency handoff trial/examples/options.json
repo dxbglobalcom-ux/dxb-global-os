@@ -1,0 +1,17 @@
+{
+  "shore": {
+    "a": ["capacity","25 L"], "b": ["lid","Lid sold separately"], "c": ["discount","20% off"],
+    "d": ["capacity","10 L"], "e": ["fulfilment","Delivery to mainland Germany only"],
+    "f": ["performance","stays cool all day"], "g": ["fulfilment","Delivery to mainland Germany and islands"]
+  },
+  "pine": {
+    "k": ["capacity","10 L"], "l": ["lid","Lid included"], "m": ["capacity","12 L"],
+    "n": ["fulfilment","Delivery to Bremen"], "o": ["fulfilment","Pickup in Bremen only"],
+    "p": ["lid","Lid sold separately"]
+  },
+  "bell": {
+    "s": ["included","same-day repairs"], "t": ["booking","Tuesday mornings by appointment at the Delft workshop"],
+    "u": ["included","a brake inspection"], "v": ["extras","Parts and repairs are extra"],
+    "w": ["booking","Tuesday mornings"], "x": ["included","a same-day fix"]
+  }
+}

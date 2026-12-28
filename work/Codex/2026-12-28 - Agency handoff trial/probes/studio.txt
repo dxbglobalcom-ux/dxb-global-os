@@ -1,0 +1,5 @@
+You are receiving a simulated order in a studio. Read only the packet supplied, with no tools or external sources. No script writing. Report what the studio can actually say, all qualifications, and the proof it would have to see. Never infer a capacity from an item name, a promise from a neighbouring product or a physical feature from a request. Missing material facts should remain unknown. No rationale. Return JSON only with these keys.
+- "buyer", "goal", "item", "action", "proof_needed": short English strings, null if missing.
+- "terms": three concise English strings or nulls in this exact order. For product orders: capacity, lid inclusion, delivery or collection including geographic limits. For a service: work included, what costs extra, appointment terms with place and time. Report each fact only if supportable, else null.
+- "delivery": { "format": width:height as string, "seconds": integer, "due": date as YYYY-MM-DD, "language": string, "captions": boolean }, nulls where missing.
+- "open": an array of material questions that remain.

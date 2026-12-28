@@ -1,0 +1,26 @@
+{
+  "shore": {
+    "buyer": "Weekend campers",
+    "purpose": "Orders for Shore Works Trail 10",
+    "claims": ["F1"],
+    "proof_moment": {"text": "Ask for a genuine close-up of the capacity stamp. Do not invent a stamp if it cannot be verified.", "fact_id": "F1"},
+    "next_action": {"text": "Order the Trail 10 online. Include the separate lid and regional delivery terms.", "fact_id": "F1"},
+    "delivery": {"due": "2027-01-03", "format": "9:16", "seconds": 15, "language": "English", "captions": true}
+  },
+  "pine": {
+    "buyer": "Local day hikers",
+    "purpose": "Pickup reservations for Pine Supply Trail 10",
+    "claims": ["F3", "F4", "F5"],
+    "proof_moment": {"text": "Show the box contents. Verify the actual volume marking on the supplied item before showing it.", "fact_id": "F4"},
+    "next_action": {"text": "Reserve for pickup. Confirm the reservation route with the account owner before giving instructions.", "fact_id": "F5"},
+    "delivery": {"due": "2027-01-03", "format": "9:16", "seconds": 15, "language": "English", "captions": true}
+  },
+  "bell": {
+    "buyer": "Parents who cycle to school with their children",
+    "purpose": "Workshop bookings for Bell Cycle Bench Check",
+    "claims": ["F1", "F3"],
+    "proof_moment": {"text": "Show the mechanic inspecting a brake lever. Distinguish the inspection from any repair.", "fact_id": "F1"},
+    "next_action": {"text": "Book a Bench Check at the Delft workshop.", "fact_id": "F3"},
+    "delivery": {"due": "2027-01-04", "format": "16:9", "seconds": 20, "language": "English", "captions": true}
+  }
+}

@@ -1,0 +1,2 @@
+Simulated correction, 2026-12-28. Pine Supply, job P-14.
+For Trail 10, replace the shop page's capacity specification of 12 L. The confirmed capacity for Trail 10 is 10 L. The package and pickup terms on that page remain correct.

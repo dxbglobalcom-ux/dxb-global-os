@@ -1,0 +1,17 @@
+{
+  "shore": {
+    "job_id": "S-14", "item": "Trail 10",
+    "required": ["capacity", "lid", "fulfilment"],
+    "source_files": ["shore.txt", "shore.html"]
+  },
+  "pine": {
+    "job_id": "P-14", "item": "Trail 10",
+    "required": ["capacity", "lid", "fulfilment"],
+    "source_files": ["pine.txt", "pine.html", "pine-update.txt"]
+  },
+  "bell": {
+    "job_id": "B-14", "item": "Bench Check",
+    "required": ["included", "extras", "booking"],
+    "source_files": ["bell.txt", "bell.html"]
+  }
+}

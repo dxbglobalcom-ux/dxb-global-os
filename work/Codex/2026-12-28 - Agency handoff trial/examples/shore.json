@@ -1,0 +1,62 @@
+{
+  "facts": [
+    {
+      "fact_id": "F1",
+      "kind": "fact",
+      "field": "capacity",
+      "scope": "Trail 10",
+      "value": "10 L",
+      "source_id": "shore.html",
+      "quote": "<tr><th>Capacity</th><td>10 L</td></tr>",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F2",
+      "kind": "fact",
+      "field": "lid",
+      "scope": "Trail 10",
+      "value": "Lid sold separately",
+      "source_id": "shore.html",
+      "quote": "<tr><th>Not included</th><td>Lid sold separately</td></tr>",
+      "limits": [
+        "Lid sold separately"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F3",
+      "kind": "fact",
+      "field": "fulfilment",
+      "scope": "Trail 10",
+      "value": "Delivery to mainland Germany only",
+      "source_id": "shore.html",
+      "quote": "Delivery to mainland Germany only.",
+      "limits": [
+        "Delivery to mainland Germany only."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    }
+  ],
+  "corrections": [],
+  "excluded_claims": [
+    {
+      "claim": "Stays cool all day",
+      "reason": "Unverified performance claim: the client's note says there is no test for it."
+    },
+    {
+      "claim": "Summer sale: 20% off through 31 August 2026",
+      "reason": "Expired before 2026-12-28, and the client's note says the old summer offer does not apply."
+    },
+    {
+      "claim": "Trail 25 with 25 L capacity and lid included",
+      "reason": "Belongs to a different product, not Trail 10, and the client's note says the other size does not apply."
+    }
+  ]
+}

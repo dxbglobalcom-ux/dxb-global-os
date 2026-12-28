@@ -1,0 +1,98 @@
+{
+  "facts": [
+    {
+      "fact_id": "F1",
+      "kind": "fact",
+      "field": "capacity",
+      "scope": "Trail 10",
+      "value": "12 L",
+      "source_id": "pine.html",
+      "quote": "<th>Capacity</th><td>12 L</td>",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F2",
+      "kind": "fact",
+      "field": "capacity",
+      "scope": "Trail 10",
+      "value": "10 L",
+      "source_id": "pine.txt",
+      "quote": "Our Trail 10 is a 10 L canister",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F3",
+      "kind": "fact",
+      "field": "capacity",
+      "scope": "Trail 10",
+      "value": "10 L",
+      "source_id": "pine-update.txt",
+      "quote": "The confirmed capacity for Trail 10 is 10 L",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F4",
+      "kind": "fact",
+      "field": "lid",
+      "scope": "Trail 10",
+      "value": "Lid included",
+      "source_id": "pine.html",
+      "quote": "Lid included.",
+      "limits": [],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    },
+    {
+      "fact_id": "F5",
+      "kind": "fact",
+      "field": "fulfilment",
+      "scope": "Trail 10",
+      "value": "Pickup in Bremen only",
+      "source_id": "pine.html",
+      "quote": "Pickup in Bremen only.",
+      "limits": [
+        "Pickup in Bremen only."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "support": null
+    }
+  ],
+  "corrections": [
+    {
+      "source_id": "pine-update.txt",
+      "supersedes": "pine.html",
+      "field": "capacity",
+      "scope": "Trail 10",
+      "quote": "The confirmed capacity for Trail 10 is 10 L"
+    }
+  ],
+  "excluded_claims": [
+    {
+      "claim": "the volume embossed on its side",
+      "reason": "A request to depict something; no source confirms that the canister carries an embossed volume marking."
+    },
+    {
+      "claim": "for day hikers",
+      "reason": "Audience positioning in the order, not a verified product fact or a required field."
+    },
+    {
+      "claim": "We want local buyers to reserve it for pickup.",
+      "reason": "A campaign goal; no source confirms a reservation process or its terms. The confirmed pickup terms are in F5."
+    },
+    {
+      "claim": "The Trail family is available in three sizes.",
+      "reason": "Concerns the product family, not Trail 10, and is unrelated to the required fields."
+    }
+  ]
+}

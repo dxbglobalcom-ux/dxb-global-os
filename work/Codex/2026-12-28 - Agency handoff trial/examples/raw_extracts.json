@@ -1,0 +1,31 @@
+{
+  "bell": {
+    "bullets": [
+      "Book our full overhaul for same-day repairs on selected models."
+    ],
+    "images": [],
+    "specs": {},
+    "title": "Bell Cycle / Bench Check",
+    "url": "https://bell.example/"
+  },
+  "pine": {
+    "bullets": [
+      "The Trail family is available in three sizes."
+    ],
+    "images": [],
+    "specs": {},
+    "title": "Pine Supply / Trail 10",
+    "url": "https://pine.example/"
+  },
+  "shore": {
+    "bullets": [
+      "A steel canister for weekend camps.",
+      "Summer sale: 20% off through 31 August 2026.",
+      "Customers also bought: Trail 25 with 25 L capacity and lid included."
+    ],
+    "images": [],
+    "specs": {},
+    "title": "Shore Works / Trail 10",
+    "url": "https://shore.example/"
+  }
+}

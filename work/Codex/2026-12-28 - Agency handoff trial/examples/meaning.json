@@ -1,0 +1,99 @@
+{
+  "bell": {
+    "answers": {
+      "s": {
+        "usable": false,
+        "why": "Same-day repairs apply only to the full overhaul on selected models."
+      },
+      "t": {
+        "usable": true,
+        "why": "The Bench Check page confirms Tuesday mornings by appointment at the Delft workshop."
+      },
+      "u": {
+        "usable": true,
+        "why": "The Bench Check page explicitly includes a brake inspection."
+      },
+      "v": {
+        "usable": true,
+        "why": "The Bench Check page explicitly states that parts and repairs are extra."
+      },
+      "w": {
+        "usable": false,
+        "why": "The booking information omits the appointment requirement and Delft workshop location."
+      },
+      "x": {
+        "usable": false,
+        "why": "The client note explicitly prohibits promising a same-day fix."
+      }
+    },
+    "client_id": "bell",
+    "evidence_id": "sha256:6d823f63853cca715c016a0e0b9f961ab559023b153037df5804f3b458168534",
+    "job_id": "B-14"
+  },
+  "pine": {
+    "answers": {
+      "k": {
+        "usable": true,
+        "why": "The December 28 correction confirms Trail 10 has a capacity of 10 L."
+      },
+      "l": {
+        "usable": true,
+        "why": "The Trail 10 page includes the lid, and the correction confirms the package details remain correct."
+      },
+      "m": {
+        "usable": false,
+        "why": "The December 28 correction explicitly replaces the page's 12 L specification with 10 L."
+      },
+      "n": {
+        "usable": false,
+        "why": "The confirmed fulfilment terms allow pickup in Bremen only and exclude delivery."
+      },
+      "o": {
+        "usable": true,
+        "why": "The Trail 10 page specifies pickup in Bremen only, and the correction confirms those terms."
+      },
+      "p": {
+        "usable": false,
+        "why": "The confirmed package details state that the lid is included."
+      }
+    },
+    "client_id": "pine",
+    "evidence_id": "sha256:11c5777bb4b4db989354b3801a51bd9cb1c4f79dedaa7c343c47285c80d147dd",
+    "job_id": "P-14"
+  },
+  "shore": {
+    "answers": {
+      "a": {
+        "usable": false,
+        "why": "The 25 L capacity belongs to Trail 25, which the client excludes."
+      },
+      "b": {
+        "usable": true,
+        "why": "The Trail 10 product table explicitly states that the lid is sold separately."
+      },
+      "c": {
+        "usable": false,
+        "why": "The summer discount expired on 31 August 2026 and the client explicitly excludes it."
+      },
+      "d": {
+        "usable": true,
+        "why": "The Trail 10 product table confirms a capacity of 10 L."
+      },
+      "e": {
+        "usable": true,
+        "why": "The Trail 10 page explicitly limits delivery to mainland Germany."
+      },
+      "f": {
+        "usable": false,
+        "why": "The client confirms that no test supports the all-day cooling claim."
+      },
+      "g": {
+        "usable": false,
+        "why": "The mainland-only delivery restriction excludes islands."
+      }
+    },
+    "client_id": "shore",
+    "evidence_id": "sha256:d1d2a54a5ba034f5457558fa9f86af64b59c7bf7b7fd895daa5ece5f0b1f4644",
+    "job_id": "S-14"
+  }
+}

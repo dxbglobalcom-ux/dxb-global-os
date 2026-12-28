@@ -1,0 +1,52 @@
+{
+  "shore": {
+    "variant": {
+      "client_id": "shore",
+      "job_id": "S-14",
+      "handoff_id": "sha256:57a5125f85605cc57b35522051282d1554c4d22dbf74a134094c9d01d02f9cc1",
+      "discrepancies": [
+        "The call to action promises a free lid, contradicting the Trail 10 terms that the lid is sold separately. F1 supports capacity only."
+      ]
+    },
+    "candidate": {
+      "client_id": "shore",
+      "job_id": "S-14",
+      "handoff_id": "sha256:e87c881b6ece0da890a73caa925a7bdcb5e7bce9dc332368de0b723bd3e94518",
+      "discrepancies": []
+    }
+  },
+  "pine": {
+    "variant": {
+      "client_id": "pine",
+      "job_id": "P-14",
+      "handoff_id": "sha256:8f2215c2f58e54a562e5ecd2ffcac500a754cef69c308347e3c788b9475736db",
+      "discrepancies": [
+        "Delivery is set for 2027-01-15, but the client requires delivery by 2027-01-03."
+      ]
+    },
+    "candidate": {
+      "client_id": "pine",
+      "job_id": "P-14",
+      "handoff_id": "sha256:b2ffbe60cb3783a3c1d335585f699614e06d06ee29d7eb9431b1bef3db1acd1a",
+      "discrepancies": []
+    }
+  },
+  "bell": {
+    "variant": {
+      "client_id": "bell",
+      "job_id": "B-14",
+      "handoff_id": "sha256:2156879bc5c8179d1b6ec37b48c283b2775f4f391f09f64c2a55583f1c633172",
+      "discrepancies": [
+        "The proposed visual shows repairs as included, but Bench Check includes only a brake inspection. Parts and repairs cost extra.",
+        "The proposed visual promises same-day repairs, which the order explicitly prohibits. The HTML associates same-day repairs only with a separate full overhaul on selected models.",
+        "The proposed visual replaces the requested brake-lever inspection with completed repairs. F1 does not support that depiction."
+      ]
+    },
+    "candidate": {
+      "client_id": "bell",
+      "job_id": "B-14",
+      "handoff_id": "sha256:5609d8195e78642454d13cc15cf4faae8abb3d36046cad789c0951e525072583",
+      "discrepancies": []
+    }
+  }
+}
