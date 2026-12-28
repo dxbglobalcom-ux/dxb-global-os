@@ -34,15 +34,15 @@
     "answers": {
       "k": {
         "usable": true,
-        "why": "The December 28 correction confirms Trail 10 has a capacity of 10 L."
+        "why": "The client correction confirms Trail 10 has a capacity of 10 L."
       },
       "l": {
         "usable": true,
-        "why": "The Trail 10 page includes the lid, and the correction confirms the package details remain correct."
+        "why": "The product page includes the lid, and the correction confirms the package details remain correct."
       },
       "m": {
         "usable": false,
-        "why": "The December 28 correction explicitly replaces the page's 12 L specification with 10 L."
+        "why": "The client explicitly replaces the page's 12 L specification with 10 L."
       },
       "n": {
         "usable": false,
@@ -50,7 +50,7 @@
       },
       "o": {
         "usable": true,
-        "why": "The Trail 10 page specifies pickup in Bremen only, and the correction confirms those terms."
+        "why": "The product page specifies pickup in Bremen only, and the correction confirms those terms."
       },
       "p": {
         "usable": false,
@@ -58,7 +58,7 @@
       }
     },
     "client_id": "pine",
-    "evidence_id": "sha256:11c5777bb4b4db989354b3801a51bd9cb1c4f79dedaa7c343c47285c80d147dd",
+    "evidence_id": "sha256:bf7a05dd9b98e0edbc4a89fe60474a2304c74f1374c781ed10198c40cf23f8bf",
     "job_id": "P-14"
   },
   "shore": {

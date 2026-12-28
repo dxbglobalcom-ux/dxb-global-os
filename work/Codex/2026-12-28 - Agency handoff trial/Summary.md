@@ -16,11 +16,13 @@ One customer desk and one account owner receive any real request. One existing j
 
 ## What the trial showed
 
-The full source documents and the checked studio packet each conveyed all nine essential terms. The product-page extract plus the client notes conveyed one completely. A separate reader caught three planted contradictions. The media exercise preserved four distinct notes per client, counted one round per batch and held comments from another file. These are small, controlled tests. The evidence and comparison are in [Evidence.md](Evidence.md).
+The full source documents and the checked studio packet each conveyed all nine product and service terms. The first handoff still lost a request to display one of them on screen. The [independent review](../../jobs/20261228-agency-handoff/SOL.md) found this and a stale history problem. Both now have failing examples and successful repeats. The product-page extract plus the client notes conveyed one completely. Separate readers caught three planted contradictions. The media exercise preserved four distinct notes per client, counted one round per batch and held comments from another file. These are small, controlled tests. The evidence and comparison are in [Evidence.md](Evidence.md).
 
-**Practical use for the agency.** Keep original client material with the existing job. AdProducer's extractor can help locate details. Give the studio the exact supported claims and the terms that still apply even if none was chosen for the headline. A change to the client's evidence or the proposed wording needs a new check against the whole order. For example, Shore and Pine both sell Trail 10. Only Pine includes a lid. The studio can show the contents of Pine's box once it has actual product evidence. A request to show a capacity mark is not proof that the mark exists.
+**Practical use for the agency.** Keep original client material with the existing job. AdProducer's extractor can help locate details. Give the studio the exact supported claims and the terms that still apply even if none was chosen for the headline. A change to the client's evidence or the proposed wording needs a new check against the whole order. For example, Shore and Pine both sell Trail 10. Only Pine includes a lid. Its local pickup terms must appear on screen. The studio can show the contents of Pine's box once it has actual product evidence. A request to show a capacity mark is not proof that the mark exists.
 
 For the edit, keep all individual notes with the version and the file actually seen. Export the timed subset to the editor. A general note and two same-frame notes remain individually visible in CSV even when the editor displays one marker. The returned comparison locates the frames for inspection, not a customer's verdict.
+
+The final replay ran 23 source tests, 23 studio tests and 12 revision tests. It used the real local extractor and export functions. FreeFrame’s own 21 export tests ran separately. No account or payment was needed.
 
 ## Reproduce the experiment
 

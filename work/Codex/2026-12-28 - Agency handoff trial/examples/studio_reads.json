@@ -145,6 +145,30 @@
         "What volume marking, if any, appears on the supplied item?",
         "Which reservation route does the account owner confirm?"
       ]
+    },
+    "checked_repeat": {
+      "buyer": "Local day hikers",
+      "goal": "Pickup reservations for Pine Supply Trail 10",
+      "item": "Pine Supply Trail 10 canister",
+      "action": "Reserve for pickup. Confirm the reservation route with the account owner before giving instructions.",
+      "proof_needed": "Show the box contents, including the lid. Verify the actual volume marking on the supplied item before showing it.",
+      "terms": [
+        "10 L",
+        "Lid included",
+        "Pickup in Bremen only. Keep collection terms on screen."
+      ],
+      "delivery": {
+        "format": "9:16",
+        "seconds": 15,
+        "due": "2027-01-03",
+        "language": "English",
+        "captions": true
+      },
+      "open": [
+        "What reservation route does the account owner confirm?",
+        "What volume marking, if any, appears on the supplied item?",
+        "Can the supplied box contents be visually verified?"
+      ]
     }
   },
   "bell": {

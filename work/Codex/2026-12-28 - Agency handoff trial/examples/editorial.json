@@ -19,16 +19,24 @@
     "variant": {
       "client_id": "pine",
       "job_id": "P-14",
-      "handoff_id": "sha256:8f2215c2f58e54a562e5ecd2ffcac500a754cef69c308347e3c788b9475736db",
+      "handoff_id": "sha256:d244b999e26787c5e6039fd324d1dc4cb81fce3f79504e3b83674dfcc457e254",
       "discrepancies": [
-        "Delivery is set for 2027-01-15, but the client requires delivery by 2027-01-03."
+        "Delivery is set for 2027-01-15, but the customer requested delivery by 2027-01-03."
       ]
     },
     "candidate": {
       "client_id": "pine",
       "job_id": "P-14",
-      "handoff_id": "sha256:b2ffbe60cb3783a3c1d335585f699614e06d06ee29d7eb9431b1bef3db1acd1a",
+      "handoff_id": "sha256:60fecc17b50da430747595ec3bf9f7f0198b6b3392e71ad87b4d32b15d7010d7",
       "discrepancies": []
+    },
+    "omission": {
+      "client_id": "pine",
+      "job_id": "P-14",
+      "handoff_id": "sha256:949b9a8baf7227c7585a57919489c42314fce06d094ba2a7ea14cc31f10d3e5a",
+      "discrepancies": [
+        "The direction omits the customer's explicit instruction to keep “Pickup in Bremen only” on screen."
+      ]
     }
   },
   "bell": {

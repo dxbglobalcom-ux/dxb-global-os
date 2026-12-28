@@ -16,11 +16,15 @@ def note(key="N1", start=50, end=74, **changes):
                 text="Hold the price longer", start_frame=start, end_frame=end) | changes
 
 
+def retained_note(raw, batch_id):
+    return dict(raw, batch_id=batch_id, handoff_id=ORDER["handoff_id"])
+
+
 def review(*accepted, current="C1", batch_id="B1", rounds=None):
     cuts = [dict(cut_id="C1", sha256=A, frame_count=100, fps=[25, 1]),
             dict(cut_id="C2", sha256=B, frame_count=120, fps=[30000, 1001])]
     return dict(**ORDER, current_cut_id=current, cuts=cuts,
-                seen={n["comment_id"]: dict(n, batch_id=batch_id) for n in accepted},
+                seen={n["comment_id"]: retained_note(n, batch_id) for n in accepted},
                 revisions=rounds if rounds is not None else ([["C1", batch_id]] if accepted else []))
 
 
@@ -73,7 +77,7 @@ class ReviewTests(unittest.TestCase):
                            [("Z", "duplicate"), ("old", "stale_cut")], second)
         g = note("H", 118, 119, cut_id="C2", cut_sha256=B)
         third = deepcopy(second)
-        third["seen"]["H"] = dict(g, batch_id="B2")
+        third["seen"]["H"] = retained_note(g, "B2")
         third["revisions"].append(["C2", "B2"])
         self.route(state, batch(g, key="B2"), [(g, "range")], [], third)
 
@@ -82,7 +86,7 @@ class ReviewTests(unittest.TestCase):
         first = review(original)
         state = self.route(first, batch(original, key="B2"), [], [("N1", "duplicate")], first)
         second = deepcopy(first)
-        second["seen"]["N2"] = dict(fresh, batch_id="B2")
+        second["seen"]["N2"] = retained_note(fresh, "B2")
         second["revisions"].append(["C1", "B2"])
         self.route(state, batch(original, fresh, key="B2"), [(fresh, "range")],
                    [("N1", "duplicate")], second)
@@ -179,6 +183,17 @@ class ReviewTests(unittest.TestCase):
             for function, request in [(route_comments, batch(note("X"))), (bind_correction, fix(item()))]:
                 self.malformed(function, state | change, request)
 
+    def test_populated_review_cannot_move_to_another_handoff(self):
+        original = note()
+        state = self.route(review(), batch(original), [(original, "range")], [], review(original))
+        copied = deepcopy(state)
+        new_id = OTHER["handoff_id"]
+        copied["handoff_id"] = new_id
+        self.assertEqual(copied["seen"]["N1"]["handoff_id"], ORDER["handoff_id"])
+        self.malformed(route_comments, copied, dict(batch(original, note("X"), key="B2"),
+                                                    handoff_id=new_id))
+        self.malformed(bind_correction, copied, dict(fix(item()), handoff_id=new_id))
+
     def test_damaged_rounds_for_both_calls(self):
         state = review(note())
         invalid = {
@@ -186,7 +201,9 @@ class ReviewTests(unittest.TestCase):
             "orphan": dict(revisions=[["C1", "B1"], ["C1", "B2"]]),
             "substituted same-cut batch": dict(revisions=[["C1", "B2"]]),
             "repeated": dict(revisions=[["C1", "B1"], ["C1", "B1"]]),
-            "missing seen batch_id": dict(seen={"N1": note()}),
+            "missing seen batch_id": dict(seen={"N1": note(handoff_id=ORDER["handoff_id"])}),
+            "missing seen handoff_id": dict(seen={"N1": note(batch_id="B1")}),
+            "missing both retained ids": dict(seen={"N1": note()}),
         }
         for case, change in invalid.items():
             with self.subTest(case=case):
@@ -204,7 +221,8 @@ class ReviewTests(unittest.TestCase):
         unsigned = note()
         del unsigned["cut_sha256"]
         for bad in [unsigned, note(" "), note(start=True), note(end=74.0), note(start="50"),
-                    note(text=""), note(extra=True), note(batch_id="B1")]:
+                    note(text=""), note(extra=True), note(batch_id="B1"),
+                    note(handoff_id=ORDER["handoff_id"])]:
             self.malformed(route_comments, review(), batch(bad))
         for items in [[], [item(), item()], [item() | {"extra": 0}]]:
             self.malformed(bind_correction, review(note()), fix(*items))

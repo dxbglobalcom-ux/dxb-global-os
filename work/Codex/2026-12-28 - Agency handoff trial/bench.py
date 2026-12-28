@@ -103,6 +103,8 @@ def require_unique(keys, path):
 
 EVIDENCE = record(
     job=record(
+        dict(on_screen=list_of(
+            record(field=text, scope=text, source_id=text, quote=text), allow_empty=False)),
         client_id=text, job_id=text, as_of=iso_date, scopes=scope_markers,
         required=list_of(record(field=text, scope=text), allow_empty=False)),
     sources=list_of(record(
@@ -140,7 +142,7 @@ COMMENT_FIELDS = dict(
     author=text, text=text, start_frame=optional(integer), end_frame=optional(integer),
 )
 COMMENT = record(**COMMENT_FIELDS)
-COUNTED_COMMENT = record(**COMMENT_FIELDS, batch_id=text)
+COUNTED_COMMENT = record(**COMMENT_FIELDS, batch_id=text, handoff_id=text)
 
 
 def comments_by_id(value, path):
@@ -181,6 +183,22 @@ def validate_evidence(evidence):
         start, end = fact["valid_from"], fact["valid_to"]
         require(start is None or end is None or start <= end,
                 f"fact {fact['fact_id']} ends before it starts")
+    validate_on_screen(job, evidence["sources"])
+
+
+def validate_on_screen(job, sources):
+    """Each instruction must quote the client's own note about a different required pair."""
+    instructions = job.get("on_screen", [])
+    require_unique([topic(item) for item in instructions], "job.on_screen field and scope")
+    required = {topic(pair) for pair in job["required"]}
+    notes = {source["source_id"]: source["text"] for source in sources
+             if source["kind"] == "note" and source["client_id"] == job["client_id"]
+             and source["captured_on"] <= job["as_of"]}
+    for index, item in enumerate(instructions):
+        path = f"job.on_screen[{index}]"
+        require(topic(item) in required, f"{path} is not about a required field and scope")
+        require(item["source_id"] in notes, f"{path} does not cite a current note of this client")
+        require(contains(notes[item["source_id"]], item["quote"]), f"{path} quote is not in its note")
 
 
 def validate_choice(choice):
@@ -196,9 +214,9 @@ def validate_review(review):
     require(review["current_cut_id"] in cuts, "review.current_cut_id is not in cuts")
     for comment in review["seen"].values():
         cut = cuts.get(comment["cut_id"])
-        require(cut is not None and not names_other_job(comment, review)
+        require(cut is not None and not names_other_handoff(comment, review)
                 and comment["cut_sha256"] == cut["sha256"] and fits_cut(comment, cut),
-                f"review.seen comment {comment['comment_id']} does not fit this job and its cut")
+                f"review.seen comment {comment['comment_id']} does not fit this handoff and its cut")
     revisions = [tuple(revision) for revision in review["revisions"]]
     require_unique(revisions, "review.revisions")
     counted = {(comment["cut_id"], comment["batch_id"]) for comment in review["seen"].values()}
@@ -449,6 +467,8 @@ def build_handoff(evidence: dict, choice: dict, reading: dict) -> dict:
     if errors:
         return rejection(errors)
 
+    job = evidence["job"]
+    on_screen = {"on_screen": job["on_screen"]} if "on_screen" in job else {}
     handoff = {
         "status": "ready",
         **{key: checked[key] for key in ("client_id", "job_id", "as_of", "evidence_id")},
@@ -456,7 +476,7 @@ def build_handoff(evidence: dict, choice: dict, reading: dict) -> dict:
         "must_respect": must_respect,
         "direction": {key: choice[key]
                       for key in ("buyer", "purpose", "proof_moment", "next_action")},
-        "delivery": choice["delivery"],
+        "delivery": choice["delivery"] | on_screen,
     }
     return deepcopy(handoff | {"handoff_id": fingerprint(handoff)})
 
@@ -518,7 +538,7 @@ def comment_rejection(comment, review, cuts):
     if cut is None:
         return "unknown_cut"
     if earlier is not None:
-        same_content = comment | {"batch_id": earlier["batch_id"]} == earlier
+        same_content = all(earlier[key] == value for key, value in comment.items())
         return "duplicate" if same_content else "changed_content"
     if cut["cut_id"] != review["current_cut_id"] or comment["cut_sha256"] != cut["sha256"]:
         return "stale_cut"
@@ -542,10 +562,9 @@ def route_comments(review: dict, batch: dict) -> dict:
         if reason is not None:
             set_aside.append({"comment_id": comment["comment_id"], "reason": reason})
             continue
-        counted = comment | {"batch_id": batch["batch_id"]}
+        counted = comment | {"batch_id": batch["batch_id"], "handoff_id": review["handoff_id"]}
         review["seen"][comment["comment_id"]] = counted
         rows.append(counted | {
-            "handoff_id": review["handoff_id"],
             "fps": current_cut["fps"],
             "kind": kind_of(comment),
         })

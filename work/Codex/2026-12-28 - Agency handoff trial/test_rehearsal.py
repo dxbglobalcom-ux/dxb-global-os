@@ -17,6 +17,8 @@ def evidence(client):
     order = dict(client_id=client, job_id=case["job_id"], as_of="2026-12-28",
                  scopes={case["item"]: None},
                  required=[dict(field=f, scope=case["item"]) for f in case["required"]])
+    if 'on_screen' in case:
+        order['on_screen'] = case['on_screen']
     sources = []
     for name in case["source_files"]:
         page = name.endswith(".html")
@@ -121,7 +123,12 @@ class StudioTrial(unittest.TestCase):
                                  {tuple(load("options")[client][k]) for k in good})
                 self.assertNotIn("excluded_claims", result)
                 self.assertNotIn("sources", result)
-                self.assertEqual(result["delivery"], load("direction")[client]["delivery"])
+                expected_delivery = load("direction")[client]["delivery"]
+                if client == "pine":
+                    expected_delivery["on_screen"] = [dict(
+                        field="fulfilment", scope="Trail 10", source_id="pine.txt",
+                        quote="Please keep collection terms on screen.")]
+                self.assertEqual(result["delivery"], expected_delivery)
                 self.assertEqual(result["client_id"], client)
 
     def test_similar_clients_and_previous_order_cannot_cross(self):
@@ -149,6 +156,23 @@ def checked_packet(client):
 
 
 class CopyTrial(unittest.TestCase):
+    def test_pine_placement_required_even_with_correct_terms(self):
+        packet = checked_packet("pine")
+        instruction, = packet["delivery"]["on_screen"]
+        self.assertEqual(instruction["quote"], "Please keep collection terms on screen.")
+        self.assertEqual(instruction["field"], "fulfilment")
+        self.assertIn(instruction["quote"], (EXAMPLES / "pine.txt").read_text())
+        reader = load("studio_reads")["pine"]["checked_repeat"]
+        self.assertIn("on screen", reader["terms"][2])
+        self.assertIn("Bremen", reader["terms"][2])
+        omitted = load("editorial")["pine"]["omission"]
+        self.assertTrue(omitted["discrepancies"])
+        self.assertNotEqual(omitted["handoff_id"], packet["handoff_id"])
+        stripped = evidence("pine")
+        del stripped["job"]["on_screen"]
+        result = bench.build_handoff(stripped, choice("pine"), reading("pine"))
+        self.assertIn("stale_evidence", result["errors"])
+
     def test_exact_packet_and_three_planted_contradictions(self):
         for client, review in load("editorial").items():
             with self.subTest(client=client):

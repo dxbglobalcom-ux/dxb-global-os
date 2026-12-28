@@ -71,7 +71,7 @@ class MediaTrial(unittest.TestCase):
                 result[region] = bytes(value + delta for value in result[region])
         return result
 
-    def check_exports(self, rows, notes):
+    def check_exports(self, rows, notes, version):
         spec = export.snap_fps(float(Fraction(*rows[0]["fps"])))
         converted = []
         for row in rows:
@@ -80,21 +80,32 @@ class MediaTrial(unittest.TestCase):
                 row["comment_id"], None, row["author"], "", row["text"],
                 None if start is None else start / spec.fps,
                 None if end is None else (end + 1) / spec.fps,
-                False, datetime(2026, 12, 28), 1))
+                False, datetime(2026, 12, 28), {"C1": 1, "C2": 2}[row["cut_id"]]))
+        self.assertEqual([r.version_number for r in converted], [version] * len(notes))
         markers = export.build_markers(converted, spec)
         last = self.count - 1
         labels = [f"Reviewer: {note['text']}" for note in notes]
-        expected = [(50, 25, " — ".join(labels[:2])), (last, 1, labels[2])]
+        last_time = (str(last / 25), str(self.count / 25))
+        if version == 1:
+            expected = [(50, 25, " — ".join(labels[:2])), (last, 1, labels[2])]
+            times = [("2.0", "3.0"), ("2.0", "2.04"), last_time, ("", "")]
+        else:
+            expected = [(last, 1, labels[0])]
+            times = [last_time]
         self.assertEqual([(m.frames, m.duration_frames, m.text) for m in markers], expected)
-        xml = ElementTree.fromstring(export.to_fcpxml(markers, spec, "C1", self.count))
+        self.assertEqual([m.note for m in markers], [""] * len(expected))
+        xml = ElementTree.fromstring(export.to_fcpxml(markers, spec, rows[0]["cut_id"], self.count))
+        self.assertEqual(xml.find(".//project").get("name"), f"C{version} — comments")
         self.assertEqual([m.attrib for m in xml.iter("marker")],
                          [dict(start=f"{n}/25s", duration=f"{d}/25s", value=t)
                           for n, d, t in expected])
-        records = csv.DictReader(io.StringIO(export.to_csv(converted, spec)))
-        times = [("2.0", "3.0"), ("2.0", "2.04"), (str(last / 25), str(self.count / 25)), ("", "")]
+        records = list(csv.DictReader(io.StringIO(export.to_csv(converted, spec))))
+        self.assertEqual([r["version_number"] for r in records], [str(version)] * len(notes))
         self.assertEqual([(r["comment_id"], r["body"], r["timecode_start_seconds"],
                            r["timecode_end_seconds"]) for r in records],
                          [(n["comment_id"], n["text"], *t) for n, t in zip(notes, times)])
+        if version == 2:
+            self.assertEqual(records[0]["timecode_smpte"], f"00:00:{last // 25:02d}:24")
 
     def test_three_orders(self):
         from bench import bind_correction, route_comments
@@ -141,14 +152,16 @@ class MediaTrial(unittest.TestCase):
                 aside = [dict(comment_id="foreign", reason="identity_mismatch"),
                          dict(comment_id="file", reason="stale_cut")]
                 self.assertEqual(routed["set_aside"], aside)
-                state = dict(review, seen={n["comment_id"]: dict(n, batch_id="B1") for n in notes}, revisions=[["C1", "B1"]])
+                seen = {n["comment_id"]: dict(n, batch_id="B1", handoff_id=packet["handoff_id"])
+                        for n in notes}
+                state = dict(review, seen=seen, revisions=[["C1", "B1"]])
                 self.assertEqual(routed["review"], state)
                 self.assertEqual(routed["revision_count"], 1)
                 retry = route_comments(routed["review"], batch)
                 duplicates = [dict(comment_id=n["comment_id"], reason="duplicate") for n in notes]
                 self.assertEqual(retry, dict(rows=[], set_aside=duplicates + aside,
                                              revision_count=1, review=state))
-                self.check_exports(rows, notes)
+                self.check_exports(rows, notes, version=1)
 
                 target, after = self.round_trip(Path(folder) / "C2.mkv", self.edit(before, rows))
                 self.assertNotEqual(source["sha256"], target["sha256"])
@@ -174,6 +187,21 @@ class MediaTrial(unittest.TestCase):
                 self.assertEqual(route_comments(current, late), dict(
                     rows=[], set_aside=[dict(comment_id="late", reason="stale_cut")],
                     revision_count=1, review=current))
+
+                last = target["frame_count"] - 1
+                fresh = dict(note("counter", "Check the final counter after the lift.", last),
+                             cut_id=target["cut_id"], cut_sha256=target["sha256"])
+                request = dict(late, comments=[notes[2], *late["comments"], fresh])
+                second = route_comments(current, request)
+                retained = dict(fresh, batch_id="B2", handoff_id=packet["handoff_id"])
+                updated = dict(current, seen=seen | {"counter": retained},
+                               revisions=[["C1", "B1"], ["C2", "B2"]])
+                self.assertEqual(second, dict(
+                    rows=[dict(retained, fps=target["fps"], kind="frame")],
+                    set_aside=[dict(comment_id="end", reason="duplicate"),
+                               dict(comment_id="late", reason="stale_cut")],
+                    revision_count=2, review=updated))
+                self.check_exports(second["rows"], [fresh], version=2)
 
 
 if __name__ == "__main__":

@@ -52,12 +52,14 @@ def main():
     args = parser.parse_args()
     check_pages(pinned("product_page", args.product_page, PRODUCT_PAGE))
     run_tests("sources", "test_step1", "test_step1b", "test_rehearsal.SourceTrial")
-    run_tests("handoff", "test_step2", "test_step2b", "test_rehearsal.StudioTrial",
+    run_tests("handoff", "test_step2", "test_step2b", "test_placement", "test_rehearsal.StudioTrial",
               "test_rehearsal.CopyTrial")
     for client in load("cases"):
         packet = checked_packet(client)
         terms = {item["field"]: item["value"] for item in packet["claims"] + packet["must_respect"]}
         print(client, packet["stage"], json.dumps(terms, sort_keys=True))
+        for instruction in packet["delivery"].get("on_screen", []):
+            print(client, instruction["field"], instruction["quote"])
     pinned("comment_export", args.comment_export, COMMENT_EXPORT)
     run_tests("revisions", "test_step3", "media_trial")
 
