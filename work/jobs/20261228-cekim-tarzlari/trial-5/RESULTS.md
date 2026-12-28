@@ -6,7 +6,7 @@
 
 | Check | Result |
 |---|---|
-| "Tell what you understood", one film at a time, Opus 5.6 and Astra, medium | Fails as a check: all six understood by both. Ease 8.3 / 7.7 of 10, liking 8.0 / 7.7 (chosen / refused) |
+| "Tell what you understood", one film at a time, Opus 5.6 and Astra, medium | Fails as a check: all six understood by both. Ease 8.0 / 7.7 of 10, liking 8.0 / 7.7 (chosen / refused) |
 | Two films side by side, "a tired man, once, at film speed: where must he stop?", both orders, Opus 5.6 and Astra | Better story: his film 12 of 12. Clearer: 11 of 12. Raincoat and lift refused films called hard to understand 8 of 8, seat belt film 0 of 4 |
 | The same with Haiku 5.5 | Useless: names whichever film it sees first, 6 of 6 |
 
