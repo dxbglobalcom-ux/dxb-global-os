@@ -9,3 +9,5 @@ One Media Studio master. Check the current job record first for scope, pauses an
 2. [Creative direction](creativity.md)
 3. [Production](production.md)
 4. [Independent review](review.md)
+
+Once the scripts are written: [what the client receives](client.md), not for the writer.
