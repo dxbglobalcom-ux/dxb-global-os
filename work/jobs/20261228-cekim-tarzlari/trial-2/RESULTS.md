@@ -32,3 +32,16 @@ project with no notes, rules or skills loaded; the four real ads among the plans
 the ones the jury preferred are drawn as well.
 
 **Limits.** Three orders, text only at the judging, one model as director, judges of one model. The part side had one pass more (the check), which altered nothing.
+
+## His choice, 28 Dec 2026, early afternoon ("Küçük Sinema", not told which was which)
+
+| Order | He chose | Made with | Refused |
+|---|---|---|---|
+| Driving school | B, the moustache and the zip (X2, `plain-1-3`) | today's guide | Y1, the seat belt across the weeks |
+| Raincoat | A, two children and the rope (2B, `plain-2-2`) | today's guide | Y2, the cloth theatre |
+| Lifts | A, the tiny curtained stage (3A, `plain-3-3`) | today's guide | Y3, through a passenger's eyes |
+
+His words: "daha böyle fena değil yani. Kıyasla diğerine göre daha iyi." A comparison, not praise. Three of three for today's guide, against both blind judges in the picked raincoat and lift films. By the plan's own condition the page does not go in as it stands.
+Limits: three orders, one viewer, drawn frames without sound; the refused films were the versions changed by the chief's check (trial 4), so that check has not passed his eye either. His reason, the same afternoon: the refused three could not be understood; the chosen three were good. He made it precise at about 15:00: what he disliked is the story as written, not the drawing manner or the cinema page; weak pictures followed from the weak story. The two films of a pair were different stories to him, although they shared an idea and dialogue: the directors were free to change people, place and events. The lift film through the passenger's eyes was the least understood.
+
+His wish, same message, as he had also told Astra in the night: the library must hold impressive cinematic ways of filming, three-dimensional camera journeys that go in, come out, travel and take the viewer to other worlds, perhaps a hundred of them. The draft shelf hardly has these: the platform study lists them (rows 20-25, 57), the shelf left most out.
