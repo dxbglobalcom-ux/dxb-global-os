@@ -80,3 +80,46 @@ of ways of filming is one part. An admired ad may be taken whole and retold for 
   direction as 3. The finished folder lies ready in `~/.local/share/dxb/studies/2026-12-28-trial/t2/guide-v3/`. "Hand-over to the video model" is untouched.
 - **Dropped on his word, 28 Dec, afternoon** ("gecenin eklediğini bırakalım da tamam"): the director's page and the shelf do not go into the guide. No repair and no second pair of it. The guide stays as it made his three chosen films.
 - **His question the same hour:** why are the two films of a pair the same advert? What the records show: [trial 5](trial-5/RESULTS.md), last part.
+
+## Independent cinematography study
+
+28 December 2026 · Astra · Proposed execution within part 1. The CEO confirmed the aim and the three capabilities. The sample design and selection tests below are Astra’s proposal. They do not reopen the discarded director page or its shelf. Source at Codex 01a2bd1b-868a-70b0-8627-504360d18245, messages 449, 483 and 490. [Evidence to date](../../Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cinematography-with-a-fixed-script).
+
+**Question.** How would a world-class director film this finished script so the audience remembers both the image and the product? Preserve the script, necessary events, meaning, duration, words, client constraints and product truth. The writing method stays untouched. Use fictional material and existing local tools for private tests. No client footage, spend, external delivery or integration into the guide.
+
+**Diagnosis.** The train and watch comparisons refined a chosen approach before there was a competition between approaches. There was even an exploded view in V010, for a different product, by the time of the sixth watch edit. That edit still recombined two earlier shots. See the [watch test](../../Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cinematography-with-a-fixed-script). A better inventory alone would still leave this selection failure.
+
+### 1. What the agency can actually shoot
+
+Read the 175 actions together with the 64 glossary pointers, the Kotov and TRY CGI evidence kept separate, the existing studio recipes and the [advert](FILMS-how-18-famous-ads-were-shot.md), [craft](HONOURED-16-ads-and-their-camera.md), [shot](SHOTS-20-the-world-admires.md) and [platform](PLATFORM-LISTS-and-our-recipes.md) studies. Merge equivalent actions, retain their source links and variants, and look for missing capabilities against filmed references. Recheck the relevant sequence in motion before relying on it. Distinguish an author's account, a shot observed in a film, a local demonstration and a technique that worked again on another brief.
+
+For each family record the perceptual effect, how it is produced, what the first image becomes, where attention moves, what it reveals about the product, a failure example and production limits. Link the moving example and its counterexample in the private player where available. Leave gaps visible.
+
+| Decision | Range to investigate |
+|---|---|
+| Audience experience | Immersion, epic scale, intimacy, humour, tension, tactile desire, observation and testimony |
+| Direction of people | Performance, gaze, gesture, movement across depth, ensemble choreography, documentary and interview staging |
+| Physical action | Assembly, disassembly, synchronised motion, weight, balance, collision and cause and effect |
+| Space and scale | Miniatures, macro environments, forced perspective, changing gravity, nested and continuous spaces |
+| Materials | Glass, metal, fabric, particles, liquids, deformation, practical effects and simulations |
+| Camera and optics | Subjective view, attached or independent camera, long take, controlled motion, probe, focus, perspective and lens changes |
+| Light and design | Moving reflections, silhouette, volumetric light, colour, sets, atmosphere and art direction |
+| Time and editing | Real time, simultaneous action, suspended instants, time compression, acceleration, rhythmic cutting, matched movement and hidden transitions |
+| Means of production | Live action, motion control, practical builds, stop motion, 2D and 3D animation, compositing, generated and hybrid images |
+
+These dimensions combine. The seven styles the CEO named are entry points, not a limit. Expand the map when it fails to explain a strong reference. A count of combinations cannot demonstrate range.
+
+### 2. How the director chooses and invents
+
+For the decisive moment of a fixed scene, state what the viewer should feel, notice about the offer and remember. First imagine how the scene could unfold without consulting a favourite shot. Then seek useful techniques, including from unrelated trades, and develop competing treatments. Explore what the subject does, where the viewer is placed, how the world behaves and what changes through time. A new event that alters the script disqualifies a treatment. An implied product capability needs support.
+
+Before polishing, describe the experience of each treatment without lens names, colours or effect labels. Have a fresh viewer group anonymous moving sketches by what actually happens. If two could be exchanged without changing the discovery or emotional experience, group them as variations and replace the missing direction. Compare across commissions too. Keep technical variants for refinement only.
+
+### 3. What would count as progress
+
+- **First trial:** revisit the eight-second fictional watch. Test the CEO's separation and reassembly idea in physical 3D, a treatment driven by light and reflection, and a change of scale experienced from the mechanism. Explore further if these collapse to the same reveal. Use a motion sketch of the most difficult passage first. Show mass, paths, clearances and an intelligible return to the product. The decorative mechanism illustrates a concept only. Compare to the existing crown shot privately. A new end composition is allowed. No obligation to pull back to a centred dial.
+- **Breadth:** use a human gesture from the fictional patisserie and a spatial experience aboard the fictional train. Keep their existing beats fixed. For each of the three subjects compare three distinguishable treatments with a control using the current approach. Twelve motion drafts in this proposed first round, including controls. Any reused control must match duration, subject, finish and sound conditions. The count is a trial size, not a completion target.
+- **Test:** watch complete, equal-finish drafts at normal speed with randomized labels. Check unaided product and message recall after one viewing before asking about craft. Use fresh readers to assess impact, product appeal, story clarity, physical credibility and similarity separately. Record splits, loss of comprehension, and what attracted attention at the expense of the product. Frame strips can diagnose defects but cannot settle motion or human recall. Label model judgements and human responses separately.
+- **Transfer:** take the strongest approaches through a full short mock-up and use the method on a fourth fixed brief held out from development. Compare against the current approach at equal cost and finish. If greater impact loses the offer, repeats a previous film or disappears in a whole sequence, return to that decision. Keep unproven choices experimental. Show the CEO distinct work with its failures and limits in DxB Ses Çalar before proposing any change to the agency's production method.
+
+Astra, 28 December 2026. Scope checked against the existing guide, its withdrawn draft, the independent trials and the CEO's correction. No new films claimed here.
