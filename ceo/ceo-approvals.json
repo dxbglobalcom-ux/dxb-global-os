@@ -5529,5 +5529,13 @@
     "conditions": "Explore the creative and technical possibilities of every job in full, reject shortcuts, ordinary results and gratuitous excess, and let every choice serve quality. The confirmation covers the standard, not any individual film, change to the advertising guide or spending.",
     "source": "Codex 01a2bd1b-868a-70b0-8627-504360d18245, request at line 449, proposed wording and explicit question at line 483, confirmation and construction scope at line 490.",
     "where": ".claude/CLAUDE.md, The holding’s OS, beside the Ferrari standard. AGENTS.md is generated from this source."
+  },
+  "six-scripts-high-and-xhigh-the-client-chooses-2026-12-28": {
+    "date": "2026-12-28",
+    "what": "In the advertising work six scripts are written for each film ordered, three by Astra at High and three at XHigh. Of two with the same joke only one stays. The client chooses the script. The six are prepared for the client in the manner of 'Küçük Sinema': pencil drawings that run through the 30 seconds.",
+    "verbatim": "Güzel dedin, evet. Yani böyle yazılıp aslında müşteriye gönderilip müşteri seçer senaryoyu. … Yani bu 6 senaryonun içerisinden müşteri seçer mesela. Hem X-High yazar hem High yazar. 6 senaryo … her bir reklam için 3 değil mi? … O şekilde ama kara kalem çalışması hani böyle ilerliyor 30 saniyede.",
+    "conditions": "His yes answers the question whether two things may be written into the guide (both levels write; of the same joke one stays); the client's choice and the small cinema are his own correction in the same answer. The rest of the guide stays as it was. Every message to a client still goes to him first.",
+    "session": "Opus 5.6 session 091eebc8-d9a8-4698-9ee1-6b5f3944e687, line 757, heard first-hand, 2026-12-28.",
+    "where": "library/expert-library/dxb-advertising/creativity.md, 'Six scripts, the client chooses'. B43, B28."
   }
 }
