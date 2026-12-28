@@ -27,6 +27,8 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
+2026-12-28 (Opus 5.6) — B28/B43: two film scripts for a real client written by two separate Astras with the new idea method, examined, repaired once. Kept in that client's closed file outside git (`~/.local/share/dxb/clients/`, README in the newest folder), never here. He chose the second; no filming ordered, nothing sent.
+2026-12-27, night (Opus 5.6) — B43/B28 [patisserie trial](jobs/20261227-pastane-denemesi/RESULTS.md): free ready-made agency systems searched, none runs mail to film. The same 45 s order written by Astra with our advertising guide and with the guide plus an idea toolbox. The toolbox side won the blind judging and his choice (script 2, "Elin Boş Gel", "fena değil"), so it is in the guide (`creativity.md`, "Idea tools"). Round 2, two Astra rewrites, is in the same report; closed. Found, not installed: FreeFrame (client review by link), AdProducer (facts first, then film).
 2026-12-27, evening (sessions 02988f8e and a31fe488, Opus 5.6) — B43 One Drop is filmed: twelve shots from the stills he liked, on our own card (MiniMax H3, SeedVR2 to 1080 lines), 20 s, two voices. An outside reviewer (GPT-6.2 Sol) refused the first cut and, on one shot, the second; that shot and four others were remade, and the last change was checked by the lead only. [Record](Codex/2026-12-26%20-%20Advert%20repeatability%20trial/One%20Drop.md#filmed-version).
 2026-12-26 — B84 [Search Console link review](Codex/2026-12-26%20-%20Search%20Console%20link%20review/Summary.md). The shared MCP is slated for removal. The documented API supports AI clicks and impressions. Review only.
 
@@ -131,6 +133,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
+B43 — the advertising skill (`library/expert-library/dxb-advertising/`), with him, in a new Opus 5.6 session at xhigh, Astra at xhigh consulted apart (his word, 28 Dec): a shelf of shooting styles (which one, when, a known example), two separate writers per order, writing as a master of the film's own language with an examiner of that language, and the skill opening by itself on an advertising job. Not built.
 B28 — the existing unpublished week remains at its board rank. No trial started by the comparison.
 B43 — One Drop: after his word on the film, fix what he names. The recipe that filmed it, and the additions proposed on 27 Dec, go into the advertising method only on his yes. The C4 motion test (waking man) awaits his word. He liked still set C. He wants no story or picture corrections brought to him along the way. The 42 s mock-up remains separate.
 DxB brand film 2, "Gece üç" (B43), the 42 s mock-up: the session closed for the night, 26 Dec about 03:00. He has it in two forms, Desktop "DXB GLOBAL - Gece Üç": 03 (lit) and 04 (the quick draft, every scene a mannequin). He has given no verdict on the story yet; filming only after his yes. When it goes on: corrections are made in the quick draft (`previs/r.sh OUT SET A-B --step 2 --fast --tex`, `previs/cut.py OUT.mp4 --fast`, production `~/Videos/dxb-motion/dxb-gece-uc-20s`), and one scene is first tried with the mock-up given to H3 as reference video, never done here. Open points of the critic: `critic/two/answer.md` there.

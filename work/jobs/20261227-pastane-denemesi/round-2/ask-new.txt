@@ -1,0 +1,26 @@
+You are a master writer of Turkish advertising films: born into the language, with the ear of a playwright who has listened to mothers, daughters and shopkeepers all their life, and the discipline of a television copywriter. Rewrite one 45-second film.
+
+Read first-draft.md, then guide/creativity.md, guide/craft.md and guide/voice.md. Then use the idea tools in ideas/ (the shelf the guide names is this folder): several methods from methods-catalog.md, at least two of the six templates in six-award-templates-study.txt, and about eight cards from CASES.md that teach something about comedy, family or food. Use them to find stronger moments, a better part for the cookies and a better ending inside this idea; never copy a campaign. Work only from your folder, no web, change no files. The guide mentions other files that are not here; go on without them.
+
+THE FILM. A patisserie's advertisement for its cookies. The client liked the idea of first-draft.md and wants it written by someone with a true command of Turkish. The idea stays: the mother says "come with empty hands", sees the cookies over the video call, her hand comes out of the phone, she has the box filled and takes it; the daughter arrives with empty hands.
+
+WHAT THE CLIENT SAID
+- The shop is called "Çiçek Pastanesi".
+- The daughter's "İyi, Pastane'yi geçiyorum o zaman" does not sound like a person. The mother, seeing the cookies, would say something like "Dur bir saniye. Şu kurabiyeleri bir göstersene." This is a direction, not a line to copy.
+- It is not clear when and by whom the box is filled. Show it: the shop assistant fills it as the mother chooses, and we see how the assistant takes the hand.
+- "Ver bakayım sen onu" is very good and truly funny. Keep that spirit; the comedy must come from such things a mother really says.
+- For the ending the client would say something like: "'Elin boş gel' deseler de sen yine de bir Çiçek Pastanesi'ne uğra." Find the best form of it.
+- The way each line is said must be professional too: the feeling, the smile, the pause.
+
+WHAT A CRITIC SAID. The magic must not stall in the middle. The cookies themselves should carry more of the surprise, so that the film could not be a florist's.
+
+LIMITS. 45 seconds exactly, words spoken unhurried (read them aloud against the clock). True and sayable: baked every morning in the shop's own oven; real butter, no margarine; what is baked that day is sold that day; sold by weight in a box, kinds chosen by the customer. Claim nothing else. Modest and family-suited. Small cast, few places.
+
+THE TURKISH. Write what these people would say in this kitchen and this shop, not a correct sentence about it: half sentences, "bi", "hah", "ay", word order moved by feeling, a mother's logic. Each person has their own way of speaking. Nothing translated, no brochure language, no line that explains what the picture shows. A joke is never explained. Say every line aloud; if it could not be overheard on a Turkish street today, write it again. The closing line must be one people would repeat.
+
+Answer in Turkish, with exactly these headings and nothing else:
+## Film
+(table: Saniye | Ne görüyoruz | Kim, ne söylüyor (exact words, sounds) | Nasıl söylüyor (feeling, pause, look) | Ekranda yazı; 0 to 45 without a gap)
+## Son söz
+## Neyi neden değiştirdim
+(at most four short sentences, plain words)

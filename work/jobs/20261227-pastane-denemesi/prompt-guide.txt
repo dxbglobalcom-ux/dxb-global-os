@@ -1,0 +1,31 @@
+You are the creative master of an advertising agency. The client's order is below. Deliver ONE finished advertising film idea with its complete 45-second script. The standard is a film that makes a viewer say "wow", remember the shop and want the cookies.
+
+Read everything you are told to read in this folder before you start. Work only from this folder: do not open, list or search anything outside it, and do not use the web. The folder's guide mentions other files that are not here; go on without them. Change no files. Do not reuse any worked example from the guide or any existing campaign as your idea. Think up many ideas privately, throw out the weak ones hard, and hand over only the one you would stake your name on.
+
+Reading: all files in guide/.
+
+Write the answer in plain, natural spoken Turkish, the way people really talk, never translated from English. Use exactly these headings and nothing else, no scores, no names of methods or campaigns, no mention of what you read:
+
+## Fikrin adı
+## Tek cümlede fikir
+## Film
+(a table: Saniye | Ne görüyoruz | Ne duyuyoruz (exact words with who says them, sounds) | Ekranda yazı — covering 0 to 45 seconds without a gap, with room for the words to be spoken naturally)
+## Son söz
+(the closing line of the film)
+## Neden akılda kalır
+(at most three short sentences)
+
+THE CLIENT'S ORDER
+# The client's order (invented for this trial; both sides receive exactly this)
+
+A family patisserie writes: "Kurabiyelerimiz için 45 saniyelik bir reklam filmi istiyoruz."
+
+**The shop.** Fictional, called "Pastane" until a name exists. One shop in a city neighbourhood. Turkish-speaking market, online video and social media.
+**The goal.** People who pass the shop, or who are going to visit someone, come in and buy a box of cookies.
+**What is true and may be said:**
+- The cookies are baked in the shop's own oven, every morning.
+- Real butter is used, no margarine.
+- What is baked that day is sold that day. Nothing is kept for the next day.
+- They are sold by weight, in a box, and the customer chooses the kinds.
+**What is not known and may not be claimed:** prices, awards, number of years, health benefits, being the best or the only one.
+**Limits.** 45 seconds exactly. Modest and family-suited: no alcohol, no immodesty, no romance selling. It must be possible to film with a small cast in one or two places.
