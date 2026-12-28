@@ -97,6 +97,53 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
             result = self.event(who, "UserPromptSubmit", **{"prompt": "Hello", **overrides})
             self.assertNotIn("THE HOLDING", result)
 
+    @patch("dxb_continuity.same_editor_group")
+    def test_astra_rechecks_editor_group_before_each_transition(self, placement):
+        self.run_job("claim", self.a, paths=["tools"], notes={"next": "verify"})
+        for action, actor, options in (("ready", self.c, {}), ("offer", self.a, {"checked": True}),
+                                      ("accept", self.c, {"previous": self.a, "checked": True})):
+            before = self.reg.snapshot()
+            if action == "accept":
+                options["revision"] = before["job"]["revision"]
+            with self.subTest(action=action):
+                placement.reset_mock()
+                placement.return_value = False
+                with self.assertRaises(Conflict):
+                    self.run_job(action, actor, **options)
+                self.assertEqual(self.reg.snapshot(), before)
+                placement.assert_called_once_with(self.a, self.c, self.root)
+                placement.reset_mock()
+                placement.return_value = True
+                self.run_job(action, actor, **options)
+                placement.assert_called_once_with(self.a, self.c, self.root)
+        self.assertEqual(self.reg.snapshot()["job"]["owner"], self.c)
+
+    @patch("dxb_continuity.same_editor_group", return_value=True)
+    def test_missing_placement_does_not_block_cancel_or_cross_client_handover(self, placement):
+        self.run_job("claim", self.a, paths=["tools"], notes={"next": "verify"})
+        self.run_job("ready", self.c)
+        self.run_job("offer", self.a, to=self.c, checked=True)
+        placement.reset_mock()
+        placement.return_value = False
+        self.run_job("cancel", self.a)
+        for source, recipient in ((self.a, self.b), (self.b, self.c)):
+            self.run_job("ready", recipient)
+            offer = self.run_job("offer", source, to=recipient, checked=True)
+            self.run_job("accept", recipient, previous=source, revision=offer["revision"], checked=True)
+        placement.assert_not_called()
+
+    @patch("dxb_continuity.same_editor_group")
+    def test_parallel_update_during_placement(self, probe):
+        self.run_job("claim", self.a, paths=["tools"])
+        def changed(*args):
+            self.run_job("note", self.a, notes={"next": "changed"})
+            return True
+        probe.side_effect = changed
+        self.assertRaises(Conflict, self.run_job, "ready", self.c)
+        row = self.reg.snapshot()["job"]
+        self.assertNotIn("ready", row)
+        self.assertEqual(row["next"], "changed")
+
     def test_round_trip(self):
         self.assertEqual(self.reg.opening(), "")
         self.assertFalse(self.reg.base.exists())

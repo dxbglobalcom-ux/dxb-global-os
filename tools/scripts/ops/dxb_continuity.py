@@ -38,6 +38,16 @@ def identity(client, sid):
     return f"{client}/{sid}"
 
 
+def same_editor_group(source, recipient, root):
+    ids = [identity(*who.split("/", 1)).removeprefix("astra/") for who in (source, recipient)]
+    try:
+        return subprocess.run([Path.home() / ".local/bin/dxb-astra-placement", *ids], cwd=root, timeout=4,
+                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
@@ -147,8 +157,17 @@ class Registry:
         require(len(job) <= 48 and re.fullmatch(r"[a-z0-9][a-z0-9.-]*", job), "Invalid job name")
         require(not lane or lane in LANES, "Invalid lane")
         identity(*owner.split("/", 1))
+        probe = action in ("ready", "offer", "accept") and owner.startswith("astra/")
+        if probe:
+            before = self.snapshot(job).get(job)
+            target = (before or {}).get("ready") if action == "offer" else owner
+            if before and before["owner"].startswith("astra/") and (target or "").startswith("astra/"):
+                require(same_editor_group(before["owner"], target, self.root),
+                        "In the same active VS Code group use ~/.local/bin/dxb-astra-placement open UUID for each missing ID tab")
         with self.records(True, job=job) as jobs:
             row = jobs.get(job)
+            if probe:
+                require(row == before, "Job changed during placement check. Read status and retry")
             if action == "claim":
                 require(not row, "Already used. Choose a distinct job name")
                 row = {"phase": "active", "owner": owner, "revision": (row or {}).get("revision", 0),

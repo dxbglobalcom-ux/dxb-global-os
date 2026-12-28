@@ -202,9 +202,10 @@ class HandoverCases:
             self.assertEqual(event(), "")
             self.assertEqual(self.event(self.a, "Stop"), "")
 
+    @patch("dxb_continuity.same_editor_group", return_value=True)
     @patch("dxb_session.active_goal", return_value=False)
     @patch("dxb_session.apply_turn", return_value=True)
-    def test_pending_handover_survives_footer_loss_until_job_changes_hands(self, _change, _goal):
+    def test_pending_handover_survives_footer_loss_until_job_changes_hands(self, _change, _goal, _placement):
         self.run_job("claim", self.a, paths=["tools"], notes={"next": "verify"})
         self.footer.with_suffix(".handover-45").touch()
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
