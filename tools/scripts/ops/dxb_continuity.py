@@ -38,10 +38,11 @@ def identity(client, sid):
     return f"{client}/{sid}"
 
 
-def same_editor_group(source, recipient, root):
+def handover_route(source, recipient, root, job):
     ids = [identity(*who.split("/", 1)).removeprefix("astra/") for who in (source, recipient)]
     try:
-        return subprocess.run([Path.home() / ".local/bin/dxb-astra-placement", *ids], cwd=root, timeout=4,
+        return subprocess.run([Path.home() / ".local/bin/dxb-astra-handoff", "route", *ids, job],
+                              cwd=root, timeout=8,
                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL).returncode == 0
     except (OSError, subprocess.SubprocessError):
@@ -162,8 +163,8 @@ class Registry:
             before = self.snapshot(job).get(job)
             target = (before or {}).get("ready") if action == "offer" else owner
             if before and before["owner"].startswith("astra/") and (target or "").startswith("astra/"):
-                require(same_editor_group(before["owner"], target, self.root),
-                        "In the same active VS Code group use ~/.local/bin/dxb-astra-placement open UUID for each missing ID tab")
+                require(handover_route(before["owner"], target, self.root, job),
+                        "Check live receipt, exact job and VS Code placement or reviewed background permission")
         with self.records(True, job=job) as jobs:
             row = jobs.get(job)
             if probe:

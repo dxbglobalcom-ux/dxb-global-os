@@ -97,7 +97,7 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
             result = self.event(who, "UserPromptSubmit", **{"prompt": "Hello", **overrides})
             self.assertNotIn("THE HOLDING", result)
 
-    @patch("dxb_continuity.same_editor_group")
+    @patch("dxb_continuity.handover_route")
     def test_astra_rechecks_editor_group_before_each_transition(self, placement):
         self.run_job("claim", self.a, paths=["tools"], notes={"next": "verify"})
         for action, actor, options in (("ready", self.c, {}), ("offer", self.a, {"checked": True}),
@@ -111,14 +111,14 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
                 with self.assertRaises(Conflict):
                     self.run_job(action, actor, **options)
                 self.assertEqual(self.reg.snapshot(), before)
-                placement.assert_called_once_with(self.a, self.c, self.root)
+                placement.assert_called_once_with(self.a, self.c, self.root, "job")
                 placement.reset_mock()
                 placement.return_value = True
                 self.run_job(action, actor, **options)
-                placement.assert_called_once_with(self.a, self.c, self.root)
+                placement.assert_called_once_with(self.a, self.c, self.root, "job")
         self.assertEqual(self.reg.snapshot()["job"]["owner"], self.c)
 
-    @patch("dxb_continuity.same_editor_group", return_value=True)
+    @patch("dxb_continuity.handover_route", return_value=True)
     def test_missing_placement_does_not_block_cancel_or_cross_client_handover(self, placement):
         self.run_job("claim", self.a, paths=["tools"], notes={"next": "verify"})
         self.run_job("ready", self.c)
@@ -132,7 +132,7 @@ class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCas
             self.run_job("accept", recipient, previous=source, revision=offer["revision"], checked=True)
         placement.assert_not_called()
 
-    @patch("dxb_continuity.same_editor_group")
+    @patch("dxb_continuity.handover_route")
     def test_parallel_update_during_placement(self, probe):
         self.run_job("claim", self.a, paths=["tools"])
         def changed(*args):

@@ -10,6 +10,15 @@ For new English notes, give his meaning and the source lines. Keep the original 
 For a transfer between Fable and Astra or a sudden quota stop, use `continuity.md`. The same-model
 terminal and clipboard steps below apply only to an ordinary Claude-to-Claude successor.
 
+## Where the handover happens
+
+Use the same VS Code editor group while the CEO is at the computer unless he directs otherwise.
+When he leaves and authorizes continuing the work in the background, that permission includes
+handovers for that work. Follow his specific instructions, including any later change. If he wants
+the work kept in the background, leave the desktop alone. Silence, inactivity, a dark monitor or a
+failed screenshot give no permission. The engineer handles the transfer. Review and ownership checks
+remain in force. <!-- CEO-OK: handover-vscode-or-authorized-background-2026-12-29 -->
+
 ## Astra to Astra on this workstation
 
 The same clean breaks in §7 apply. In a fresh interactive Bash shell at the checkout root,
@@ -27,28 +36,42 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    A new thread does not inherit a chat goal automatically. Keep the goal paused on the sender
    during transfer and verify the intended goal and status with the new owner after acceptance.
    Do not restart a blocked goal without resolving its blocker.
-2. Run `~/.local/bin/dxb-astra-handoff prepare` at the checkout root. The private file indexes
+2. Run `~/.local/bin/dxb-astra-handoff prepare` at the checkout root. For a background transfer,
+   include `--job JOB --background-line N` on each preparation, citing the current user instruction
+   authorizing that work in the background. If the same absence spans another transfer, also pass
+   `--background-from PREVIOUS_SENDER_UUID` and the original line. Check the linked receipts and
+   the original instruction, including any later change. If later messages leave the permission
+   in force, both leads confirm the last user line checked with `--reviewed-through M` on preparation
+   and receipt. Never cite an example, a handover prompt or the general rule as permission.
+   The private file indexes
    the exact source transcript and message lines. Distinguish the CEO's messages from injected
    context. Read the relevant original lines, including corrections. Fill the four sections
    described below, including current ownership, evidence, remaining work, next action, pending
    decisions, the last verified revision and the predecessor's address if work was inherited.
    Keep the original instructions at their indexed source. No credentials or raw transcript copies.
 3. At the clean break verify commits, commands, helpers, bench and report. Run `prepare` again,
-   review the refreshed note and run `~/.local/bin/dxb-astra-handoff seal --checked`.
+   retaining the route arguments for an authorized background transfer. Review the refreshed note
+   and run `~/.local/bin/dxb-astra-handoff seal --checked`.
    Keep the idle clock off for the transfer. Seal, launch and verify the receipt in
    one uninterrupted turn. If another message, a note edit or a concurrent commit
    changes the references, pause the offer, refresh, review and seal again. Give the
    same recipient the new digest and repeat the review before proceeding.
-4. Open a fresh VS Code terminal in the same editor group. When the incoming lead is
-   assigned Persistent, select it **before the first prompt**. On the managed workstation use
-   `~/.local/bin/codex --remote "unix://$HOME/.codex/app-server-control/app-server-control.sock" -m ASTRA_ID -c model_reasoning_effort=persistent` in the checkout, with Astra's id from `seats.json`.
+4. In VS Code, launch `~/.local/bin/dxb-astra-placement open new LEVEL` in a fresh editor terminal in
+   the same group. For an existing thread without the ID in its title, use the same helper with
+   `open UUID` to reconnect it. Keep the pair in the active group. For an authorized background
+   transfer, use a persistent background terminal on the same managed server without touching the
+   desktop. Select the assigned effort, including Persistent when assigned, before the first prompt.
    Check the exact thread on the connected server with `thread/read` and compare the model, effort and checkout to the new terminal. A launch with the effort flag alone can start a local session. If the route or choice is wrong, correct it
    before sending the prompt. Give the successor the same instruction for its next handover.
    Send one prompt naming the exact source UUID and seal. Ask the successor to open dxb-team3, run
    `~/.local/bin/dxb-astra-handoff read SOURCE_UUID`, check the cited original lines, assignment,
    records and evidence, report what it inherits and wait for ownership. After review it runs
-   `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. The sender
-   verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
+   `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. Only for a sealed
+   background transfer, add `--background-line N` after independently verifying the same line.
+   If another message reaches the recipient after review, including the offer prompt, check it
+   before proceeding. Only if the permission still holds, repeat the receipt with
+   `--recipient-through LAST_RECIPIENT_USER_LINE`. A changed instruction takes precedence.
+   Plain preparation restores the VS Code route. The sender verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
    Check the assigned lead effort on the exact new thread, including after any reconnect.
    For a Persistent lead verify the initial prompt kept that choice and the first news
    of the job names it for work actually done at that level. Check the routed turn as well
@@ -84,7 +107,9 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
   as such; last, the path of this session's own conversation —
   `~/.claude/projects/-home-dxb-DxB-Global-OS/$CLAUDE_CODE_SESSION_ID.jsonl` — with the line *if
   anything here is unclear, read the part you need there*
-  <!-- CEO-OK: handover-carries-transcript-2026-10-03 -->, `wl-copy`'d. Never compose his words in the first person. The successor opens with the same model at his saved default effort, in a VS Code
+  <!-- CEO-OK: handover-carries-transcript-2026-10-03 -->. Never compose his words in the first person.
+  Use the same model at his saved default effort. On the VS Code route only, copy the launch
+  command with `wl-copy` and open the successor in the same VS Code
   editor-area terminal, through `operator` (look first; if the CEO is typing, wait):
   `operator key ctrl+shift+p` → `operator type "Terminal: Create New Terminal in Editor Area"` →
   `operator key Return` → `operator shot` → paste with `operator key ctrl+shift+v` (`ctrl+v` does not
@@ -102,13 +127,12 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
   `+` in the editor-area terminal's own toolbar (top right), or `operator move` to "Terminal" in the menu bar,
   `operator click`, then "New Terminal". Dim gray text at column 0 of a prompt box is Claude Code's own
   suggestion, not the CEO typing.
-  **Monitor off** (GNOME reports zero monitors; `operator` fails at start with `IndexError`): start the successor
+  **Authorized background route** — start the successor
   in `screen -dmS <name> <script>` whose script runs `exec env -i HOME=… USER=… PATH=… TERM=xterm-256color LANG=…
   XDG_RUNTIME_DIR=… DBUS_SESSION_BUS_ADDRESS=… systemd-run --user --scope … -- /home/dxb/.local/bin/claude --model
   <same> "$(cat <note>)"` — without `env -i` it inherits `CLAUDE_CODE_CHILD_SESSION`/`CLAUDE_CODE_SESSION_ID` and
-  does not save its transcript; read it with `screen -S <name> -X hardcopy <file>`. When the screen is back the
-  engineer attaches it into a VS Code editor terminal (`screen -r <name>`); never a detached screen while the
-  monitor is on.
+  does not save its transcript; read it with `screen -S <name> -X hardcopy <file>`. When his instructions call for VS Code again,
+  the engineer attaches it in the same editor group with `screen -r <name>`.
   Proof it is alive: `ListAgents` shows it and it answers.
   **He is away at the handover** → the note's first lines tell the successor to open `dxb-warm-wait`, and once it is
   seen alive with its own clock armed, the session that handed over closes its own away mode (`dxb-warm-wait`, step 4)

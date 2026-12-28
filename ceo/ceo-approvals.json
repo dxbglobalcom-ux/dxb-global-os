@@ -5576,5 +5576,12 @@
     "conditions": "The CEO agreed to the proposed study, not its eventual results. Preserve the selected script and the existing method. No new spending, release, client delivery or automatic change to the advertising guide. The local sample order and test design are engineering choices.",
     "source": "Codex 01a2bd1b-868a-70b0-8627-504360d18245, proposal at line 633 and reply at line 640.",
     "where": "work/jobs/20261228-cekim-tarzlari/PLAN.md, Independent cinematography study. B43."
+  },
+  "handover-vscode-or-authorized-background-2026-12-29": {
+    "date": "2026-12-29",
+    "what": "Permanent handover rule. While the CEO is at the computer, use VS Code unless he says otherwise. When leaving, permission to continue the work in the background covers that work's handovers. His specific instruction determines where to work.",
+    "conditions": "The CEO confirmed the distinction and explicitly authorized recording it and correcting the tools. Neither his explanation of the rule nor a failed display check grants background permission for an actual job. The location choice does not change ownership, review or the scope of work.",
+    "source": "Codex 01a2bed7-7062-73d1-b10f-e3d4777cc42e, clarification at 1300, confirmation at 1326, precise question at 1344, affirmative reply at 1351.",
+    "where": ".claude/skills/dxb-team3/handover.md. Both clients."
   }
 }

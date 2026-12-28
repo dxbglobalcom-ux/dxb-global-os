@@ -4,6 +4,7 @@ import io
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 from unittest.mock import patch
 import uuid
@@ -202,7 +203,20 @@ class HandoverCases:
             self.assertEqual(event(), "")
             self.assertEqual(self.event(self.a, "Stop"), "")
 
-    @patch("dxb_continuity.same_editor_group", return_value=True)
+    def test_scoped_route_command(self):
+        import dxb_continuity
+        with patch("dxb_continuity.subprocess.run") as run:
+            run.return_value.returncode = 0
+            self.assertTrue(dxb_continuity.handover_route(self.a, self.c, self.root, "job"))
+            command = run.call_args.args[0]
+            self.assertEqual(command[0].name, "dxb-astra-handoff")
+            self.assertEqual(command[1:], ["route", self.a[6:], self.c[6:], "job"])
+            run.return_value.returncode = 1
+            self.assertFalse(dxb_continuity.handover_route(self.a, self.c, self.root, "job"))
+            run.side_effect = subprocess.TimeoutExpired("route", 6)
+            self.assertFalse(dxb_continuity.handover_route(self.a, self.c, self.root, "job"))
+
+    @patch("dxb_continuity.handover_route", return_value=True)
     @patch("dxb_session.active_goal", return_value=False)
     @patch("dxb_session.apply_turn", return_value=True)
     def test_pending_handover_survives_footer_loss_until_job_changes_hands(self, _change, _goal, _placement):
