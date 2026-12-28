@@ -27,7 +27,7 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
-2026-12-28 — B43. Astra’s [personal shot repertoire](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#personal-advertising-shot-repertoire) gives the CEO 175 advertising ideas in 11 groups and links the 17 earlier camera tests.
+2026-12-28 — B43. Astra’s [fixed-script camera study](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cinematography-with-a-fixed-script) separates filming actions from story examples. In the watch test the mechanism stood out, the crown made the product more appealing and a cut between them distracted. The writing method is unchanged.
 
 2026-12-28, night — B43: [Astra’s independent camera tests](Codex/2026-12-28%20-%20Camera%20studies/Summary.md) are available to the direction lead in a separate folder. Opus 5.6 and Astra weighed the advertising guide apart; eighteen famous ads watched and measured, directors' own words read. Both name the same gap: nobody decides as the director. Plan written, he agreed. Two sentences against retelling an admired ad left the guide on his word. [Job folder](jobs/20261228-cekim-tarzlari/PLAN.md). Later that night (second session): 16 honoured ads, 20 admired shots and the platforms' camera lists studied; first draft of the director's page tried blind: better films in two of three orders, but all twelve alike, so it was rebuilt with three separate directors per film. [Trial 1](jobs/20261228-cekim-tarzlari/trial-1/RESULTS.md). Third session: the rebuilt page won [trial 2](jobs/20261228-cekim-tarzlari/trial-2/RESULTS.md), better in two of three orders and clearly less alike; [trial 3](jobs/20261228-cekim-tarzlari/trial-3/RESULTS.md) showed that the chief's three ways make the difference; [trial 4](jobs/20261228-cekim-tarzlari/trial-4/RESULTS.md) that a chief's check of what an audience sees coming betters every film tried. Audited blind by Astra, two A and five B findings fixed. Six films drawn for him.
 2026-12-28 (Opus 5.6) — B28/B43: two film scripts for a real client written by two separate Astras with the new idea method, examined, repaired once. Kept in that client's closed file outside git (`~/.local/share/dxb/clients/`, README in the newest folder), never here. He chose the second; no filming ordered, nothing sent.
@@ -136,7 +136,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
-B43 — The CEO can review the shot repertoire separately from Opus’s direction trial. The advertising guide remains unchanged by this study.
+B43 — Astra’s separate camera study has an open question about joining two details in a continuous shot. Opus retains the direction trial. The first catalogue remains available as source material.
 
 B43 — the complete advertising guide (`library/expert-library/dxb-advertising/`), his yes of 28 Dec to the [plan](jobs/20261228-cekim-tarzlari/PLAN.md), five parts, one at a time: the director with the shelf of ways of filming · the words · music, sound and editing · the front and the end · opening by itself and a whole trial. Part 1 stays with Opus. The separate camera studies do not substitute for the blind guide comparison. The page and the shelf (`draft/` in the job folder) won their blind trials and are audited; next his choice on the page "Küçük Sinema" (his Desktop), then they go into the guide as the plan's last section says, and part 2, the words, opens. Nothing of it is in the guide yet.
 B28 — the unpublished week remains at its board rank. The separate offline rehearsal gives B43 W14-L10 tested cases for display instructions and revision history. Hamza intake, live review and delivery profiles remain open at their existing ranks.
@@ -223,7 +223,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- B43 — The [personal shot repertoire](http://127.0.0.1:18745/) awaits his review.
+- B43 — The [fixed-script camera study](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cinematography-with-a-fixed-script) links three private watch comparisons for optional viewing. No guide change or shoot awaits a decision.
 
 - B43 — "Küçük Sinema" on his Desktop: three invented orders, two drawn films each, he names the one he would rather have. The key is in the [plan](jobs/20261228-cekim-tarzlari/PLAN.md), not to be told before he has chosen.
 - B43 — The independent train and watch clips are available for private viewing. B28’s separate agency trial is ready for his review. Neither changed the guide.
