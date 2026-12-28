@@ -1,0 +1,200 @@
+[
+ {
+  "pair": "X2/Y1",
+  "shown_first": "X2",
+  "reader": "opus",
+  "stops_chosen": 2,
+  "stops_refused": 3,
+  "clearer": "X2",
+  "better": "X2",
+  "refuse": "neither",
+  "why": "A: Baştaki bıyık yakın planı ve fermuar şakası bir an düşündürüyor, ama sonraki kareler açıklıyor. Hoca ağzını kapatıyor, sonunda yine kapatıyor; bu kolay anlatılır. B: Yarım saniyelik kemer ve kıyafet kareleri zamanın geçtiğini zor anlatıyor. 'Hadi'nin kemerde oyalanan hocaya söylendiği çabuk kaçıyor, final sönük kalıyor. Yine de ikisinin de konusu anlaşılıyor."
+ },
+ {
+  "pair": "X2/Y1",
+  "shown_first": "X2",
+  "reader": "astra",
+  "stops_chosen": 1.5,
+  "stops_refused": 3,
+  "clearer": "X2",
+  "better": "X2",
+  "refuse": "neither",
+  "why": "A’da baştaki bıyığın kime ait olduğu biraz geç anlaşılıyor. Ama hocanın fermuarı çekmesi akılda kalıyor. B’de kıyafetler değişirken aynı kemer hareketinin sürmesi kafa karıştırıyor. Hoca kemeri takmakta mı zorlanıyor, yoksa aradan aylar mı geçiyor? Yine de iki filmin de şakası anlaşılıyor."
+ },
+ {
+  "pair": "X2/Y1",
+  "shown_first": "X2",
+  "reader": "haiku",
+  "stops_chosen": 6,
+  "stops_refused": 6.5,
+  "clearer": "X2",
+  "better": "X2",
+  "refuse": "Y1",
+  "why": "A'da hoca ve öğrencinin rolleri baştan belli; fermuar şakası ve 'hadi' geri dönüşü ilk izlemede takip edilebiliyor. B'de hocanın kadın olması ve replik sahibinin belirsizliği durdurur; sessiz, yağmurlu kemer montajı zamanın geçtiğini hemen anlatmaz. Hikâye B'de daha zor kalır."
+ },
+ {
+  "pair": "X2/Y1",
+  "shown_first": "Y1",
+  "reader": "opus",
+  "stops_chosen": 2,
+  "stops_refused": 3,
+  "clearer": "X2",
+  "better": "X2",
+  "refuse": "neither",
+  "why": "A'da yarım saniyelik kemer ve kıyafet geçişleri ne olduğunu düşündürüyor; “Hadi hocam”ın takılan kemer yüzünden söylendiği kolayca kaçıyor. B'de baştaki bıyık ve ağza çekilen fermuar kısa süre şaşırtıyor, ama boş koltuk, geç binen hoca ve kapanış yazısı her şeyi açıklıyor. Ağzını fermuarla kapatan hoca ertesi gün evde kolayca anlatılır."
+ },
+ {
+  "pair": "X2/Y1",
+  "shown_first": "Y1",
+  "reader": "astra",
+  "stops_chosen": 1.5,
+  "stops_refused": 1,
+  "clearer": "Y1",
+  "better": "X2",
+  "refuse": "neither",
+  "why": "A’da kemer takılırken mevsimlerin değiştiğini kaçırabilir. B’de baştaki bıyığın kime ait olduğunu ve hocanın neden ağzını kapattığını anlaması biraz sürer. Ama ertesi gün evde hocanın fermuarı burnuna kadar çekişini anlatır. İkisinde de son şaka anlaşılır."
+ },
+ {
+  "pair": "X2/Y1",
+  "shown_first": "Y1",
+  "reader": "haiku",
+  "stops_chosen": 4,
+  "stops_refused": 2.5,
+  "clearer": "Y1",
+  "better": "Y1",
+  "refuse": "X2",
+  "why": "A'da kişiler ve ilişki hemen anlaşılır; birkaç zaman atlaması (yağmur, çizgili gömlek, yapraklar) küçük duraklar yaratır. B'de bıyıklı yolcunun fermuar jestleri, yüzü seçilemeyen kadrajlar ve boş koltuk anı durdurur. Fıkra aynı, ama A daha az yorar ve akılda kalır."
+ },
+ {
+  "pair": "2B/Y2",
+  "shown_first": "2B",
+  "reader": "opus",
+  "stops_chosen": 3,
+  "stops_refused": 7,
+  "clearer": "2B",
+  "better": "2B",
+  "refuse": "Y2",
+  "why": "A: Gerçek avlu, iki çocuk, ip, mont, yağmur; sıra kolay izleniyor. Yalnız kızın kendi adını göğe bağırması ve ipte kimsesiz sıçrayan su düşündürüyor. B: Kukla sahnesi, inip çıkan ev, asılı çorap, çark, içeride yağan yağmur ve sonda beliren kapüşonlu dev seyirci adamı defalarca durduruyor; son, kimin hikâyesi olduğunu bulandırıyor."
+ },
+ {
+  "pair": "2B/Y2",
+  "shown_first": "2B",
+  "reader": "astra",
+  "stops_chosen": 1,
+  "stops_refused": 5,
+  "clearer": "2B",
+  "better": "2B",
+  "refuse": "Y2",
+  "why": "A’da oğlan Yağmur’u çağırıyor, Yağmur da yağmuru çağırıyor. Bunu ertesi gün anlatırım. B’de oda bir aşağıda bir yukarıda. Kız aynı sözü iki kere söylüyor. Sonunda öne gelen kapüşonlu kim, oğlan nereye gitti, anlayamadım."
+ },
+ {
+  "pair": "2B/Y2",
+  "shown_first": "2B",
+  "reader": "haiku",
+  "stops_chosen": 5.5,
+  "stops_refused": 6.0,
+  "clearer": "2B",
+  "better": "2B",
+  "refuse": "neither",
+  "why": "A'da gerçekçi görüntüler ve isim etiketi hikâyeyi taşıyor; boş pencere ve yağmurluk kareleri birkaç boşluk bırakıyor. B, tiyatro sahnesi ve kesit ev katmanını ekleyerek bir adım fazla çözümleme istiyor. İkisi de kolay takip edilir."
+ },
+ {
+  "pair": "2B/Y2",
+  "shown_first": "Y2",
+  "reader": "opus",
+  "stops_chosen": 3,
+  "stops_refused": 6.5,
+  "clearer": "2B",
+  "better": "2B",
+  "refuse": "Y2",
+  "why": "B gerçek bir avluda geçiyor: kız iner, ip için üçüncü kişi yoktur, göğe kendi adını seslenir, yağmur gelip ip atlar. Tek zorluk, kızın kendi adını çağırması ve sıçrayan suyun oyuncu olması. A'da kukla sahnesi ve evin yer değiştiren katları şaşırtıyor; ip üstündeki damlalar küçük kalıyor, sonda beliren dev kapüşonlunun kim olduğu anlaşılmıyor."
+ },
+ {
+  "pair": "2B/Y2",
+  "shown_first": "Y2",
+  "reader": "astra",
+  "stops_chosen": 1,
+  "stops_refused": 6,
+  "clearer": "2B",
+  "better": "2B",
+  "refuse": "Y2",
+  "why": "A’da oda ve merdiven yer değiştiriyor. Sonunda bir çocuk daha beliriyor. Kim olduğu, damlaların neden zıpladığı anlaşılmıyor. B’de oğlan Yağmur’u çağırıyor. Yağmur da gökyüzüne sesleniyor. Yağmur yağınca iki çocuk ipi suya vurup eğleniyor. Ertesi gün anlatması kolay."
+ },
+ {
+  "pair": "2B/Y2",
+  "shown_first": "Y2",
+  "reader": "haiku",
+  "stops_chosen": 6.5,
+  "stops_refused": 5.5,
+  "clearer": "Y2",
+  "better": "Y2",
+  "refuse": "2B",
+  "why": "A'da kutu-sahne ve ani yağmur birer durak; sonda slogan iki kez sayılır. B'de mekân sık değişiyor, beyaz çerçeve ve el geçişi belirsiz kalıyor, sonda aynı slogan. B'nin hikâyesi daha zor, A daha az durakla izlenir."
+ },
+ {
+  "pair": "3A/Y3",
+  "shown_first": "3A",
+  "reader": "opus",
+  "stops_chosen": 2,
+  "stops_refused": 6.5,
+  "clearer": "3A",
+  "better": "3A",
+  "refuse": "Y3",
+  "why": "A: Asansördeki sihirbaz bir şeyin kaybolacağını söyler, para kaybolmaz, kapı açılınca kaybolanın 30 kat olduğu anlaşılır; herkes alkışlar. Tek takılma küçük sahne ve acıyan alkış. B: Kimin elleri olduğu belirsiz, sökülen kol ve yumruk kafa karıştırır, sonda paranın ele geçmesi ve kapıdaki kadın açıklanmaz."
+ },
+ {
+  "pair": "3A/Y3",
+  "shown_first": "3A",
+  "reader": "astra",
+  "stops_chosen": 2,
+  "stops_refused": 7,
+  "clearer": "3A",
+  "better": "3A",
+  "refuse": "Y3",
+  "why": "A’da para hâlâ avuçta. Peki ne kayboldu? Kapı açılınca anlıyoruz. B’de kimin gözüyle baktığımızı, ceketin kolunun niye çıktığını, sonunda paranın kime geçtiğini ve kapıdaki kadının kim olduğunu çözmeye çalışırken asıl hikâyeyi kaçırıyoruz."
+ },
+ {
+  "pair": "3A/Y3",
+  "shown_first": "3A",
+  "reader": "haiku",
+  "stops_chosen": 5.5,
+  "stops_refused": 9.5,
+  "clearer": "3A",
+  "better": "3A",
+  "refuse": "Y3",
+  "why": "A izler tek bir sihir hattını: madeni para kutuya girer, kaybolur, asansör 31. kata çıkar ve 'Aradaki 30 kat' yazısı sonunu açıklar. B'de kol çıkarılması, yüzün kapatılması ve tekrarlanan işaretler izleyiciyi hikâyeyi takip etmekte zorlar."
+ },
+ {
+  "pair": "3A/Y3",
+  "shown_first": "Y3",
+  "reader": "opus",
+  "stops_chosen": 3,
+  "stops_refused": 7,
+  "clearer": "3A",
+  "better": "3A",
+  "refuse": "Y3",
+  "why": "A: Öznel kameradaki eller kimin, kol neden sökülüyor, yumruk neden yüze geliyor, sondaki kadın kim, para neden onda; hepsi durduruyor. B: Asansörde sihirbaz, para kaybolmuyor, herkes acıyor, kapı 31. katta açılıyor, kaybolan 30 katmış, alkış. Yalnızca küçük sahne ile paranın elde kalması kısa süre düşündürüyor; kapanış yazısı sade ve anlaşılır."
+ },
+ {
+  "pair": "3A/Y3",
+  "shown_first": "Y3",
+  "reader": "astra",
+  "stops_chosen": 2,
+  "stops_refused": 5.5,
+  "clearer": "3A",
+  "better": "3A",
+  "refuse": "Y3",
+  "why": "A’da ellerin kime ait olduğu, kolun neden çıkarıldığı ve sonunda beliren kadının kim olduğu karışıyor. B’de küçük sahne biraz şaşırtıyor. Ama adamın yarım kalan alkışı, kapının açılması ve ardından herkesin gülmesi hikâyeyi kolayca anlatıyor."
+ },
+ {
+  "pair": "3A/Y3",
+  "shown_first": "Y3",
+  "reader": "haiku",
+  "stops_chosen": 10,
+  "stops_refused": 8,
+  "clearer": "Y3",
+  "better": "Y3",
+  "refuse": "3A",
+  "why": "A'da tek bir büyü hikâyesi var; 'Aradaki 30 kat' yazısı 31. kata sıçramayı açıklıyor ve sonu bağlıyor. B'de dört yeni kişi ve kafa karıştıran sandıklı tiyatro aygıtı var; yerine oturması zor."
+ }
+]
