@@ -57,8 +57,10 @@ of ways of filming is one part. An admired ad may be taken whole and retold for 
    complete picture and sound together. If a comparison is needed, keep picture and perceived level comparable, check
    the offer and emotional effect separately and recommend the strongest version. A different edit is a separate test.
    The [ORIEL music trial](../../Codex/2026-12-28%20-%20Camera%20studies/Summary.md#music-and-the-reveal)
-   keeps the picture fixed. At his request only one energetic revision was mixed and presented. Multiple auditions
-   and automatic selection remain untested. This note preserves the intended work for part 3, not a change to the live guide.
+   keeps the picture fixed. The CEO first requested one energetic mix. Later he heard A, B and C as audio
+   choices and requested the two favourites against the same picture. C was his preference for this watch only,
+   expressly an example. In the later study he wants the same breadth and practical testing as in cinematography
+   (same source, messages 2523, 2804 and 2890). Automatic selection and transfer remain untested.
 4. **The front and the end.** The one-page brief, what a mail usually lacks, and the first question: must this film sell now or
    make the brand loved? The end: lengths, shapes, the client's changes, linked to W14-L10.
 5. **Opening by itself, and the whole trial.** One link per client to the one folder (as `dxb-3d` and `dxb-sales-desk` do), no

@@ -27,7 +27,7 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
-2026-12-28 — B43. The CEO watched the first [ORIEL](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#music-and-the-reveal) film. Its music lacked excitement. A single energetic revision is in the player with the same picture. The four questions are in part 3 of the advertising plan.
+2026-12-28 — B43. The [cobbler preview](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cobbler-preview) is in DxB Ses Çalar with two voice auditions. ORIEL music C was a preference for this one watch.
 
 2026-12-28, night — B43: [Astra’s independent camera tests](Codex/2026-12-28%20-%20Camera%20studies/Summary.md) are available to the direction lead in a separate folder. Opus 5.6 and Astra weighed the advertising guide apart; eighteen famous ads watched and measured, directors' own words read. Both name the same gap: nobody decides as the director. Plan written, he agreed. Two sentences against retelling an admired ad left the guide on his word. [Job folder](jobs/20261228-cekim-tarzlari/PLAN.md). Later that night (second session): 16 honoured ads, 20 admired shots and the platforms' camera lists studied; first draft of the director's page tried blind: better films in two of three orders, but all twelve alike, so it was rebuilt with three separate directors per film. [Trial 1](jobs/20261228-cekim-tarzlari/trial-1/RESULTS.md). Third session: the rebuilt page won [trial 2](jobs/20261228-cekim-tarzlari/trial-2/RESULTS.md), better in two of three orders and clearly less alike; [trial 3](jobs/20261228-cekim-tarzlari/trial-3/RESULTS.md) showed that the chief's three ways make the difference; [trial 4](jobs/20261228-cekim-tarzlari/trial-4/RESULTS.md) that a chief's check of what an audience sees coming betters every film tried. Audited blind by Astra, two A and five B findings fixed. Six films drawn for him.
 2026-12-28 (Opus 5.6) — B28/B43: two film scripts for a real client written by two separate Astras with the new idea method, examined, repaired once. Kept in that client's closed file outside git (`~/.local/share/dxb/clients/`, README in the newest folder), never here. He chose the second; no filming ordered, nothing sent.
@@ -136,7 +136,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
-B43 — The craft inventory and director selection are still in trial. Finish the gaps, then the remaining subjects and transfer. Keep the four music questions for part 3. See the independent study and job b43-camera-1228.
+B43 — The independent inventory and direction study remain in trial. Close the evidence gaps before the remaining comparisons. The later music, sound and editing study has four questions and the same depth in scope. Job b43-camera-1228.
 
 B43 — the complete advertising guide (`library/expert-library/dxb-advertising/`), his yes of 28 Dec to the [plan](jobs/20261228-cekim-tarzlari/PLAN.md), five parts, one at a time: the director with the shelf of ways of filming · the words · music, sound and editing · the front and the end · opening by itself and a whole trial. Part 1 stays with Opus. The separate camera studies do not substitute for the blind guide comparison. The page and the shelf (`draft/` in the job folder) won their blind trials and are audited; next his choice on the page "Küçük Sinema" (his Desktop), then they go into the guide as the plan's last section says, and part 2, the words, opens. Nothing of it is in the guide yet.
 B28 — the unpublished week remains at its board rank. The separate offline rehearsal gives B43 W14-L10 tested cases for display instructions and revision history. Hamza intake, live review and delivery profiles remain open at their existing ranks.
@@ -223,7 +223,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- B43 — The [ORIEL](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#music-and-the-reveal) energetic revision is ready for his ear in DxB Ses Çalar. No change to the guide.
+- B43 — The [cobbler preview](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cobbler-preview) awaits his eye. No release or guide change.
 
 - B43 — "Küçük Sinema" on his Desktop: three invented orders, two drawn films each, he names the one he would rather have. The key is in the [plan](jobs/20261228-cekim-tarzlari/PLAN.md), not to be told before he has chosen.
 - B43 — The independent train and watch clips are available for private viewing. B28’s separate agency trial is ready for his review. Neither changed the guide.
