@@ -2,6 +2,18 @@
 
 The CEO requested independent tests of immersive 3D travel, scale and continuous shots. Only findings surviving a comparison are offered to the lead of [direction, part 1](../../jobs/20261228-cekim-tarzlari/PLAN.md). The lead's trial, guide, approval sequence and budget are unchanged. The initial comparisons were silent. The subsequent one-film preview has an original soundtrack.
 
+## Music and the reveal
+
+[ORIEL · energetic revision](<http://127.0.0.1:8199/?play=film/%4008%20-%20Saat%20%C2%B7%20Kamera%20denemeleri/10%20-%20Zaman%C4%B1n%20Kalbi%20%C2%B7%20Co%C5%9Fkulu%20yorum%20%C2%B7%2025%20sn.mp4>) · [four questions in part 3](../../jobs/20261228-cekim-tarzlari/PLAN.md#the-parts-one-at-a-time-the-next-opens-when-he-has-seen-the-last)
+
+The CEO saw the 25-second preview. He liked the watch spectacle but the music did not increase his excitement. He asked for more range in the combined camerawork. In this listening trial he wanted just one energetic direction on the same image. Three original requests had already been submitted to Sound before his clarification. Only the orchestral take was auditioned and mixed. The other two were left unused. The earlier film and the writing guide are intact.
+
+**Applying the questions.** The pulse starts early. Strings build as the camera travels over the dial. The former musical rise came after the watch began separating. In the new score the breath ends at 9.86 s in the source. Delaying the cue by 14,720 samples at 48 kHz places the attack at 10.167 s, the first opening frame (zero-based 244). The measured mix rises from −31.94 dBFS RMS just before the release to −15.62 just after it. The score eases back for the mechanical return. The final clicks remain audible after the orchestra releases. The lead heard the complete exported mix. The revised timing and contrast fit the stated aim better in the lead's judgement. This does not establish audience reaction or a best-of-many claim.
+
+**Time and customer drafts.** The request at 22:15:08 Berlin time to local player verification at 22:28:39 took 13 min 31 s. The last render entry was 527.674 s for 600 frames. The chat report followed at 22:29:32. The 3D model and earlier studies already existed. Three earlier eight-second directions were demonstrated on the same watch. Three is an example, not a required quantity or a price or time quote. A short proof of a difficult moment can show the difference before a client commissions a full production. The review should identify it as a moving draft for filming style only. No client distribution was requested.
+
+[Private mix and checks](file:///home/dxb/.local/share/dxb/studies/hat-cinema-1228/craft-review/motion/oriel25/music-trial/). Python mix.py retained the 72 original effect cues. Python check.py verified exact video packet and decoded frame hashes, 600 timestamps, 25.000 s per stream, audio alignment correlation 0.9996. FFmpeg ebur128 measured −17.5 LUFS for both exports. Python player.py retained all 281 entries, added one and verified 40,368,297 identical bytes, two ranges, thumbnail and deep link. No new visual was generated in this pass.
+
 ## One private film
 
 [ORIEL · Zamanın Kalbi, 25 seconds](<http://127.0.0.1:8199/?play=film/%4008%20-%20Saat%20%C2%B7%20Kamera%20denemeleri/09%20-%20Zaman%C4%B1n%20Kalbi%20%C2%B7%20ORIEL%20%C2%B7%2025%20sn.mp4>) · [scope and example](../../jobs/20261228-cekim-tarzlari/PLAN.md#2-how-the-director-chooses-and-invents)

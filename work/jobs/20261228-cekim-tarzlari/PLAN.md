@@ -43,7 +43,22 @@ of ways of filming is one part. An admired ad may be taken whole and retold for 
 2. **The words.** Written from the start in the film's own language by a master of the spoken language, each line with how it is
    said; two writers who never meet for a new film, one for a small variation; an examiner of that language and of advertising,
    and for a regulated trade a separate check of the law.
-3. **Music, sound and editing.** Chosen with the treatment, not laid under at the end; different cuts compared.
+3. **Music, sound and editing.** Choose the sound with the treatment and compare cuts. The CEO asked to keep these
+   four questions for this part. ORIEL is the example, not a prescription for every film. Source: Codex
+   01a2bd1b-868a-70b0-8627-504360d18245, messages 2296, 2303 and 2347.
+
+   1. Does the music build the viewer's excitement, or the particular feeling this film calls for?
+   2. At the instant the watch comes apart, does the viewer feel the impact physically? What is that instant in this film?
+   3. Does the power of the music match the grandeur of the images? Where does one overwhelm the other?
+   4. Could different music make the same advert much more compelling?
+
+   The agency is to make the judgement before the client has to explain what is missing. For the later trial, identify
+   the intended emotion and decisive image before composing. Mark the build, breath, impact and release. Hear the
+   complete picture and sound together. If a comparison is needed, keep picture and perceived level comparable, check
+   the offer and emotional effect separately and recommend the strongest version. A different edit is a separate test.
+   The [ORIEL music trial](../../Codex/2026-12-28%20-%20Camera%20studies/Summary.md#music-and-the-reveal)
+   keeps the picture fixed. At his request only one energetic revision was mixed and presented. Multiple auditions
+   and automatic selection remain untested. This note preserves the intended work for part 3, not a change to the live guide.
 4. **The front and the end.** The one-page brief, what a mail usually lacks, and the first question: must this film sell now or
    make the brand loved? The end: lengths, shapes, the client's changes, linked to W14-L10.
 5. **Opening by itself, and the whole trial.** One link per client to the one folder (as `dxb-3d` and `dxb-sales-desk` do), no
