@@ -1,0 +1,16 @@
+The old drawings lie in `old/F01.png` … `old/F15.png`. F09 and F15 were found clean and stand in the folder: they are your references for the classroom, for Nuri, and for the shoes. Keep the old standpoint, size, light and manner of each frame; change what is named here and nothing else. Draw each with its old drawing AND the named reference as reference images.
+
+The shoes are ONE pair in the whole film: the pair of `old/F01.png` and `F15.png`, a black open women's shoe with a strap and one rectangular silver buckle, low broad heel. Worn heels in F01; from F04 on the renewed heel with the thin line of its new layer, as in F15.
+Sevim is ONE woman: white hair swept back into a low bun with nothing hanging loose, small ROUND thin-rimmed glasses, the plain dark dress of `old/F06.png`.
+
+- F01: a loose finger hung between index and thumb, joined to nothing. One plain old hand: index and middle finger together inside one shoe, thumb on the outside of the other, the rest hidden. Count the fingers.
+- F02: hair hung loose at her jaw; the nose pad of her glasses looked like a tiny eye. Hair swept back into the bun, plain glasses.
+- F03: it looked as if SHE were pulling HIS moustache. It is Nuri's own right hand: it comes up from below his own chin, his rolled light sleeve and forearm visible, thumb and forefinger pinched at the corner of his own closed lips, clear of the moustache, as if closing a zip. Nobody can take it for her hand.
+- F04: both feet stood flat, she seemed parked. She walks: the rear heel is just lifting. Feet a natural step apart. New heel line visible.
+- F05: the hand came from the wrong side. It enters from the RIGHT, reaches for the free end of the handle, does not touch it yet. Same door and handle as F06, plate small.
+- F06: she looked frightened and the hand was a left hand on a right arm. She listens at the door, pleasantly surprised; her right hand holds the handle, fingers behind it, thumb on our side.
+- F07: heads were tilted back, eyes on the ceiling. Everyone looks straight at us (at Sevim in the door), heads level, happy. Nuri at the back, his moustache greying. Desks stand the right way round: lids slope down towards the pupils, hinges on the side away from them. "Mezunlar Günü" on the back wall.
+- F08: her round glasses had become wide ovals and her hair was puffed out. The same small round glasses and swept-back hair as F06, low on the nose, eyes looking over them.
+- F10: his finger ended on his neighbour's trousers. Move the neighbour clear to the edge, so that the finger points down across empty floor out of the picture at lower left. Same Nuri as F09, a clean hand, nothing under the thumb.
+- F11 and F12: these were other, heavy men's shoes, and far too big. The film's pair, about one and a quarter times as long as Nuri's hand; on the bench one stands upright, the other lies sole up. In F12 the new heel is trimmed flush to the shoe's shape and his fist is clear of the other shoe.
+- F13 and F14: her shoes were closed slip-ons, "Mezunlar Günü" was missing from the wall, the row at the window looked away. The film's pair on her feet, the lettering on the back wall exactly as in F07, every eye on Sevim, the same heel height in both, the woman beside Nuri in the cardigan she wears in F09, desks the right way round as in F07. Eleven people, Nuri among them, in F07, F13 and F14.
