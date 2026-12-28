@@ -1,6 +1,7 @@
 # Plan: a complete professional advertising guide for the holding's agency (B43, B28)
 
-Lead: Opus 5.6, xhigh, 28 Dec 2026. Status: put to the CEO, his word awaited. Nothing below is built.
+Lead: Opus 5.6, xhigh, 28 Dec 2026. Status: his yes the same night, starting with part 1
+<!-- CEO-OK: advertising-guide-plan-director-first-questions-before-the-shelf-2026-12-28 -->. Nothing below is built.
 
 **His order.** A complete, professional guide, from the client's request to the finished film, for the agency of the holding
 that will be built; worked out stage by stage, together with him. Our films so far are casual samples, not a measure. A shelf
@@ -32,6 +33,13 @@ of ways of filming is one part. An admired ad may be taken whole and retold for 
    and which other strong way was refused and why · cast, place, light, sound idea · the hardest moment, tried first. Beside it
    the shelf: twelve cards, each with what the viewer must believe, when it works, when it harms, one watched film with its
    measured shots, and what it asks of our road. A second road beside inventing: an admired film retold.
+   **Widened on his word (28 Dec):** the twelve ways come from eighteen films and are only the first layer. Before the shelf is
+   written, the second layer is researched properly: camera movement, lens and distance, light, staging, cutting and
+   transitions, in the world's most admired shots, and the camera lists of Higgsfield, TopView, Eyecandy and the like. The
+   shelf then has three layers read in this order: what the viewer must believe (the ways) · how the camera, light and cut
+   behave (the craft) · the look (A04). The studio's own recipes in `/kisayol` (17 camera moves, 8 light, 6 lens, 5 transitions,
+   all still "candidate") are the first stock to weigh, not a second shelf to write beside. The director joins all layers in
+   one treatment so that everything serves one feeling.
 2. **The words.** Written from the start in the film's own language by a master of the spoken language, each line with how it is
    said; two writers who never meet for a new film, one for a small variation; an examiner of that language and of advertising,
    and for a regulated trade a separate check of the law.
