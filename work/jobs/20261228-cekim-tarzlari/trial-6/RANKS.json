@@ -1,0 +1,844 @@
+[
+ {
+  "order": 1,
+  "shuffle": 0,
+  "reader": "opus",
+  "why": "E turns a repair into a reason to keep shoes: 'İnşallah basar' pays off emotionally, though the craft recedes. D is lively and earns the slogan literally. A has a neat reveal but needs a rewind to explain itself. B and C share A's joke that only the worn soles go; C stages it more vividly, B more plainly. F is instantly clear and has a charming line, but talking shoes are familiar.",
+  "fresh": [
+   "high-3",
+   "high-1",
+   "xhigh-3",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "clear": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-2",
+   "high-3",
+   "xhigh-2",
+   "high-1"
+  ],
+  "retell": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-1",
+   "xhigh-2",
+   "high-2"
+  ],
+  "want": [
+   "high-3",
+   "high-1",
+   "high-2",
+   "xhigh-1",
+   "xhigh-2",
+   "xhigh-3"
+  ],
+  "film": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2",
+   "xhigh-1",
+   "high-2"
+  ],
+  "same": [
+   [
+    "high-1",
+    "high-2",
+    "xhigh-2"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 0,
+  "reader": "astra",
+  "why": "E earns its slogan twice, and the neighbours give the joke a second life. F has the most affecting surprise. Those little red socks explain exactly why somebody would keep an old pair of shoes. A makes the strongest practical case for visiting Nuri. B, C and D share the same underlying reveal. C makes the best cinematic use of it, while D asks the viewer to work hardest.",
+  "fresh": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "clear": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-2",
+   "xhigh-2",
+   "high-3",
+   "high-1"
+  ],
+  "retell": [
+   "xhigh-3",
+   "high-3",
+   "xhigh-1",
+   "high-1",
+   "xhigh-2",
+   "high-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-3",
+   "high-2",
+   "xhigh-2",
+   "high-1"
+  ],
+  "film": [
+   "xhigh-3",
+   "high-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-2",
+   "high-1"
+  ],
+  "same": [
+   [
+    "high-2",
+    "xhigh-2",
+    "high-1"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 1,
+  "reader": "opus",
+  "why": "E turns a repairman's joke into a father's wish, and the shoes carry real memory; the only one people would send on. D has the smartest product reveal: the 'new' shoes are the old ones, though its flashback asks some attention. B and A share one trick, throwing away only the soles; B stages it better, A explains it more plainly. C is lively but its window-throwing slightly muddles the message. F is charming and clear, but talking shoes are familiar.",
+  "fresh": [
+   "high-1",
+   "high-3",
+   "xhigh-2",
+   "xhigh-3",
+   "xhigh-1",
+   "high-2"
+  ],
+  "clear": [
+   "high-2",
+   "xhigh-1",
+   "xhigh-3",
+   "xhigh-2",
+   "high-3",
+   "high-1"
+  ],
+  "retell": [
+   "high-3",
+   "high-1",
+   "xhigh-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-2"
+  ],
+  "want": [
+   "high-1",
+   "high-3",
+   "xhigh-1",
+   "high-2",
+   "xhigh-2",
+   "xhigh-3"
+  ],
+  "film": [
+   "high-3",
+   "high-1",
+   "xhigh-2",
+   "xhigh-3",
+   "xhigh-1",
+   "high-2"
+  ],
+  "same": [
+   [
+    "high-2",
+    "xhigh-2"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 1,
+  "reader": "astra",
+  "why": "E turns a familiar wedding joke into a deeply personal reason to save an old pair of shoes. The little red socks could stay with you for years. D earns its closing line twice and gives Nuri real character. F makes the service irresistible with one beautifully simple exchange. C has stronger visual storytelling than A. B has a clever punchline, but the customer's request feels contrived and the rewind costs attention.",
+  "fresh": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "clear": [
+   "xhigh-1",
+   "high-2",
+   "xhigh-3",
+   "xhigh-2",
+   "high-3",
+   "high-1"
+  ],
+  "retell": [
+   "high-3",
+   "xhigh-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-1",
+   "high-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "high-3",
+   "xhigh-3",
+   "high-2",
+   "high-1",
+   "xhigh-2"
+  ],
+  "film": [
+   "high-3",
+   "xhigh-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-2",
+   "high-1"
+  ],
+  "same": [
+   [
+    "high-2",
+    "xhigh-2"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 2,
+  "reader": "opus",
+  "why": "C turns the wedding foot-stepping joke into a father-daughter dance; the old shoes earn their keep, and 'İnşallah basar' pays off beautifully. F is playful, instantly clear, and makes the slogan its punchline. E, B and A share one reveal: only the worn soles are discarded. E has the best line but needs a rewind; B stages the trick more visually, A more plainly. D's talking shoe is charming but familiar, and crowded with service messages.",
+  "fresh": [
+   "high-3",
+   "high-1",
+   "xhigh-3",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "clear": [
+   "xhigh-3",
+   "xhigh-1",
+   "high-2",
+   "high-3",
+   "xhigh-2",
+   "high-1"
+  ],
+  "retell": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-1",
+   "xhigh-2",
+   "high-2"
+  ],
+  "want": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "high-2",
+   "xhigh-2",
+   "xhigh-1"
+  ],
+  "film": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "same": [
+   [
+    "high-2",
+    "xhigh-2",
+    "high-1"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 2,
+  "reader": "astra",
+  "why": "E makes the old shoes irreplaceable. The little red socks explain everything in an instant. B earns its closing line twice, and the neighbours make the joke worth repeating. F gives the customer the clearest reason to walk into Nuri’s shop. D has the stronger visual execution of A’s idea. C has a lovely pun, but the viewer must reconstruct too much of the transaction.",
+  "fresh": [
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "clear": [
+   "xhigh-1",
+   "high-2",
+   "xhigh-3",
+   "xhigh-2",
+   "high-3",
+   "high-1"
+  ],
+  "retell": [
+   "high-3",
+   "xhigh-3",
+   "xhigh-1",
+   "high-1",
+   "xhigh-2",
+   "high-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "high-3",
+   "xhigh-3",
+   "high-2",
+   "high-1",
+   "xhigh-2"
+  ],
+  "film": [
+   "high-3",
+   "xhigh-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-2",
+   "high-1"
+  ],
+  "same": [
+   [
+    "high-2",
+    "xhigh-2"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 3,
+  "reader": "opus",
+  "why": "C gives the old shoes a reason to be kept: the daughter stands on them again. The dance is a familiar image, but the repair earns it. E has the neatest reversal, with repaired shoes taken for new. D is simple, with one quotable line. F and A share one trick, binning only the worn soles; F lands it faster and more clearly, while A depends on a hard-to-read falling shot. B is lively but crowded, and its throwing muddies the closing line.",
+  "fresh": [
+   "high-1",
+   "high-3",
+   "xhigh-1",
+   "high-2",
+   "xhigh-2",
+   "xhigh-3"
+  ],
+  "clear": [
+   "xhigh-1",
+   "high-2",
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2"
+  ],
+  "retell": [
+   "high-3",
+   "xhigh-1",
+   "high-1",
+   "high-2",
+   "xhigh-3",
+   "xhigh-2"
+  ],
+  "want": [
+   "high-3",
+   "high-1",
+   "high-2",
+   "xhigh-1",
+   "xhigh-2",
+   "xhigh-3"
+  ],
+  "film": [
+   "high-3",
+   "high-1",
+   "xhigh-1",
+   "high-2",
+   "xhigh-2",
+   "xhigh-3"
+  ],
+  "same": [
+   [
+    "xhigh-2",
+    "high-2"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 1,
+  "shuffle": 3,
+  "reader": "astra",
+  "why": "B earns its closing line twice. The neighbours turn a good joke into a memorable little film. C has the most affecting reveal, especially the tiny red socks. E makes the strongest sales pitch with a line you remember and a reversal you can see. F gives the discarded soles the best visual treatment. D has lovely wordplay but asks more of the viewer. A is clean and economical.",
+  "fresh": [
+   "xhigh-3",
+   "high-3",
+   "high-1",
+   "xhigh-2",
+   "high-2",
+   "xhigh-1"
+  ],
+  "clear": [
+   "xhigh-1",
+   "high-2",
+   "xhigh-3",
+   "xhigh-2",
+   "high-3",
+   "high-1"
+  ],
+  "retell": [
+   "high-3",
+   "xhigh-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-1",
+   "high-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-1",
+   "high-2",
+   "high-3",
+   "xhigh-2"
+  ],
+  "film": [
+   "xhigh-3",
+   "high-3",
+   "xhigh-1",
+   "xhigh-2",
+   "high-1",
+   "high-2"
+  ],
+  "same": [
+   [
+    "high-2",
+    "high-1",
+    "xhigh-2"
+   ]
+  ],
+  "wow": [
+   "high-3"
+  ]
+ },
+ {
+  "order": 2,
+  "shuffle": 0,
+  "reader": "opus",
+  "why": "A turns street noise into a dolmuş inside the living room; one familiar line and one window handle solve it, so idea and product are inseparable. F makes quiet a game, charming but softer on need. E demonstrates the benefit most simply, though gently. C has a lovely reveal, but the persisting horn briefly suggests the window failed. B is witty, yet the truck outshines the product. D packs in too many turns: wedding, tiny window, convoy, handshake.",
+  "fresh": [
+   "xhigh-1",
+   "high-1",
+   "high-3",
+   "xhigh-3",
+   "high-2",
+   "xhigh-2"
+  ],
+  "clear": [
+   "xhigh-2",
+   "xhigh-1",
+   "high-2",
+   "high-1",
+   "high-3",
+   "xhigh-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "high-2",
+   "high-1",
+   "high-3",
+   "xhigh-3",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-2",
+   "high-1",
+   "xhigh-3",
+   "high-2",
+   "high-3"
+  ],
+  "film": [
+   "xhigh-1",
+   "high-1",
+   "xhigh-2",
+   "high-2",
+   "high-3",
+   "xhigh-3"
+  ],
+  "same": [],
+  "wow": [
+   "xhigh-1"
+  ]
+ },
+ {
+  "order": 2,
+  "shuffle": 0,
+  "reader": "astra",
+  "why": "E makes street noise physically invade breakfast. Passing the tea through the passengers is the surprise, and getting their home back sells the window. D invents a game families might actually play. A makes the benefit beautifully audible. C has a memorable wedding gift but asks more of the viewer. F has a terrific punchline buried in several transitions. B risks making the window sound ineffective for six seconds.",
+  "fresh": [
+   "xhigh-1",
+   "high-1",
+   "xhigh-3",
+   "high-3",
+   "high-2",
+   "xhigh-2"
+  ],
+  "clear": [
+   "xhigh-2",
+   "high-2",
+   "xhigh-1",
+   "high-1",
+   "xhigh-3",
+   "high-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-3",
+   "high-1",
+   "high-2",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-2",
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "high-2"
+  ],
+  "film": [
+   "xhigh-1",
+   "high-1",
+   "xhigh-2",
+   "xhigh-3",
+   "high-3",
+   "high-2"
+  ],
+  "same": [],
+  "wow": [
+   "xhigh-1"
+  ]
+ },
+ {
+  "order": 2,
+  "shuffle": 1,
+  "reader": "opus",
+  "why": "C turns street noise into a crowded minibus inside the living room; one familiar phrase and one window handle empty it, so joke and product are the same act. B is simplest: closing the window turns the cat up. F has a neat sound twist, but the horn briefly suggests the window failed. D is warm but gentle, and its fun relies on dialogue. E is charming, yet the truck outshines the window. A crowds too many steps into thirty seconds.",
+  "fresh": [
+   "xhigh-1",
+   "high-3",
+   "high-2",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2"
+  ],
+  "clear": [
+   "xhigh-2",
+   "high-1",
+   "xhigh-1",
+   "high-2",
+   "xhigh-3",
+   "high-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "high-2",
+   "high-3",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-2",
+   "xhigh-3",
+   "high-1",
+   "high-2",
+   "high-3"
+  ],
+  "film": [
+   "xhigh-1",
+   "xhigh-2",
+   "high-2",
+   "high-1",
+   "high-3",
+   "xhigh-3"
+  ],
+  "same": [],
+  "wow": [
+   "xhigh-1"
+  ]
+ },
+ {
+  "order": 2,
+  "shuffle": 1,
+  "reader": "astra",
+  "why": "D makes the invasion of street noise physically funny, then lets you feel the relief. The tea travelling through the minibus is unforgettable. F has a wonderful Turkish wedding joke and a tender ending, though it asks more of the viewer. B earns its second surprise and actually shows why you would replace an existing window. C makes quiet desirable. A is inventive but less urgent. E is instantly accessible, though the prolonged horn risks wearing out its welcome.",
+  "fresh": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-3",
+   "high-1",
+   "high-2",
+   "xhigh-2"
+  ],
+  "clear": [
+   "high-2",
+   "xhigh-2",
+   "xhigh-1",
+   "high-1",
+   "high-3",
+   "xhigh-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "high-3",
+   "xhigh-3",
+   "high-2",
+   "high-1",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "high-3",
+   "xhigh-2",
+   "xhigh-3",
+   "high-1",
+   "high-2"
+  ],
+  "film": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-3",
+   "xhigh-2",
+   "high-1",
+   "high-2"
+  ],
+  "same": [],
+  "wow": [
+   "xhigh-1"
+  ]
+ },
+ {
+  "order": 2,
+  "shuffle": 2,
+  "reader": "opus",
+  "why": "A turns street noise into a minibus inside the living room; closing the window is both punchline and product proof. F makes silence valuable by revealing a purr. B is a simple, warm sound gag, though its horn briefly muddies the demonstration. D has the loveliest child logic, but the window is almost incidental. E is charming but mild, and the dubbing barely needs the window. C is witty but overloaded: wedding, miniature window, new home, horn and handshake. None is strictly share-worthy.",
+  "fresh": [
+   "xhigh-1",
+   "high-3",
+   "xhigh-3",
+   "high-2",
+   "xhigh-2",
+   "high-1"
+  ],
+  "clear": [
+   "high-2",
+   "xhigh-2",
+   "xhigh-1",
+   "high-1",
+   "high-3",
+   "xhigh-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "high-2",
+   "high-3",
+   "xhigh-2",
+   "high-1",
+   "xhigh-3"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-2",
+   "high-1",
+   "xhigh-3",
+   "high-2",
+   "high-3"
+  ],
+  "film": [
+   "xhigh-1",
+   "xhigh-2",
+   "high-2",
+   "high-3",
+   "high-1",
+   "xhigh-3"
+  ],
+  "same": [],
+  "wow": []
+ },
+ {
+  "order": 2,
+  "shuffle": 2,
+  "reader": "astra",
+  "why": "B makes street noise physically invade breakfast. One turn of the handle delivers the joke and sells the window. E has the most original use of the brand name and a lovely final exchange. A makes quiet feel desirable with remarkable simplicity. F invents a game families might copy. D has a wonderful punchline but asks a lot in thirty seconds. C risks leaving the loudest horn as the lasting impression.",
+  "fresh": [
+   "xhigh-3",
+   "xhigh-1",
+   "high-1",
+   "high-3",
+   "high-2",
+   "xhigh-2"
+  ],
+  "clear": [
+   "xhigh-2",
+   "xhigh-1",
+   "high-2",
+   "high-1",
+   "xhigh-3",
+   "high-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-3",
+   "high-2",
+   "high-1",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "high-3",
+   "xhigh-2",
+   "xhigh-3",
+   "high-1",
+   "high-2"
+  ],
+  "film": [
+   "xhigh-1",
+   "xhigh-3",
+   "xhigh-2",
+   "high-1",
+   "high-3",
+   "high-2"
+  ],
+  "same": [],
+  "wow": [
+   "xhigh-1",
+   "xhigh-3"
+  ]
+ },
+ {
+  "order": 2,
+  "shuffle": 3,
+  "reader": "opus",
+  "why": "A turns street noise into a minibus inside the living room; closing the window empties it, so joke and product are one act, and 'Ne güzelmiş burası' lands. F has a clean, warm surprise, though the horn briefly makes the window seem to fail. D is playful and easy but gentle. E shows the benefit tenderly, with less surprise. B is charming, but the truck outshines the window. C crowds in too many steps. None quite reaches the level people would forward.",
+  "fresh": [
+   "xhigh-1",
+   "high-3",
+   "high-2",
+   "xhigh-3",
+   "high-1",
+   "xhigh-2"
+  ],
+  "clear": [
+   "xhigh-2",
+   "high-1",
+   "xhigh-1",
+   "high-2",
+   "high-3",
+   "xhigh-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "high-2",
+   "high-3",
+   "high-1",
+   "xhigh-3",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-2",
+   "high-1",
+   "high-2",
+   "xhigh-3",
+   "high-3"
+  ],
+  "film": [
+   "xhigh-1",
+   "high-2",
+   "high-1",
+   "xhigh-2",
+   "high-3",
+   "xhigh-3"
+  ],
+  "same": [],
+  "wow": []
+ },
+ {
+  "order": 2,
+  "shuffle": 3,
+  "reader": "astra",
+  "why": "B makes street noise physically invade breakfast. The tea travelling through the passengers is unforgettable, and getting their home back sells the window. F turns a Turkish wedding custom into a genuinely surprising brand idea. E has the cleanest reveal. C makes quiet desirable through a tiny, intimate sound. A is charming but less persuasive. D has a wonderful punchline, though the installation and two trips into the fairy tale crowd thirty seconds.",
+  "fresh": [
+   "xhigh-3",
+   "xhigh-1",
+   "high-3",
+   "high-1",
+   "high-2",
+   "xhigh-2"
+  ],
+  "clear": [
+   "high-2",
+   "xhigh-2",
+   "high-1",
+   "xhigh-1",
+   "xhigh-3",
+   "high-3"
+  ],
+  "retell": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-2",
+   "high-3",
+   "high-1",
+   "xhigh-2"
+  ],
+  "want": [
+   "xhigh-1",
+   "xhigh-2",
+   "xhigh-3",
+   "high-2",
+   "high-1",
+   "high-3"
+  ],
+  "film": [
+   "xhigh-1",
+   "xhigh-3",
+   "high-2",
+   "xhigh-2",
+   "high-1",
+   "high-3"
+  ],
+  "same": [],
+  "wow": [
+   "xhigh-1",
+   "xhigh-3"
+  ]
+ }
+]
