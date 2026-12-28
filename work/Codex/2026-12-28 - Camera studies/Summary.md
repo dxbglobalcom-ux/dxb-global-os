@@ -2,6 +2,14 @@
 
 The CEO requested independent tests of immersive 3D travel, scale and continuous shots. Only findings surviving a comparison are offered to the lead of [direction, part 1](../../jobs/20261228-cekim-tarzlari/PLAN.md). The lead's trial, guide, approval sequence and budget are unchanged. These are silent, fictional shot studies.
 
+## Personal advertising shot repertoire
+
+The CEO also requested a separate Turkish reference for choosing how to film an advert. The [local preview](http://127.0.0.1:18745/) and personal file `~/Desktop/Çekim Repertuvarı.html` present a selection of 175 suggestions in 11 groups. Each describes what the viewer sees, when to use the shot, how to stage it, where it can fail and an advertising example. A glossary maps 64 techniques to specific suggestions. The 17 linked DxB player tests are the earlier train and watch studies below.
+
+The study distinguishes 132 methods drawn from 53 pages by Sergei Kotov from 38 methods attributed to the TRY CGI team. The scan covered 407 public channel entries, of which 36 are cited in the team section. The advertising applications are original examples. The [source review](file:///home/dxb/.local/share/dxb/studies/repertoire-1228/evidence/audit.md) documents corrections and limits. It checks written accounts and leaves generator performance and audience response untested.
+
+A local Python check of `~/.local/share/dxb/studies/repertoire-1228/material.json` found 175 unique titles and IDs. All 64 mappings resolved, all 53 pages were referenced and every team citation matched `evidence/posts.json`. All 17 links matched the earlier player inventory in `../hat-cinema-1228/checks/links.json`. The built `public/index.html` contained the checked data. The recorded [interaction checks](file:///home/dxb/.local/share/dxb/studies/repertoire-1228/check/data.log) passed for search, saved selections, source filters, glossary navigation and film links. The CEO’s review is pending. The separate direction trial and advertising guide are unchanged by this study.
+
 ## What held up
 
 **A place the viewer can occupy.** In two separate rail comparisons, three fresh model readers each preferred the opening from the passenger's seat over an exterior opening. Each pair kept the same last 156 of 240 source frames. A shot through a bridge arch was striking, but it reversed apparent direction. Hiding the train until the turn restored orientation without winning preference.
