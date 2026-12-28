@@ -57,6 +57,10 @@ once, tested first if it can be, inside the approval gate; what cannot is planne
 and set up once the Ferrari-level digital holding is built and running.
 <!-- CEO-OK: revenue-now-2026-10-19 -->
 
+**Across the holding, including construction, never cut corners.** Fully explore each job’s
+creative and technical possibilities. Reject the ordinary and excess for show.
+Every choice must improve the work. <!-- CEO-OK: no-shortcuts-2026-12-28 -->
+
 **The first law of V2 — IT MUST BE ALIVE** (*"CANSIZ DÜZ KİTAP GİBİ ORGANİZMA YOK SIFIR CANLILIK"*,
 2026-08-02). What the rival queue found, in one place:
 
@@ -155,8 +159,7 @@ the date. `pnpm verify:ledger` fails on an unregistered approval claim.
   <!-- CEO-OK: built-from-zero-nothing-of-the-earlier-build-2026-11-30 -->
 - **What the CEO drops is not written down.** A discussion that ends in *"forget it"* leaves no
   file, no row, no note — **silence is the record.** Only real, ordered, unfinished work is written
-  anywhere. The reflex to keep a dropped idea "just in case" is what grew the always-on layer to 27
-  pages, and he should never have to be the one who catches it.
+  anywhere. Saving dropped ideas grew the core to 27 pages. Catch this before he has to.
 - **Nothing becomes a law unless he says "make it a law".** His order, 2026-08-13: *"ben bir şey kanun olsun demeden onu asla kanun yapma bunu yasaklıyorum… ben bir
   kuralı sadece belirli bir session için söylüorm."* **A rule he states is for THAT session only**
   — obey it fully while it runs, and let it die with the session. **No rule is written anywhere
@@ -178,20 +181,20 @@ Use English elsewhere, including records, code and handoffs. CEO surfaces use on
 a time with full parity. Cite his words at source. Preserve sources, links and client paths.
 See `ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md`.
 
-## 4. THE DOORS — open one when the job matches
+## 4. THE DOORS
 
-| When you are… | Open |
+| For | Open |
 |---|---|
-| asked to learn the holding — what is where | `dxb-start` |
-| running a job | `dxb-team3` |
-| taking a board row from open to closed | `dxb-close-row` |
-| about to claim anything is finished | `dxb-verify` |
-| changing anything the CEO looks at | `dxb-surface` |
-| researching anything in the outside world | `dxb-research` |
-| reading a rival system, video or repository | `dxb-rival-intel` |
+| Holding orientation | `dxb-start` |
+| Running a job | `dxb-team3` |
+| Closing a board row | `dxb-close-row` |
+| Before claiming completion | `dxb-verify` |
+| Changing anything the CEO sees | `dxb-surface` |
+| Outside research | `dxb-research` |
+| Reading a rival system, video or repository | `dxb-rival-intel` |
 
-Doors live in `.claude/skills/<name>/SKILL.md`. A door holds the procedure, this file only
-the boundary; a rule in both means the door is wrong.
+Open each matching `.claude/skills/<name>/SKILL.md` for procedure. Boundaries live here.
+If both state a rule, the door is wrong.
 
 Work silently in the background; really try every road there. When none is left, tell him in one
 line, then use his screen: Chrome in your own muted tab, or `operator` <!-- CEO-OK: background-first-his-screen-last-2026-12-21 -->.
