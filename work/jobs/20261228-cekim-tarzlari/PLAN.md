@@ -68,3 +68,12 @@ of ways of filming is one part. An admired ad may be taken whole and retold for 
 - A shelf can become a menu. Guard: questions first, one refused way named, repetition across jobs looked at.
 - The twelve ways rest on eighteen films and one reader's judgement. Cards are corrected as real work shows more.
 - Money: none. Any paid engine or purchase is his.
+
+## Part 1 as it stands, 28 Dec 2026, night (registered adaptation)
+- **Form.** The one director became one chief and three directors, because one mind brings one habit ([trial 1](trial-1/RESULTS.md)). The page is `draft/direction.md`, the shelf `draft/shelf.md`, two drawers in place of twelve cards.
+- **Tried.** [Trial 2](trial-2/RESULTS.md): better in two of three orders and clearly less alike than today's guide. [Trial 3](trial-3/RESULTS.md): the chief's three ways make the difference, not the number of directors. [Trial 4](trial-4/RESULTS.md): the chief's check of what an
+  audience would see coming makes every one of five films better.
+- **Audited** blind by GPT-6.3 Astra at xhigh, his choice of auditor for tonight: `audits/ASTRA.md`, what became of each finding in `audits/ANSWER.md`.
+- **His choice.** "Küçük Sinema" on his Desktop, one page: three orders, two drawn films each, unnamed. Which film is which: `trial-2/DRAWN-films.json` (Y1, Y2, Y3 with the page, X2, 2B, 3A today's guide; the closed drawer holds what the jury put first: 1A and 3B, 1B; `trial-2/plans/`). Do not tell him before he has chosen.
+- **Going in, on his choice:** `draft/direction.md` and `draft/shelf.md` into the guide; in `craft.md` "Try the held view before a camera move. A move needs …" becomes "What the camera is and whether it moves is the film's law, decided in [direction](direction.md). Inside that law a move needs …"; production is 4, review is 5, SKILL lists
+  direction as 3. The finished folder lies ready in `~/.local/share/dxb/studies/2026-12-28-trial/t2/guide-v3/`. "Hand-over to the video model" is untouched.

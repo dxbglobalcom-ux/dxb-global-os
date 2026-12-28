@@ -1,6 +1,6 @@
 # The shelf of ways of filming
 
-The first drawer is opened at B of [direction](direction.md), the second at C, after the questions. Read the line, decide, and only then look at the film. Every film here was watched in December 2026, the three from eyecannndy.com as excerpts ([ads](../../../work/jobs/20261228-cekim-tarzlari/FILMS-how-18-famous-ads-were-shot.md) · [honoured ads](../../../work/jobs/20261228-cekim-tarzlari/HONOURED-16-ads-and-their-camera.md) · [admired shots](../../../work/jobs/20261228-cekim-tarzlari/SHOTS-20-the-world-admires.md) · [platform lists](../../../work/jobs/20261228-cekim-tarzlari/PLATFORM-LISTS-and-our-recipes.md)). "Our road" is a judgement until a film of ours has shown it. The shelf stays open: what fits none of these may be right.
+The first drawer is opened at B of [direction](direction.md), the second at C, after the questions. Read the line, decide, and only then look at the film. Every film here was studied in December 2026. No seconds in the first drawer means the whole film carries the way; a shot was watched closely in the seconds named and more loosely around them; the ones from eyecannndy.com are excerpts ([ads](../../../work/jobs/20261228-cekim-tarzlari/FILMS-how-18-famous-ads-were-shot.md) · [honoured ads](../../../work/jobs/20261228-cekim-tarzlari/HONOURED-16-ads-and-their-camera.md) · [admired shots](../../../work/jobs/20261228-cekim-tarzlari/SHOTS-20-the-world-admires.md) · [platform lists](../../../work/jobs/20261228-cekim-tarzlari/PLATFORM-LISTS-and-our-recipes.md)). "Our road" is a judgement until a film of ours has shown it. The shelf stays open: what fits none of these may be right.
 
 ## First drawer: the way, one for the film
 | The viewer must believe | Way | Wrong when | Look at | Our road |
@@ -22,12 +22,13 @@ The first drawer is opened at B of [direction](direction.md), the second at C, a
 **What the camera can be**, for the law: nobody, a picture that waits · a guest who stays seated · a friend at arm's length · someone tied to one body · a thing that was there · a machine that lands exactly · an eye that only withdraws · one more body in the wind. In Penny's [The Wish](https://youtu.be/cjNOmfhiWyE) it is a seated guest in the real kitchen and never rests in the mother's wish (show only 1:15–1:24 and 3:17–3:50).
 
 ## Second drawer: the means, one job for each moment
-Most strong passages do two jobs in a row, such as wait and then turn. Fifteen seconds carry two, a minute three or four.
+Most strong passages do two jobs in a row, such as wait and then turn. Vary distance and tempo as attention demands, never to fill a number.
 
 **Point** · "that, out of everything"
 - *A long way in to something small, which then acts.* Harms when the thing only lies there. [Notorious](https://youtu.be/reWOxLvp5sA) 0:00–0:36.
-- *Fast cuts, the same spot of the screen every time.* Harms calm films. [Fury Road](https://youtu.be/CR7ejkmf8Y4) 0:09–0:40.
+- *Fast cuts, the thing that matters nearly always in the middle third of the screen.* Harms calm films. [Fury Road](https://youtu.be/CR7ejkmf8Y4) 0:09–0:40.
 - *Only one thing is lit, or the light finds it.* Harms when everything must be read.
+- *First the one detail only this product has, then the whole.* Harms when the detail could be any product's, however fine it looks. Same study, a watch crown against gears.
 
 **Make wait** · "come on, show me"
 - *A still, far view in which someone comes nearer, and people who care about it.* Harms when nobody in the picture hopes or fears. [Lawrence, the well](https://youtu.be/jj8nz59W6IQ) 1:34–3:15.
@@ -36,9 +37,10 @@ Most strong passages do two jobs in a row, such as wait and then turn. Fifteen s
 - *The same frame again.* Harms when nothing in it has changed. Frontline19 0:36, 0:52, 1:22, 1:50.
 
 **Take in** · "I am there"
-- *Tied to a walking body, through doors and changing light, past people who react.* Harms when nobody on the way reacts. [Goodfellas](https://youtu.be/OJEEVtqXdK8) 0:08–2:14.
+- *Tied to a walking body, through doors and changing light, past people who react.* Harms when nobody on the way reacts. [Goodfellas](https://youtu.be/OJEEVtqXdK8) 0:08–2:14; at 1:51 the camera leaves the couple and follows a table until it is set down for them.
 - *From inside the thing, looking out at a face that wants something.* Harms when it is only a joke of angle. IKEA "Make Space", `object-portal` at eyecannndy.com.
 - *Crawling among things, from detail to people in one breath.* IKEA "Infinite Play", `probe` at eyecannndy.com.
+- *From the passenger's seat, then a cut to the same table seen from outside.* Harms when the thing that joins the two views is lost. Our own [grey study](../../../work/Codex/2026-12-28%20-%20Camera%20studies/Summary.md): preferred to a longer camera flight, by model readers only.
 
 **Turn** · "now I see it differently" (needs a wrong or partial picture first)
 - *The view widens and something new enters.* Harms when nothing enters. [Barry Lyndon](https://youtu.be/cqo3B7sPee0) 1:38–1:58 · Epic Split 0:18–0:42.
@@ -47,6 +49,8 @@ Most strong passages do two jobs in a row, such as wait and then turn. Fifteen s
 - *The place turns into another around the person.* Harms when the second place says nothing new. The Wish 1:15–1:24 · Hornbach 0:28–0:30.
 - *A sound joins two places, and we were wrong.* Once in a film, never about the product. [Two doors](https://youtu.be/nAcNner6AzY) 2:03–2:29.
 - *The law is broken.* Hornbach 0:49, the first open space in the film.
+- *Time runs backwards, from the harm to its small cause.* Harms when the cause is not worth the way back. AT&T [Close to Home](https://youtu.be/jtQ9H1MrrPo) about 3:03–3:41.
+- *A hidden cut: something dark crosses, and the street has become another place.* It also joins two runs of our video model. Harms when the cover fills the picture for long. Salomon, `pedestal-salomon_0` at eyecannndy.com.
 
 **Let have** · "stay on it"
 - *The thing slowed, the person at living speed.* Slowed products gain in experiments; slowed people enjoying them can look paid. Sony [Balls](https://youtu.be/0_bx8bnCoiU) 0:13–0:33.
@@ -55,10 +59,11 @@ Most strong passages do two jobs in a row, such as wait and then turn. Fifteen s
 - *One thing nailed to the frame while the world runs.* Rimowa, `fixed-cam` at eyecannndy.com.
 - *An eye that only withdraws, cut into pieces across the film.* Makes a task endless. Under Armour [Phelps](https://youtu.be/mDQDTPWNcQ0) 0:14–1:11 (swimwear).
 
-## What goes together, what fights
+## What tends to go together, what tends to fight
+Tendencies, not rules: a film that breaks one on purpose may be the better for it.
 - Wide asks for long, near for short. Fast cutting asks for one spot on the screen. A travelling camera asks for light that changes from room to room. Loud asks for a silence after it.
 - Outline fights recognition. Depth fights speed: a small figure at the back needs seconds. An unbroken walk fights a short slot. A zoom keeps the viewer outside; walking in takes them along.
 - Several places or people may each have their own law. Inside each, one distance, one light, one tempo.
 
 ## Left off, and why
-The stretching background (dolly zoom): the viewer thinks of the trick. The long wandering take: it needs minutes. Transitions for their own sake: worn out. Names of moves: the same name means opposite things on different platforms, so write what is seen, what sets it off and where it lands. For the prompt of a chosen move, take a recipe from `/kisayol`; none has been proved on a film of ours yet.
+Not studied yet, so not judged: focus that travels from one thing to another, the whip pan, the hand-held camera close to a face. The stretching background (dolly zoom): the viewer thinks of the trick. The long wandering take: it needs minutes. Transitions for their own sake: worn out. Names of moves: the same name means opposite things on different platforms, so write what is seen, what sets it off and where it lands. For the prompt of a chosen move, take a recipe from `/kisayol`; none has been proved on a film of ours yet.
