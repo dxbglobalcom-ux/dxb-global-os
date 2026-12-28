@@ -1,6 +1,16 @@
 # Camera studies, 28 December 2026
 
-The CEO requested independent tests of immersive 3D travel, scale and continuous shots. Only findings surviving a comparison are offered to the lead of [direction, part 1](../../jobs/20261228-cekim-tarzlari/PLAN.md). The lead's trial, guide, approval sequence and budget are unchanged. These are silent, fictional shot studies.
+The CEO requested independent tests of immersive 3D travel, scale and continuous shots. Only findings surviving a comparison are offered to the lead of [direction, part 1](../../jobs/20261228-cekim-tarzlari/PLAN.md). The lead's trial, guide, approval sequence and budget are unchanged. The initial comparisons were silent. The subsequent one-film preview has an original soundtrack.
+
+## One private film
+
+[ORIEL · Zamanın Kalbi, 25 seconds](<http://127.0.0.1:8199/?play=film/%4008%20-%20Saat%20%C2%B7%20Kamera%20denemeleri/09%20-%20Zaman%C4%B1n%20Kalbi%20%C2%B7%20ORIEL%20%C2%B7%2025%20sn.mp4>) · [scope and example](../../jobs/20261228-cekim-tarzlari/PLAN.md#2-how-the-director-chooses-and-invents)
+
+The CEO used five or six approaches as an example and later asked to see one combined watch film. The team chose 25 seconds. The film stands outside the equal-duration comparisons. The agency guide and writing method were not changed by this work.
+
+The Opus 5.6 High directing run wrote a new 3D camera path, choreography, lighting and timing sheet using the existing fictional watch. One continuous render links a moving reflection, blue crown, travelling macro along the hand, gear detail, release, orbital view of separated parts, return and final illuminated mark. The director session timed out before its own report. The Blender job continued through all 600 frames. Astra checked the sequence, encoded the unchanged render and mixed a new instrumental score and mechanical effects made with Sound. The strap returns at 19.792 s, the final closing sound at 19.80 s. The gears are illustrative. No working-calibre or physical assembly claim.
+
+[Private production directory](file:///home/dxb/.local/share/dxb/studies/hat-cinema-1228/craft-review/motion/oriel25/). The render log and qc/wait.log confirm 600 PNGs. Python qc/timing.py checked component offsets and return over 600 samples. Bash qc/finish.sh and qc/review.py verified 600 successive timestamps, 24 fps, 1280 × 720, 25.000 s on both streams, 48 kHz stereo AAC, audio correlation 0.999914 with the premix, −17.5 LUFS and −1.6 dBTP. The lead listened to the entire final audio and inspected the key and rapid frames. An independent reader checked all 600 frames as sequential thumbnails and found no visible continuity break. The final push darkens and crops the lower case while keeping the name visible. Normal-speed playback on the CEO's own display and his judgement remain unverified. Python qc/player.py checked 40,374,381 identical bytes, two range requests, thumbnail and deep link. All 280 earlier items were retained. No public release.
 
 ## Current trial
 
