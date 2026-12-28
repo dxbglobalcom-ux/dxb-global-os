@@ -1,25 +1,24 @@
 # 3 · Direction
 
-Between script and mock-up one director decides how the film is seen, heard and played, also when the script arrives fixed and when the budget is small. Keep the [shelf](shelf.md) closed until step 5: whoever starts from a move or a famous film ends with that film again.
+Between script and mock-up it is decided how the film is seen, heard and played, also when the script arrives fixed and when the budget is small. One chief director answers for it. For a new film three directors, each alone, then offer a way; for a small variation of a film that exists, one. The reason is counted: twelve plans by separate directors for three different orders came out with the same still camera, the same silence and the same ending, and those for one order were nearly the same film. One mind, however good, brings its habit.
 
-1. **Locks.** Mark what may not change: words, order, length, product facts, marks, money. The rest is yours. If the film claims that something really happened, say now which real evidence shows it. A generated picture proves nothing.
+**A. The question sheet**, by the chief, half a page. The [shelf](shelf.md) stays shut.
+1. *Locks.* What may not change: the client's words, order, length, product facts, marks, money. What our own writer wrote is offered, not locked, except the idea and the exact words. If the film claims that something really happened, name the real evidence now. A generated picture proves nothing.
+2. *The second.* The one second the film exists for. What does the viewer expect just before it, what do they know or feel just after? What is kept from them until then: a face, a cause, a place, an outcome? If nothing is kept back and nothing changes, return to [creative direction](creativity.md).
+3. *The viewer.* What must they believe for that second to work? Who knows more, they or the person on the screen?
+4. *The size.* What does this client deserve to have seen that nobody could see standing in the room? A corner shop may need one small thing done perfectly. A brand that wants to be loved needs a picture people have not met before.
 
-2. **The second.** Find the one second the film exists for. What does the viewer expect just before it, and what do they know or feel just after? What do you keep from them until then: a face, a cause, a place, an outcome? If nothing is kept back and nothing changes, the fault is in the idea. Return to [creative direction](creativity.md).
+**B. Three ways**, by the chief. Now open the first drawer. Choose three that can each carry the belief and that differ in what the camera *is* and in what moves: camera, people, light, time or the place itself. At most one of them rests on a still camera. One may be missing from the shelf. Give each director one, in one line: the way and what the viewer must believe. No shots, no film titles, no word about the others.
 
-3. **The viewer.** What must they believe for that second to work? Where are they: watching, beside someone, inside someone, spoken to, somewhere nobody meant them to be? Who knows more, they or the person on the screen?
+**C. The treatment**, by each director alone, from the script, the sheet, the one way and the second drawer.
+5. *The law.* One sentence: what the camera is in this film and what it may never do. What moves, while the rest holds still for it. If the law is ever broken, then once, at the second. The product obeys it too.
+6. *The moments.* What must each do to the viewer: point, make wait, take in, turn, or let have? Write what the shot opens on, what sets it off, what it lands on. A move with neither cause nor landing goes. Where do you dare to show nothing? Does a frame come back with one thing changed?
+7. *One feeling.* What performance, place, light, colour, cut, sound and music each do before the second and after it. Change whichever says something else. Take the busiest device out. If nothing is lost, leave it out.
 
-4. **Two films.** Write two whole treatments, three sentences each, in which the viewer finds out in a different way. The same shots in another style do not count. In one of them the camera never moves.
+**D. The choice.** Put the three side by side as plain drawn frames with the words. Someone who has read none of the reasons says which picture stayed, what was offered and which film they would show a friend. The chief chooses, names the strongest one refused and what it would have done better, and takes over from it only what obeys the chosen law.
 
-5. **The way.** Open the shelf's first drawer. Choose the way that carries the belief of step 3, or one that is not there. Name the strongest one you refuse, and what it would have done better.
+**E. Unlike the last.** Our habits, as counted: every frame locked · a hand on an object as the opening · an earlier frame repeated as the pay-off · a finger-wide gap that closes · sound dropping to a breath at the turn · no music · ten even shots · the name on a plain field for four seconds. Each can be right. More than three together is the habit and not the film: change the most comfortable one and keep the idea. Then compare opening, law, second and ending, in verbs, with the last ten films in the log.
 
-6. **The law.** Say in one sentence what the camera *is* in this film and what it may never do. Then choose what moves: camera, people, light or time. The others hold still for it. Keep the law long enough to be felt. If it is ever broken, it is broken once, at the second of step 2. The product obeys it too. A film that is funny or tense by itself may need no more than a still frame and good timing.
+**F. Try it.** Make the second and its neighbours in quick grey with sound, in two or three timings. Watch them small. The better picture may correct the script where it is free.
 
-7. **The moments.** Go through the script by the second. What must each moment do to the viewer: point, make wait, take in, turn, or let have? Choose its means from the second drawer. Write what the shot opens on, what sets it off and what it lands on. A move with neither cause nor landing goes. Ask where you dare to show nothing, and whether a frame should come back with one thing changed.
-
-8. **One feeling.** Write what performance, place, light, colour, cut and sound each do before the second and after it. Change whichever says something else. Then take the busiest device out. If the film loses nothing, leave it out.
-
-9. **Unlike the last.** Set opening, law, second and ending beside the last ten films in the log, in verbs, without names or colours. If they repeat, change the most habitual choice and keep the idea.
-
-10. **Try it.** Make the second and its neighbours three times in quick grey with sound: once moving, once still, once with other timing. Watch them small. Let the pictures decide, and let the better one correct the script where it is free.
-
-**Hand over** one page with the brief: the second, the way and the refused one, the law, the moments with their frames, what each craft does, the hardest shot and its fallback. When the film is finished, add one line to the log, `~/.local/share/dxb/clients/FILM-LOG.md`: way · law · opening · second · what came back · ending.
+**Hand over** one page with the brief: the second, the way and the refused one, the law, the moments with their frames, what each craft does, the hardest shot and its fallback. When the film is finished add one line to `~/.local/share/dxb/clients/FILM-LOG.md`: way · law · opening · second · what came back · ending.
