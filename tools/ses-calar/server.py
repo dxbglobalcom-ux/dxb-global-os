@@ -19,6 +19,11 @@ TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg":
 NOTES = f"{DATA}/notes.json"  # his notes and questions on a voice, and our answers; sessions use notes.py
 MAKERS = ("Astra", "Opus")  # a film named after a maker is that maker's, whichever folder it lies in
 SEEN = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+def film_folder(d):  # the film folders stand in "Filmler" on his desktop; an older place still works
+    p = f"{DESK}/Filmler/{d}"
+    return p if os.path.isdir(p) else f"{DESK}/{d}"
+
+
 COPIES = ("Arşiv - Aynı kayıtların kopyaları", "Diğer kopyalar")
 PORT = int(os.environ.get("SES_PORT") or 8199)
 HEARTBEAT = 5
@@ -112,15 +117,15 @@ def films():
                 author = next((m for m in MAKERS if re.search(rf"\b{m}\b", n)), title)
                 yield f"film/@{folder}/{n}", p, title, author
     for d, (maker, job) in FILMS.items():
-        try: names = [n for n in os.listdir(f"{DESK}/{d}") if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
+        try: names = [n for n in os.listdir(film_folder(d)) if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
         except OSError: continue
         for n in sorted(names, key=natural):
             who = next((m for m in MAKERS if re.search(rf"\b{m}\b", n)), maker)
-            yield f"film/{d}/{n}", f"{DESK}/{d}/{n}", who, job
+            yield f"film/{d}/{n}", f"{film_folder(d)}/{n}", who, job
     for key, (d, _) in MORE.items():
-        try: names = [n for n in os.listdir(f"{DESK}/{d}") if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
+        try: names = [n for n in os.listdir(film_folder(d)) if not n.startswith(".") and os.path.splitext(n)[1].lower() in SEEN]
         except OSError: continue
-        for n in sorted(names, key=natural): yield f"film/{key}/{n}", os.path.normpath(f"{DESK}/{d}/{n}"), "", OURS
+        for n in sorted(names, key=natural): yield f"film/{key}/{n}", os.path.normpath(f"{film_folder(d)}/{n}"), "", OURS
 
 
 def place(rel):  # id -> the file itself, or None for anything that is not one of ours
@@ -129,7 +134,7 @@ def place(rel):  # id -> the file itself, or None for anything that is not one o
         if len(parts) == 3 and parts[1].startswith("@"):
             return project_path(parts[1][1:], parts[2])
         ok = len(parts) == 3 and (parts[1] in FILMS or parts[1] in MORE) and parts[2] not in ("", ".", "..") and os.path.splitext(parts[2])[1].lower() in SEEN
-        return os.path.normpath(f"{DESK}/{MORE.get(parts[1], [parts[1]])[0]}/{parts[2]}") if ok else None
+        return os.path.normpath(f"{film_folder(MORE.get(parts[1], [parts[1]])[0])}/{parts[2]}") if ok else None
     p = os.path.normpath(f"{ROOT}/{rel}")
     return p if p.startswith(ROOT + "/") and os.path.splitext(p)[1].lower() in TYPES else None
 

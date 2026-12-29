@@ -11,7 +11,8 @@ def where(i):
     if i.startswith("film/@"):
         i = i.removeprefix("film/@")
     elif i.startswith("film/"):
-        return f"{DESK}/{i.removeprefix('film/')}"
+        p = i.removeprefix('film/'); f = f"{DESK}/Filmler/{p}"
+        return f if os.path.exists(f) else f"{DESK}/{p}"
     return f"{DESK}/DxB - Ses Kütüphanesi/{i}"
 def load(n, d):
     try:
