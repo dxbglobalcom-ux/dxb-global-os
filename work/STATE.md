@@ -27,6 +27,8 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
+2026-12-29, evening — B43, scripts and voices for Ayakkabıcı Nuri: closed and saved, nothing runs. 18 scripts written, none chosen by him; "Çaldılar" voiced three times on the local engines, all refused; his finding: it holds a dialogue and no advert. [Where it stands](jobs/20261229-senaryo-tarifi/README.md).
+
 2026-12-28 — B43. The [cobbler preview](Codex/2026-12-28%20-%20Camera%20studies/Summary.md#cobbler-preview) is in DxB Ses Çalar with two voice auditions. ORIEL music C was a preference for this one watch.
 
 2026-12-28, night — B43: [Astra’s independent camera tests](Codex/2026-12-28%20-%20Camera%20studies/Summary.md) are available to the direction lead in a separate folder. Opus 5.6 and Astra weighed the advertising guide apart; eighteen famous ads watched and measured, directors' own words read. Both name the same gap: nobody decides as the director. Plan written, he agreed. Two sentences against retelling an admired ad left the guide on his word. [Job folder](jobs/20261228-cekim-tarzlari/PLAN.md). Later that night (second session): 16 honoured ads, 20 admired shots and the platforms' camera lists studied; first draft of the director's page tried blind: better films in two of three orders, but all twelve alike, so it was rebuilt with three separate directors per film. [Trial 1](jobs/20261228-cekim-tarzlari/trial-1/RESULTS.md). Third session: the rebuilt page won [trial 2](jobs/20261228-cekim-tarzlari/trial-2/RESULTS.md), better in two of three orders and clearly less alike; [trial 3](jobs/20261228-cekim-tarzlari/trial-3/RESULTS.md) showed that the chief's three ways make the difference; [trial 4](jobs/20261228-cekim-tarzlari/trial-4/RESULTS.md) that a chief's check of what an audience sees coming betters every film tried. Audited blind by Astra, two A and five B findings fixed. Six films drawn for him.
@@ -135,6 +137,8 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-16" and the sections before it.
 
 ## Next
+
+B43, scripts and voices — nothing is ordered. Wait until he brings it up, then one short thread, one step at a time; first read the last part of [the record](jobs/20261229-senaryo-tarifi/README.md).
 
 B43 — The independent inventory and direction study remain in trial. Close the evidence gaps before the remaining comparisons. The later music, sound and editing study has four questions and the same depth in scope. Job b43-camera-1228.
 
