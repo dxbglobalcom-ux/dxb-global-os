@@ -33,7 +33,7 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 2026-12-30 — [DxB 4](Codex/2026-12-30%20-%20DxB%204/Summary.md) is in the shared skill inventory for explicit selection in Claude Code and Codex. DxB 3 remains the default.
 
-2026-12-30 — [Request review](Codex/2026-12-30%20-%20Request%20review/Summary.md#lead-visibility) restricted the new lead visibility instruction to Codex and restored the prior shared files.
+2026-12-30 — [Request review](Codex/2026-12-30%20-%20Request%20review/Summary.md#management-judgment) added the single management principle to the existing Codex lead guidance and verified its committed copy.
 
 2026-12-30 — B43. [Private agency trial](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md) tested typed orders, compared 180 proposals and preserved six film studies. He rejected the initial screen. Opus delivered the [lighting module](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md#morning-checks). Astra checked the [new glass and light](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md#design-review) on the Opus entry and proposals. The earlier order records are intact. The CEO rejected the [desktop preview](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md#desktop-preview-and-rejection). The direct caller recovered the stopped job. [Form and tone trial](Codex/2026-12-30%20-%20Advertising%20format%20trial/Summary.md) tested and reviewed in separate private writer rooms. The original dialogue exercise stayed intact. The production guide is unchanged. [Phone launch trial](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#phone-launch-trial) made privately with a fictional order. The Opus writer chose its own references. He enjoyed the script and raised a pronunciation question and later noted it could fit the character. [Format review](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#format-review). [Box performance trial](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#box-performance-trial) was judged flat. The [Opus box trial](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#opus-box-trial) uses the original idea, a working guide copy and Attım recipe, with Astra directing VoxCPM2. He especially liked the rewrite. [Writing inputs preserved](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#writing-preservation). Group 17, item 3. [Original creative inputs and independent copy](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#original-creative-writing-inputs) preserved. He likes the ideas in Dublajlı olsun and Üstü Sizde Kalsın. He found the latter’s delivery flat and the advertising lost in the later dialogue trials. [Revised Nuri trial brief](jobs/20261229-senaryo-tarifi/tarif.md) for a single client reading example. The [18 original scripts](jobs/20261229-senaryo-tarifi/README.md) remain unselected. No guide change. [ElevenLabs versions of the earlier PDF trio](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#elevenlabs-trio) are in player group 15. [VoxCPM2 references](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#two-voxcpm2-references) preserved and both edits reproduced. [Writing and performance provenance](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#writing-and-performance-provenance) checked across all three engines.
 
@@ -148,7 +148,7 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 Job quality — The lead passes along the specific requirements of the next order.
 
-Request review — Positive live Astra attachment and reporting through a reconnect remain unverified. The agency first look and later Fast Hand issues remain separate.
+Request review — The Codex lead guidance is installed. Live placement on reconnect remains unverified. The agency design stays paused.
 
 DxB 4 — The separate agency design trial is using the division of work he chose. The default remains unchanged.
 
@@ -243,7 +243,7 @@ real product photos — the setting must belong to the product.
 
 - Job quality — The selected scope is recorded. The wording is available for his review.
 
-- Request review — The Codex-only correction is ready for review. No lead was moved.
+- Request review — The Codex-only management update is ready for his review. No new approval stages.
 
 - DxB 4 — Any replacement of DxB 3 awaits his decision after trials.
 

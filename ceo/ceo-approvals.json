@@ -5613,5 +5613,12 @@
     "conditions": "The CEO restricted this change to Astra in Codex. Claude Code keeps its prior instructions. A different location needs his direction. The existing job-specific absence exception and verified handovers remain in scope. This does not authorize taking control of his desktop.",
     "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, instruction 1308, explanation and proposed coverage 1424, confirmation 1431, scope correction 1881.",
     "where": "~/.codex/AGENTS.md, Visible lead. The single-session placement check is in the Astra workstation."
+  },
+  "astra-management-judgment-2026-12-30": {
+    "date": "2026-12-30",
+    "what": "The CEO chose one management principle in the existing Codex lead guidance. Astra owns the requested outcome, anticipates rejection against the actual brief, sees corrections through and preserves specialist discretion.",
+    "conditions": "Codex only in DxB Global OS. No new approval stages or changes to Claude Code.",
+    "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, proposal 2703, instruction to apply and commit 2718.",
+    "where": "~/.codex/AGENTS.md, Visible lead. Workstation commit 12761c5, codex-workspace.md."
   }
 }
