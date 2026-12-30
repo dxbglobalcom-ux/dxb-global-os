@@ -29,6 +29,8 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 2026-12-30 — [Job quality](Codex/2026-12-30%20-%20Job%20quality/Summary.md) is set per request. The vision stays intact. All work remains subject to measurement and verification.
 
+2026-12-30 — [Astra dictation](Codex/2026-12-30%20-%20Bitig%20dictation/Summary.md) restored to original Bitig with DxB terms, workstation d28b070. Installed worker matched the original byte for byte.
+
 2026-12-30 — [DxB 4](Codex/2026-12-30%20-%20DxB%204/Summary.md) is in the shared skill inventory for explicit selection in Claude Code and Codex. DxB 3 remains the default.
 
 2026-12-30 — [Request review](Codex/2026-12-30%20-%20Request%20review/Summary.md#authority-correction) traced an unauthorized agency transfer to an Astra relay. The installed handover check rejects it. Both clients received scoped reminder wording. Local timing and paired response tests recorded.
