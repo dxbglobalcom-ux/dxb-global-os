@@ -1,5 +1,7 @@
 # B43 · Choosing form and tone
 
+[Separate agency and studio rehearsal](Agency.md) · The later trial uses no example collection. The comparison below predates that instruction.
+
 The CEO wants commercials that differ in story, persuasion and filming. He asked whether prior preferences or the reference library were drawing the work toward comedy. Preserve the full Opus dialogue exercise for genuine exchanges. Keep each customer’s material private. This is a private paper trial. Client presentation is on hold. The live guide and company roles are unchanged.
 
 [Evidence and results](Evidence.md) · [Initial independent review](SOL.md) · [Earlier phone and dialogue work](../2026-12-29%20-%20Dialogue%20trial/Summary.md#format-review)
