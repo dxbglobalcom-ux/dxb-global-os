@@ -202,14 +202,19 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
   its contract written — audited where §1's exception holds — and committed · built, its scope green (§5) ·
   the audit's findings fixed, the scope of the fixes green and the records written (a job with no contract has the last two).
-- **Complete transfer by 50% of usable context in both clients** <!-- CEO-OK: transfer-complete-by-50-2026-12-22 -->.
+- **Codex Astra only, temporary trial (30 December 2026).** This replaces the 40/45/50 percent
+  reminders and deadlines for Astra in DxB 3 and DxB 4. Check usable context during long turns.
+  No context handover warning before 95%, including at 50%. At 95% prepare the transfer and
+  start no new phase. Complete transfer with verified acceptance by 98%. Preserve the clean
+  breaks, ownership checks and direct CEO exceptions below. Claude's thresholds are unchanged.
+- **Claude only during this trial: complete transfer by 50% of usable context** <!-- CEO-OK: transfer-complete-by-50-2026-12-22 -->.
   Before starting a phase, budget its work, checks, records, helper results and transfer. Check
   usage during long turns, cap output and recheck before large operations. At 40% reassess.
   If the phase cannot safely finish before 45% with time for successor confirmation by 50%,
   transfer at the earlier clean break. Commit the work, finish running checks and send the report.
   From 45% start no new phase. Close the current step and verify the transfer via `handover.md`.
-  The percentages are internal defaults. Under core §1, follow a direct CEO exception for its
-  stated session. If he says to continue to 60%, continue past 50% and use 60% for that session.
+- **Both clients.** The percentages are internal defaults. Under core §1, follow a direct CEO exception for its
+  stated session.
   A reminder is not a technical limit. The lead cannot extend the deadline on its own.
   At the applicable deadline, stop project work, safeguard
   pending work, report the missed deadline and complete only the transfer or report its blocker.

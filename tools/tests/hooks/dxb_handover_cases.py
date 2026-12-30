@@ -16,11 +16,9 @@ from dxb_session import main
 class HandoverCases:
     def test_direct_exception_precedes_defaults_even_on_repeated_and_stop_prompts(self):
         self.run_job("claim", self.a, paths=["work/example"])
-        for pct in (40, 45, 50, 55, 60):
+        for pct in (95, 98):
             self.footer.write_text(json.dumps({"used_pct": pct}))
             for event in ("PostToolUse", "UserPromptSubmit", "Stop"):
-                if pct == 40 and event != "PostToolUse":
-                    continue
                 hint = self.event(self.a, event, prompt="Continue to 60% for this session.",
                                   stop_hook_active=False)
                 with self.subTest(pct=pct, event=event):
@@ -29,7 +27,7 @@ class HandoverCases:
                     self.assertIn("direct instruction for this session takes precedence", scope)
                     self.assertIn("continue to that limit", scope)
                     self.assertIn("A relay grants no exception", scope)
-                    if pct >= 50:
+                    if pct >= 98:
                         self.assertIn("Deadline reached", default)
     @patch("dxb_session.apply_turn", return_value=True)
     def test_project_pointers_reach_both_seats(self, _change):
@@ -48,24 +46,24 @@ class HandoverCases:
             self.assertIn("unavailable", result)
 
     def test_live_footer_uses_percentage_when_thread_meter_is_missing(self):
-        for pct, expected in ((44.99, 40), (45, 45), (49.99, None), (50, 50), (1, None)):
+        for pct, expected in ((94.99, None), (95, 95), (97.99, None), (98, 98), (1, None)):
             self.footer.write_text(json.dumps({"used_pct": pct, "tokens": 500000}))
             msg = self.event(self.a, "PostToolUse")
             if expected is None:
                 self.assertEqual("", msg)
             else:
                 self.assertIn(f"threshold {expected}%", msg)
-        self.assertFalse(self.footer.with_suffix(".handover-50").exists())
+        self.assertFalse(self.footer.with_suffix(".handover-astra-trial").exists())
 
-    def test_first_whole_token_at_45_percent_for_each_usable_window(self):
-        for window, first in ((828400, 372780), (258400, 116280), (1000001, 450001)):
+    def test_first_whole_token_at_95_percent_for_each_usable_window(self):
+        for window, first in ((250000, 237500), (828400, 786980), (258400, 245480), (1000001, 950001)):
             with self.subTest(window=window), patch("dxb_session.thread_usage") as meter:
                 meter.return_value = (first - 1, window)
-                self.assertIn("Plan the handover", self.event(self.a, "PostToolUse"))
+                self.assertEqual("", self.event(self.a, "PostToolUse"))
                 self.assertEqual("", self.event(self.a, "PostToolUse"))
                 meter.return_value = (first, window)
                 hint = self.event(self.a, "PostToolUse")
-                for phrase in ("threshold 45%", "No new phase", "clean break", "claim the job", "Handover pending"):
+                for phrase in ("threshold 95%", "No new phase", "clean break", "claim the job", "Handover pending"):
                     self.assertIn(phrase, hint)
                 meter.return_value = (first + 1, window)
                 self.assertEqual("", self.event(self.a, "PostToolUse"))
@@ -84,7 +82,7 @@ class HandoverCases:
         base = self.root / "sessions"
         path = base / "2026/12/16" / f"rollout-example-{sid}.jsonl"
         path.parent.mkdir(parents=True)
-        def record(n, window=828400):
+        def record(n, window=250000):
             meta = {"type": "session_meta", "payload": {"id": sid, "cwd": str(self.root / "work")}}
             info = {"model_context_window": window, "last_token_usage": {"total_tokens": n},
                     "total_token_usage": {"total_tokens": 2000000}}
@@ -92,54 +90,54 @@ class HandoverCases:
             path.write_text(json.dumps(meta) + "\n" + json.dumps(event) + "\n")
         self.run_job("claim", self.a, paths=["tools"])
         with patch("dxb_context_usage.SESSIONS", base), patch("dxb_context_usage.ROOT", self.root):
-            record(372779)
-            self.footer.write_text('{"used_pct":54,"tokens":372779}')
-            self.assertIn("Plan the handover", self.event(self.a, "PostToolUse"))
+            record(237499)
+            self.footer.write_text('{"used_pct":54,"tokens":237499}')
+            self.assertEqual("", self.event(self.a, "PostToolUse"))
             self.footer.unlink()
-            record(372780)
+            record(237500)
             with path.open("ab") as out:
                 out.write(b'{"type":"response_item","text":"' + b"x" * 2100000 + b'"}\n')
             self.assertEqual("", self.event(self.c, "PostToolUse"))
-            self.assertIn("threshold 45%", self.event(self.a, "PostToolUse"))
+            self.assertIn("threshold 95%", self.event(self.a, "PostToolUse"))
             self.assertEqual("", self.event(self.a, "PostToolUse"))
             self.assertIn("No new phase", self.event(self.a, "Stop", stop_hook_active=False))
-            record(414199)
+            record(244999)
             self.assertEqual("", self.event(self.a, "PostToolUse"))
-            record(414200)
-            self.assertIn("threshold 50%", self.event(self.a, "PostToolUse"))
+            record(245000)
+            self.assertIn("threshold 98%", self.event(self.a, "PostToolUse"))
             record(12000)
             self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
-            record(372781)
-            self.assertIn("threshold 45%", self.event(self.a, "PostToolUse"))
-            record(150000, 258400)
+            record(237501)
+            self.assertIn("threshold 95%", self.event(self.a, "PostToolUse"))
+            record(255000, 258400)
             self.assertIn("clean break", self.event(self.a, "PostToolUse"))
 
     @patch("dxb_session.apply_turn", return_value=True)
     def test_warm_ping_leaves_the_reminder_for_a_real_prompt(self, _change):
-        self.footer.write_text('{"used_pct":45}')
+        self.footer.write_text('{"used_pct":95}')
         self.run_job("claim", self.a, paths=["tools"])
         turn = str(uuid.uuid4())
         warm = self.event(self.a, "UserPromptSubmit", prompt="  WARM_PING (1/5)", turn_id=turn)
         self.assertIn("Task effort low", warm)
         self.assertNotIn("Astra context", warm)
         self.assertEqual("", self.event(self.a, "Stop", turn_id=turn, stop_hook_active=False))
-        self.assertIn("threshold 45%", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
+        self.assertIn("threshold 95%", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
         self.assertEqual("", self.event(self.a, "PostToolUse"))
 
     @patch("dxb_session.apply_turn", return_value=True)
     def test_failed_recall_does_not_consume_a_reminder(self, _change):
-        self.footer.write_text('{"used_pct":45}')
+        self.footer.write_text('{"used_pct":95}')
         with patch("dxb_session.suggestions", side_effect=OSError):
             self.assertEqual("", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
-        self.assertIn("threshold 45%", self.event(self.a, "PostToolUse"))
-        self.footer.write_text('{"used_pct":45}')
+        self.assertIn("threshold 95%", self.event(self.a, "PostToolUse"))
+        self.footer.write_text('{"used_pct":95}')
         self.assertNotIn("Astra context", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
 
     @patch("dxb_session.apply_turn", return_value=True)
     def test_only_flushed_reminders_count(self, _change):
         for event in ["UserPromptSubmit", "PostToolUse"]:
-            level = 45
-            self.footer.with_suffix(".handover-50").unlink(missing_ok=True)
+            level = 95
+            self.footer.with_suffix(".handover-astra-trial").unlink(missing_ok=True)
             self.footer.write_text(json.dumps({"used_pct": level}))
             for operation in ("write", "flush"):
                 with self.subTest(event=event, operation=operation):
@@ -147,12 +145,12 @@ class HandoverCases:
                     with patch.object(stream, operation, side_effect=BrokenPipeError) as fail:
                         self.event(self.a, event, output=stream, prompt="Continue")
                         fail.assert_called()
-                    self.assertFalse(self.footer.with_suffix(".handover-50").exists())
+                    self.assertFalse(self.footer.with_suffix(".handover-astra-trial").exists())
             self.assertIn(f"threshold {level}%", self.event(self.a, event, prompt="Continue"))
             self.assertNotIn("Astra context", self.event(self.a, event, prompt="Continue"))
 
     def test_concurrent_post_tool_events_send_one_reminder(self):
-        self.footer.write_text('{"used_pct":45}')
+        self.footer.write_text('{"used_pct":95}')
         raw = json.dumps(dict(session_id=self.footer.stem, cwd=str(self.root),
                               model="gpt-6.3-astra", hook_event_name="PostToolUse")).encode()
         with (patch.object(sys, "argv", ["dxb_session.py", "astra"]),
@@ -160,39 +158,7 @@ class HandoverCases:
               patch("dxb_session.Registry", return_value=self.reg), ThreadPoolExecutor(max_workers=8) as pool):
             stdin.buffer.read.return_value = raw
             list(pool.map(lambda _: main(), range(16)))
-        self.assertIn("threshold 45%", json.loads(output.getvalue())["hookSpecificOutput"]["additionalContext"])
-
-    def test_plan_is_not_a_stop_and_deadline_survives_meter_loss(self):
-        self.run_job("claim", self.a, paths=["tools"])
-        with patch("dxb_session.thread_usage") as meter:
-            def at(tokens):
-                meter.return_value = (tokens, 828400)
-                return self.event(self.a, "PostToolUse")
-            self.assertEqual("", at(331359))
-            self.assertIn("Transfer early", at(331360))
-            self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
-            self.assertIn("acceptance by 50%", at(372780))
-            self.assertEqual("", at(414199))
-            self.assertIn("No further project work", at(414200))
-            self.assertIn("Deadline reached", at(455620))
-            meter.return_value = None
-            self.assertIn("Deadline reached", self.event(self.a, "Stop", stop_hook_active=False))
-
-    def test_long_turn_rechecks_each_new_five_point_band_even_without_a_registration(self):
-        def tool(pct):
-            self.footer.write_text(json.dumps({"used_pct": pct}))
-            return self.event(self.a, "PostToolUse")
-        self.assertIn("threshold 50%", tool(51))
-        self.assertIn("No new phase", tool(55))
-        self.run_job("claim", self.a, paths=["tools"], notes={"done": "evidence"})
-        self.assertEqual("", tool(56))
-        self.assertEqual("", tool(59))
-        self.assertIn("No new phase", tool(60))
-        self.assertEqual("", tool(61))
-        self.assertIn("No new phase", tool(65))
-        self.assertEqual("", tool(65))
-        self.run_job("close", self.a, checked=True)
-        self.assertIn("No new phase", tool(91))
+        self.assertIn("threshold 95%", json.loads(output.getvalue())["hookSpecificOutput"]["additionalContext"])
 
     def test_astra_context_is_local_and_warns_once_per_threshold(self):
         import time
@@ -206,15 +172,15 @@ class HandoverCases:
             for pct in [True, -1, 0, 39.99, 101, "45"]:
                 target.write_text(json.dumps({"used_pct": pct}))
                 self.assertEqual(event(), "")
-            target.write_text('{"used_pct":45}')
+            target.write_text('{"used_pct":95}')
             os.utime(target, (time.time()-50,)*2)
             self.assertEqual(event(), "")
             target.touch()
             self.assertEqual(self.event(self.c, "PostToolUse", tool_name="Bash"), "")
-            self.assertIn("threshold 45%", event())
+            self.assertIn("threshold 95%", event())
             self.assertEqual(event(), "")
             self.run_job("claim", self.a, paths=["tools"])
-            target.write_text('{"used_pct":55}')
+            target.write_text('{"used_pct":98}')
             self.assertEqual(self.event(self.a, "PostToolUse", agent_id="child"), "")
             self.assertIn("clean break", event())
             self.assertEqual(event(), "")
@@ -244,8 +210,8 @@ class HandoverCases:
         self.assertNotIn("Handover pending", first)
         self.assertNotIn("dxb-team3", first)
         self.assertNotIn("dxb-team3", self.event(self.a, "UserPromptSubmit", prompt="Neden böyle?"))
-        self.footer.write_text('{"used_pct":45}')
-        self.assertIn("threshold 45%", self.event(self.a, "PostToolUse"))
+        self.footer.write_text('{"used_pct":95}')
+        self.assertIn("threshold 95%", self.event(self.a, "PostToolUse"))
         self.footer.unlink()
         self.assertEqual("", self.event(self.a, "PostToolUse"))
         self.assertIn("Handover pending", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
@@ -269,7 +235,7 @@ class HandoverCases:
 
     @patch("dxb_session.active_goal", return_value=False)
     def test_stop_crossing_threshold_is_one_check_per_turn_and_never_grants_ownership(self, _goal):
-        self.footer.write_text('{"used_pct":91}')
+        self.footer.write_text('{"used_pct":96}')
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
         self.run_job("claim", self.a, paths=["tools"], notes={"done": "test proof"})
         turn = str(uuid.uuid4())
@@ -289,7 +255,7 @@ class HandoverCases:
 
     @patch("dxb_session.apply_turn", return_value=True)
     def test_unregistered_reminders_and_only_active_goals_continue(self, _change):
-        for pct in (45, 50, 55, 60):
+        for pct in (95, 98):
             self.footer.write_text(json.dumps({"used_pct": pct}))
             hint = self.event(self.a, "PostToolUse")
             self.assertIn("claim the job", hint)
@@ -307,28 +273,28 @@ class HandoverCases:
     @patch("dxb_session.apply_turn", return_value=True)
     def test_compaction_rearms_thresholds_and_clears_stop(self, _change):
         self.run_job("claim", self.a, paths=["tools"])
-        self.footer.write_text('{"used_pct":61}')
+        self.footer.write_text('{"used_pct":99}')
         self.assertIn("No new phase", self.event(self.a, "PostToolUse"))
-        self.footer.write_text('{"used_pct":52}')
+        self.footer.write_text('{"used_pct":96}')
         self.assertIn("No new phase", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
         self.footer.write_text('{"used_pct":24}')
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
         self.footer.unlink()
         self.assertNotIn("Handover pending", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
-        self.footer.write_text('{"used_pct":45}')
-        self.assertIn("threshold 45%", self.event(self.a, "PostToolUse"))
+        self.footer.write_text('{"used_pct":95}')
+        self.assertIn("threshold 95%", self.event(self.a, "PostToolUse"))
 
     @patch("dxb_session.apply_turn", return_value=True)
     def test_registry_failures_keep_context_and_review(self, _change):
         self.run_job("claim", self.a, paths=["tools"])
-        self.footer.write_text('{"used_pct":45}')
+        self.footer.write_text('{"used_pct":95}')
         self.event(self.a, "PostToolUse")
         with patch.object(self.reg, "snapshot", side_effect=sqlite3.Error):
             hint = self.event(self.a, "UserPromptSubmit", prompt="Continue")
             self.assertIn("unavailable", hint)
             self.assertIn("Handover pending", hint)
         with patch.object(self.reg, "observe", side_effect=sqlite3.Error):
-            self.footer.write_text('{"used_pct":55}')
+            self.footer.write_text('{"used_pct":98}')
             self.assertIn("No new phase", self.event(self.a, "PostToolUse"))
             self.assertIn("clean break", self.event(self.a, "Stop", stop_hook_active=False))
 

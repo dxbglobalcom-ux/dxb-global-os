@@ -16,11 +16,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
 from dxb_continuity import Conflict, Registry, identity
 from dxb_session import main
 from dxb_handover_cases import HandoverCases
+from dxb_astra_trial_cases import AstraTrialCases
 from dxb_standby_cases import StandbyCases
 from dxb_working_principles_cases import WorkingPrinciplesCases
 
 
-class Jobs(HandoverCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCase):
+class Jobs(HandoverCases, AstraTrialCases, StandbyCases, WorkingPrinciplesCases, unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

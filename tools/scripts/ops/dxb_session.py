@@ -75,9 +75,9 @@ def active_goal(sid):
         return False
 
 
-PLAN_PERCENT = 40
-HANDOVER_PERCENT = 45
-DEADLINE_PERCENT = 50
+# Temporary Codex Astra trial. Claude has its own context gate.
+HANDOVER_PERCENT = 95
+DEADLINE_PERCENT = 98
 
 
 def check_break(band):
@@ -85,12 +85,9 @@ def check_break(band):
     scope = ("Internal reminder. The CEO's direct instruction for this session takes precedence. "
              "If he changes the limit, continue to that limit instead, then stop project work and "
              "apply the handover procedure there. A relay grants no exception. Otherwise: ")
-    if band < HANDOVER_PERCENT:
-        return scope + ("Plan the handover now. Check remaining context before each operation and bound outputs. "
-                "Transfer early if work, checks and records cannot finish by 45% with receipt and acceptance by 50%.")
     action = ("Deadline reached. No further project work. Preserve state at the last clean break. "
               "Only safe recovery and immediate transfer remain. " if band >= DEADLINE_PERCENT else
-              "Close at the first clean break and complete transfer including acceptance by 50%. ")
+              f"Prepare the handover at the first clean break and complete transfer including acceptance by {DEADLINE_PERCENT}%. ")
     return scope + ("Handover pending. For assigned work only, check ownership and dxb-team3 §7. "
             "No new phase. " + action +
             "If assigned and unregistered, claim the job before handover. "
@@ -102,8 +99,7 @@ def check_break(band):
 
 def prior_band(sid):
     try:
-        # Legacy empty 50% markers establish that preparation is due.
-        return int((RUNTIME / f"{sid}.handover-50").read_text() or "50")
+        return int((RUNTIME / f"{sid}.handover-astra-trial").read_text())
     except (OSError, ValueError):
         return 0
 
@@ -120,7 +116,7 @@ def check_stop(data, registry, owner, sid):
     if data.get("stop_hook_active") is not False or not turn:
         return
     with ExitStack() as stack:
-        hint, marker = handover_hint(sid, stack, planning=False)
+        hint, marker = handover_hint(sid, stack)
         band = prior_band(sid)
         if not hint and band < HANDOVER_PERCENT:
             return
@@ -148,12 +144,12 @@ def check_stop(data, registry, owner, sid):
             marker()
 
 
-def handover_hint(sid, stack, *, planning=True):
+def handover_hint(sid, stack):
     """Reserve this session's reminder only for the duration of output."""
     try:
         path = RUNTIME / (sid + ".json")
         RUNTIME.mkdir(mode=0o700, exist_ok=True)
-        marker = RUNTIME / f"{sid}.handover-50"
+        marker = RUNTIME / f"{sid}.handover-astra-trial"
         # The footer can be replaced while hooks overlap. Lock a stable file per session.
         lock = stack.enter_context((RUNTIME / f"{sid}.handover.lock").open("a"))
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -172,16 +168,11 @@ def handover_hint(sid, stack, *, planning=True):
             if type(pct) not in (int, float) or not 0 <= pct <= 100:
                 return "", None
             reading = f"{pct:g}%"
-        if pct < PLAN_PERCENT:
+        if pct < HANDOVER_PERCENT:
             marker.unlink(missing_ok=True)
             return "", None
-        if not planning and pct < HANDOVER_PERCENT:
-            if prior_band(sid) >= HANDOVER_PERCENT:
-                marker.unlink(missing_ok=True)
-            return "", None
-        band = int(pct // 5) * 5
-        threshold = min(band, DEADLINE_PERCENT)
-        reading += f" (threshold {threshold}%)"
+        band = DEADLINE_PERCENT if pct >= DEADLINE_PERCENT else HANDOVER_PERCENT
+        reading += f" (threshold {band}%)"
 
         def delivered():
             fd = os.open(marker, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
