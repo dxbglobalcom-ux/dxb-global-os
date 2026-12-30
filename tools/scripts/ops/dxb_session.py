@@ -76,8 +76,8 @@ def active_goal(sid):
 
 
 # Temporary Codex Astra trial. Claude has its own context gate.
-HANDOVER_PERCENT = 95
-DEADLINE_PERCENT = 98
+HANDOVER_PERCENT = 80
+DEADLINE_PERCENT = 90
 
 
 def check_break(band):

@@ -2,9 +2,9 @@
 
 ## Later Codex-only handover trial
 
-The CEO subsequently requested a temporary change to Astra in DxB 3 and DxB 4. The earlier threshold calculations below predate that decision. The first reminder now occurs at 237,500 of 250,000 usable tokens and the deadline at 245,000. Claude retains its own thresholds. The separate handover page already included the trial in 1731f3053. Leave that commit intact. A future restoration must account for both pages and the hook, without reverting the other handover changes.
+The CEO selected this temporary Codex Astra trial for DxB 3 and DxB 4. The proposal and reply are in the original Opus conversation e647dfb4-947f-4b40-b887-5f5363a76189, lines 485 and 489. Preparation starts at 80% (200,000 of 250,000 usable tokens), with verified acceptance due by 90% (225,000). No earlier context reminders. The margin reduces the risk of compaction before transfer. Claude retains its own thresholds. The measurements below describe the preceding configuration.
 
-Checks on 30 December: `python3 -B tools/tests/hooks/dxb-continuity.test.py` ran 63 tests, OK. Cases cover stale markers, silent 40/45/50 percent readings at prompt, tool and stop events, exact token boundaries, jumps and compaction. `pnpm tools:test tools/tests/hooks/context-gate.test.ts tools/tests/hooks/continuity.test.ts` passed 39 tests including the Claude gate and the continuity suite. `tools/scripts/governance/sync-codex-mirror.sh --check` reported SYNC_OK. No live transfer at 98% or automatic compaction threshold was established.
+On 30 December, `python3 -B tools/tests/hooks/dxb-continuity.test.py` passed 64 tests. Fresh readings replace earlier trial markers or clear them below 80%. Without a reading, an older high marker still signals the deadline. The tests cover exact token boundaries, jumps, compaction, and silent readings including 50%. `pnpm tools:test tools/tests/hooks` passed 221 tests across 12 files, including the Claude gate. `tools/scripts/governance/sync-codex-mirror.sh --check` reported SYNC_OK. No live transfer at the new thresholds was tested.
 
 ## Earlier capacity measurement
 

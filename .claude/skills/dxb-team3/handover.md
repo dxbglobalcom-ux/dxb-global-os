@@ -50,7 +50,7 @@ The lead who spoke with him writes the note. Keep the checks below out of his wa
 **Checks during these steps** — run from the checkout root. Commands below use
 `~/.local/bin/dxb-astra-handoff` unless named otherwise.
 
-- Follow §7's clean breaks and Codex Astra trial thresholds (95% preparation, 98% deadline). Check `~/.local/bin/dxb-astra ctx` between
+- Follow §7's clean breaks and Codex Astra trial thresholds (80% preparation, 90% deadline). Check `~/.local/bin/dxb-astra ctx` between
   phases and during long turns. Use the latest thread context divided by its usable window,
   never cumulative usage. If unavailable, check the fresh terminal percentage. Check even
   without reminders. Pause any goal and carry its remaining scope in the note.

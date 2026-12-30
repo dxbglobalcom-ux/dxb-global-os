@@ -204,8 +204,8 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   the audit's findings fixed, the scope of the fixes green and the records written (a job with no contract has the last two).
 - **Codex Astra only, temporary trial (30 December 2026).** This replaces the 40/45/50 percent
   reminders and deadlines for Astra in DxB 3 and DxB 4. Check usable context during long turns.
-  No context handover warning before 95%, including at 50%. At 95% prepare the transfer and
-  start no new phase. Complete transfer with verified acceptance by 98%. Preserve the clean
+  No context handover warning before 80%, including at 50%. At 80% prepare the transfer and
+  start no new phase. Complete transfer with verified acceptance by 90%. Preserve the clean
   breaks, ownership checks and direct CEO exceptions below. Claude's thresholds are unchanged.
 - **Claude only during this trial: complete transfer by 50% of usable context** <!-- CEO-OK: transfer-complete-by-50-2026-12-22 -->.
   Before starting a phase, budget its work, checks, records, helper results and transfer. Check
