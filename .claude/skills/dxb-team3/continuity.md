@@ -4,6 +4,31 @@ This is the engineering workstation. The CEO chooses one lead per job, Astra in 
 Fable in Claude Code. The registry identifies the session and client. Check the actual model
 separately. A quota observation or an available terminal never assigns a job.
 
+## Where the lead works
+
+From first assignment through delivery, keep one lead reachable in the CEO's VS Code conversation.
+Give progress, blockers, questions and results there. When another client routes a job, it keeps
+the calling conversation informed until the CEO reaches the verified lead. A message left only in
+a detached terminal has not reached him. A claim marked `active` identifies an owner. Check the
+latest actual work and running processes before saying that anyone is working.
+
+- Keep direct work in the conversation he is using. A missing title marker does not justify moving
+  it, starting another lead or asserting a verified editor location. Helpers may work in the background.
+- Before routing work to another lead, and again on reconnect, recovery, each milestone and delivery,
+  check the exact lead's editor tab and reporting route. For a routed Astra run
+  `~/.local/bin/dxb-astra-placement lead UUID` at the project root. For Claude Code verify the
+  actual session and its editor terminal. Match the recipient's own session ID and reply to
+  the assigned ID before it takes charge. A marker proves an attachment, not sole access
+  or receipt of a report. The CEO can switch tabs. A live server, a queue receipt
+  and a terminal outside VS Code do not prove editor placement.
+- If the routed lead loses its verified location, preserve the work and pause new assignments there.
+  The caller reports the interruption in the calling conversation. Reconnect the same owner in VS Code via
+  [handover.md](handover.md) within current permissions. Never silently reroute, duplicate work,
+  close someone else's terminal or wait for a reply in the inaccessible session.
+- Apply the [location exception](handover.md#where-the-handover-happens) only to the work and time
+  the CEO authorized. Bring the status and any pending decisions back to his conversation on return.
+  Ownership, standby and transfer checks still apply.
+
 ## Workstation options for a CEO-assigned job
 
 - **Independent work.** Different leads may own different jobs with disjoint resources at the
