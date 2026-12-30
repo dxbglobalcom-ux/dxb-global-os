@@ -1,5 +1,5 @@
-# THE CUPBOARD — dxb-team3 by default, dxb-4 on request
-Doors: `.claude/CLAUDE.md` §4 → `Skill("dxb-<door>")`.
+# THE CUPBOARD — what this holding holds, and how each drawer opens
+Doors in §4 — dxb-team3 by default, dxb-4 on request.
 Plugins — CLOSED here on his word (2026-09-19), installed. Open one: `claude plugin enable <plugin>@<marketplace> -s project`, then a NEW session, then `Skill("<plugin>:<skill>")`.
 - caveman@caveman · obsidian@obsidian-skills · claude-md-management@claude-plugins-official · andrej-karpathy-skills@karpathy-skills
 - UI design (Phase-8 behind the R-gate; Web Studio by job): impeccable@impeccable · taste-skill@taste-skill · ui-ux-pro-max@ui-ux-pro-max-skill · frontend-design@claude-plugins-official

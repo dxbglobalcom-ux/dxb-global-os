@@ -1,6 +1,6 @@
 ---
 name: dxb-4
-description: Use only when the CEO calls /dxb-4 or $dxb-4, or expressly tells you to run a job with DxB 4. Never for similar work, questions or plans about it, quotes, examples, model names or earlier assignments. DxB 3 stays the default.
+description: Use only on the CEO's explicit /dxb-4, $dxb-4 or plain-language choice of DxB 4, including verified continuation of the same job. A quote, question or other job never switches the DxB 3 default.
 ---
 
 # DxB 4 — Astra leads, an Opus deputy briefs, a separate engineer builds
@@ -13,10 +13,12 @@ changes it, and each change holds only for the selected job.
 
 Use this skill when the CEO invokes `/dxb-4` in Claude Code, `$dxb-4` in Codex, or explicitly
 asks in ordinary language to use DxB 4. No special syntax is required. Resolve a short instruction
-against the current conversation. If no single job is identifiable, ask which job. A call alone
+against the current conversation. For an instruction to act, ask which job only when the target is unclear. A call alone
 is not a new job or permission to start work.
 
-Discussion, inspection, a quote, a model name or an earlier assignment never opts a job in.
+Discussion, inspection, a quote, a model name or a selection for another job never opts a job in.
+A routed lead or successor verifies the original choice and corrections for this same job.
+The CEO need not repeat them. A worker follows its assigned role only, never the entry steps.
 For information only, answer and stop. For a different job use the normal default. The selection
 travels with this exact job and its corrections until closure or the CEO changes it. Do not
 change any defaults. A trial or a successful result cannot replace DxB 3.
@@ -35,10 +37,14 @@ transfer. Use [continuity.md](../dxb-team3/continuity.md) for claims, checks and
 - **Codex with Astra.** Continue an owned job from the last verified step. Claim only the
   resources of a new job. Do not reclaim an existing job.
 - **Claude Code or a different model.** Load the same skill and serve as the CEO's entry
-  point. Route general management to the actual assigned Astra. For a new assignment use the
-  authorized Astra launch and identity checks in [handover.md](../dxb-team3/handover.md).
-  For an existing owner use the checked transfer first. If routing to a verified Astra thread
-  is needed, use the exact-ID channel in [hands.md](../dxb-team3/hands.md) and verify receipt.
+  point. Route general management to the actual assigned Astra. For a new job with no
+  owner use the fresh start below. If a verified Astra thread already owns the job, use the
+  exact-ID channel in [hands.md](../dxb-team3/hands.md) and verify receipt. If another lead owns
+  it, that owner stays until the checked transfer in [continuity.md](../dxb-team3/continuity.md)
+  is accepted. For a Claude-to-Astra transfer needing a recipient, use the authorized route in
+  [handover.md](../dxb-team3/handover.md) and the identity checks below. Send a review-only
+  request to that recipient. Use ready, offer and accept in place of a new claim. Never use a
+  fresh start to bypass a live owner, a stop or a required handover location.
   Carry only this job's intent, corrections, sources and explicit selection, in English. A queued
   message, a second view of a conversation or a skill invocation grants no ownership.
   Keep the CEO informed in the calling client. Never present Claude as Astra.
@@ -47,18 +53,57 @@ transfer. Use [continuity.md](../dxb-team3/continuity.md) for claims, checks and
   If a required participant is unavailable, follow the shared recovery and quota procedure.
   Report a remaining blocker accurately. Do not silently substitute a team or a lead.
 
+### Fresh Astra start from Claude Code
+
+Use this for a new, unowned assignment authorized by the CEO. Respect any location he specified.
+A skill lookup or a question never starts a thread.
+
+1. Run `python3 -B tools/scripts/ops/dxb_continuity.py status` per [continuity.md](../dxb-team3/continuity.md).
+   Confirm that the job has no owner. If an assigned thread exists for the job, verify its ID
+   and continue at step 3. Do not select an unrelated thread by recency.
+2. Read the Astra model ID for a new job from the first field of
+   `node tools/scripts/governance/seats.mjs value lead --lead astra`. Take the lead's level from the
+   CEO's explicit choice, otherwise from [effort.md](../dxb-team3/effort.md). Connect to the managed
+   app-server at `~/.codex/app-server-control/app-server-control.sock` with the installed local
+   Unix-socket WebSocket client as in `tools/scripts/ops/dxb_standby.py`. Send `initialize`, then `initialized`, then `thread/start` with
+   the resolved `model`, the absolute checkout as `cwd` and the chosen lead level in
+   `config.model_reasoning_effort`. Keep the connection open through delivery.
+3. Before sending any work, call `thread/read` for the returned `thread.id` with `includeTurns`
+   false. Confirm the ID, `cwd`, `model`, `reasoningEffort`, idle status and
+   `canAcceptDirectInput`. On any mismatch send nothing and correct the route first.
+4. Send one message to that exact ID with
+   `codex queue --remote "$endpoint" --thread "$id" --message "$text"`, where the endpoint
+   is `unix://` plus the absolute socket path and the ID is the verified thread ID.
+   In English, tell it to open this skill and give the CEO's explicit selection, the conveyed
+   meaning, corrections and source line pointers. Include no secrets or copied transcript. A
+   successful command shows queuing only. Confirm arrival and the reply on the same thread.
+5. Astra checks the sources and claims the job under its own ID. The caller confirms that owner with
+   `status JOB` and does not claim or write the job itself. Work starts after the owner check.
+
+If delivery is uncertain, inspect that thread and the claim before any further send. Never open a
+second lead to work around it. If the server or Astra is unavailable, use DxB 3 recovery and report any remaining blocker.
+
 ## 3. Who does what
 
 | Role | Does | Does not |
 |---|---|---|
-| **Lead**, Astra | Conveys the outcome, facts, corrections, real constraints and quality bar. Follows progress, checks quality and fidelity, runs the independent checks, commits, speaks with the CEO | Narrow or coach the solution, write or embellish the engineer's brief, choose or hint at the engineer or level, write the piece |
-| **Deputy**, Opus | Writes the detailed brief, chooses the engineer and the level, hands over the brief, works with the engineer through delivery and corrections | Write the piece, commit, claim the job, widen the scope, act as an independent reviewer |
+| **Lead**, Astra | Conveys the outcome, facts, corrections, real constraints and quality bar. Follows progress, checks quality and fidelity, runs the independent checks, commits, speaks with the CEO | Narrow or coach the solution, write or embellish the engineer's brief, choose or hint at the engineer's level or method, write the piece |
+| **Deputy**, Opus | Supplies the plan's technical approach, writes the detailed brief, chooses the engineer and the level, hands over the brief, works with the engineer through delivery and corrections | Write the piece, commit, claim the job, widen the scope, act as an independent reviewer |
 | **Engineer**, a separate Opus or Sonnet session | Holds one coupled piece from contract to fixes, with technical freedom inside the brief | Lead, assign staff, commit, weaken a test, accept its own work |
 
 One deputy holds the job. Independent pieces may each have their own engineer, under the parallel work
 rules in DxB 3 §3.
 
-### Engineer and level
+### Two separate effort decisions
+
+**Astra chooses the Opus deputy's effort — High or XHigh — according to the difficulty of the job.**
+Set it before opening the deputy. The deputy does not choose its own effort.
+The lead's personal setting, including Persistent, is a separate matter.
+Use the explicitly selected levels in §3 for production instead of the DxB 3 fixed levels.
+
+**The Opus deputy chooses the engineer and the engineer's effort** for each piece from the table
+below. Neither Astra nor a fixed seat preset selects this level. A change to the deputy's effort
+does not change any engineer's effort, or vice versa.
 
 | Difficulty | Engineer | Level, chosen by the deputy |
 |---|---|---|
@@ -66,32 +111,42 @@ rules in DxB 3 §3.
 | Ordinary | Opus | Medium or High |
 | Hard (DxB 3 Critical) | Opus | High or XHigh |
 
-The deputy classifies each piece using DxB 3 §3 and chooses the engineer's level within that row.
-Apply the same exclusions from light work and the same Critical floor for money, security, approval
-gates and work assessed as critical. The lead flags a missed constraint or risk, without selecting
-the engineer or effort. The deputy resolves it before dispatch. High on a Hard job still requires
-every Critical check. High on an Easy job does not change the work into a Hard job.
+The deputy assesses the work, selects the engineer and chooses the level in the applicable row.
+Astra independently sets the required checks under DxB 3 §3 and audit.md §4. It has the final
+call on risk and can raise the review weight. No one can waive a mandatory floor. Money, security
+and approval gates require Critical checks. Apply all exclusions from light work. Where the
+assessment changes the applicable row, return that fact to the deputy for a valid selection.
+A risk finding is not an effort recommendation. The deputy cannot reduce review depth.
+Hard work at High still gets every Critical check. High effort alone never sets the review weight.
 
 ## 4. From request to delivery
 
 1. **Astra conveys intent.** Follow the opening and source checks in DxB 3 §1 and
    [plan.md](../dxb-team3/plan.md) step 1. In English, relay his intended outcome, current
    corrections, evidence, actual limits, dependencies and quality expectations. Keep the
-   holding reminder, relevant mission, safety, privacy and working boundaries. Keep examples
-   distinct from requirements. Leave methods, style, technical choices, examples of your own,
-   quotas and the detailed production prompt out. Pass every later correction to the deputy
+   holding reminder, relevant mission, safety, privacy and working boundaries. Relay every
+   choice the CEO made as his requirement, with its source, including any method, style,
+   technology or quantity he specified. Mark his examples and open suggestions as such. If the status of a remark is
+   unclear, check the source under DxB 3 §1. Add no methods, style, technical choices, examples
+   or quotas of your own, and leave the detailed production prompt to the deputy. Pass every later correction to the deputy
    promptly. Never let a superseded brief reach an engineer.
-2. **Preserve planning and design.** Astra remains accountable for the single plan and presents
-   it once where required. Opus supplies the technical approach. Keep the scope, sign-off,
-   review exception, and no-change-before-consent steps of [plan.md](../dxb-team3/plan.md).
+2. **Open the deputy before planning.** Astra starts a distinct Opus deputy at the level
+   it chose in §3, with the intent, this skill and the deputy role. Where a plan is required,
+   the deputy first supplies its technical
+   approach. Astra assembles the single plan under [plan.md](../dxb-team3/plan.md). Astra checks the approach against
+   the request and sources, returns any gap to the deputy, arranges the required
+   independent pre-review for money, security or approval gates, signs and presents it once.
+   No project changes before the CEO's yes where a plan is required. Keep light work light.
    Follow [dxb-surface](../dxb-surface/SKILL.md) for visible work. Keep both design eyes,
    independent tests, readers and auditors in their existing roles.
-3. **Opus prepares the work.** Open a distinct Opus deputy with the intent and this skill.
-   Apply [effort.md](../dxb-team3/effort.md) to management and brief writing, including serious
-   briefs. The engineer's bands apply to the engineer alone. The deputy arranges pieces at
+3. **Opus prepares the work.** The same deputy now prepares production from the approved
+   plan, or from the conveyed intent where no plan is required.
+   Apply [effort.md](../dxb-team3/effort.md) to the unchanged roles. For the two production
+   choices, §3 replaces inherited fixed levels and brief-writing defaults. The deputy arranges pieces at
    real seams, writes each complete working brief under [hands.md](../dxb-team3/hands.md)
    and the shared brief rules, and conveys it to a separate engineer. Keep the engineer free
-   to solve the task. Include the relevant inputs, required checks and actual constraints.
+   to solve the task. Include the relevant inputs, the CEO's own choices unchanged,
+   required checks and actual constraints.
    The deputy reviews delivery, owns follow-ups and preserves the same coupled piece through fixes.
 4. **Engineer delivers.** Keep contract, work and fixes together. For work requiring a contract,
    deliver it and pause for the applicable pre-build checks. Independent pieces may run in
@@ -108,7 +163,9 @@ every Critical check. High on an Easy job does not change the work into a Hard j
 The current owner uses `node tools/scripts/governance/seats.mjs show --job ID` and passes
 `--job ID` on all registered lookups and audits. Use `--lead astra` only for an unregistered
 assignment. [seats.json](../dxb-team3/seats.json) remains the sole source of model versions.
-The deputy is a separate Opus invocation, not an additional lead or a new registry seat.
+The deputy is a separate Opus invocation, never an additional lead or registry owner.
+For a registered job the owner resolves model IDs for the deputy. Worker sessions do not
+run owner-only commands or impersonate the lead.
 
 - Resolve Opus through `value maker` and Sonnet through `value easy-maker` with that same
   selection. For these production launches use the model ID from the first field. The second
@@ -119,9 +176,19 @@ The deputy is a separate Opus invocation, not an additional lead or a new regist
   deputy. Never infer a level from quota, an agent preset or an example. Never change the roster.
 - Use an available launch mechanism that honors the selection. For a fresh local worker the
   existing CLI form is `claude -p --model "$model" --effort "$effort" < "$brief"` with the
-  verified model, level and private file. The deputy and engineer have distinct contexts,
-  even when both use Opus. A worker receives only its own assignment and reports back.
-  It cannot take the lead's identity, start another job or commit. Keep permissions intact.
+  verified model, level and private file. For the deputy use Astra's selected level and the
+  intent. For the engineer use the deputy's selected level and unchanged working brief.
+  Use the lowercase CLI argument for the chosen level. Never fall back to a preset when it
+  differs from the choice. Keep distinct session IDs and do not pass through a lead's identity.
+  Before starting, a hand knows it is a worker rather than the job owner. Its output returns to
+  the assigning role. Work in the background with no desktop actions or access to other jobs.
+- A plain CLI launch omits the worker's seat file. The deputy includes the applicable body
+  of `~/.claude/agents/easy-writer.md` for Sonnet or `~/.claude/agents/helper-writer.md` for
+  Opus in English, without seat metadata, fixed levels or wider permissions. Carry the proof, full completion
+  and failed-tool instructions in [hands.md](../dxb-team3/hands.md) §8 and the writer files,
+  including the full two prompts in `helper-writer.md` where they are not already supplied.
+  Keep all scope and test boundaries. Check the actual input before launch. Only the deputy
+  repairs a missing part of the production brief. Keep both Opus roles in separate contexts. Keep permissions intact.
 - When the owner must launch a hand, including the long-command case in DxB 3 §7, it transports
   the deputy's brief unchanged, with the deputy's selection, and returns the result to the deputy.
   Do not execute shell text supplied by a worker. Verify separate identities, input fidelity,
@@ -143,9 +210,32 @@ Respect the original scope of each check. Keep tests first for new behaviour, th
 rulers, the one-pass audit, findings by severity, fixes and retests. Use `seats.mjs open`
 only for its review seats. Keep review inputs independent of the deputy's rationale, the
 writer's conclusions and other reviewers. Give findings to the deputy without directing fixes.
-Keep the same master, retry and escalation path in [hands.md](../dxb-team3/hands.md), subject
-to the explicit engineer bands and role boundaries here. The deputy controls production retries.
+
+### When a piece fails
+
+Keep the coupled piece with its engineer under the reuse rules in
+[hands.md](../dxb-team3/hands.md). The deputy runs the path below, which replaces that page's
+sequence of an XHigh retry, the step-up maker and then the lead.
+
+1. Find the cause from the evidence. The deputy corrects the brief or inputs where needed.
+   The same engineer retries once. The deputy chooses within the row, using the higher option
+   when a stronger attempt is needed. A High Ordinary attempt can retry at High with the cause
+   addressed. Never force XHigh outside the Hard row.
+2. If that fails, the deputy handles the DxB 3 step-up within the row. Transfer the whole
+   piece once to a fresh engineer chosen by the deputy within that band, with the original
+   request, brief, contract, work, tests and failure evidence.
+3. If the evidence at any point shows that the piece was classified too low, stop and reclassify
+   it. Before more production, complete the new row's required checks through
+   [audit.md](../dxb-team3/audit.md) §5. Hard work starts with the contract reader. Never
+   reclassify only to obtain a stronger model or level.
+4. If the fresh engineer also fails and the classification is right, stop retrying. The deputy
+   reports the cause, attempts and options to Astra. Astra takes any choice outside these bands
+   to the CEO, and independent work continues. Do not open the step-up maker. Astra does not
+   write the piece.
+
 Escalate a conflict that cannot be resolved within the mandate instead of silently changing it.
+
+### Close
 
 Astra reads the actual diff or deliverable and verifies the checks. Follow
 [dxb-verify](../dxb-verify/SKILL.md), [close.md](../dxb-team3/close.md) and, when closing a row,
@@ -156,6 +246,9 @@ Turkish reporting, with actual roles and measured levels. The CEO alone decides 
 
 Use DxB 3 §7 and its [handover](../dxb-team3/handover.md) and [continuity](../dxb-team3/continuity.md)
 procedures unchanged. Keep their context budget, clean breaks, ownership and recovery checks.
+Use recovery or standby only when compatible with the selected lead. If no verified Astra is
+available, preserve the last safe state and report the gap. A different lead requires a new
+CEO decision. Quota or technical trouble alone does not move the job back to DxB 3.
 A stop applies to the whole assignment, including outstanding hands. Confirm what actually stopped.
 Preserve partial work and never repeat an uncertain effect.
 

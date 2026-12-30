@@ -1,6 +1,6 @@
 ---
 name: dxb-team3
-description: Default for construction jobs and planning requests ("plan konuşacağız", "plan moduna geçelim"). Use /dxb-team3 for one lead, one master per piece and blind checks. An explicit DxB 4 assignment uses the dxb-4 variation.
+description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim"). Default for construction. One lead, one master per piece. Blind audits, fixes tested. Lead effort low to xhigh, never max. Trigger /dxb-team3 followed by the job.
 ---
 
 # DxB 3 — one lead, one master per piece, blind auditors
