@@ -1,6 +1,6 @@
 # B43 · Choosing form and tone
 
-[Separate agency and studio rehearsal](Agency.md) · The separate [free-text and film tests](Agency.md#free-text-and-studio-work) use no example collection. The CEO rejected the first screen. The replacement reached a [lighting test](Agency.md#morning-checks) before the subscription sign-in expired. No replacement page is ready. The comparison below predates that instruction.
+[Separate agency and studio rehearsal](Agency.md) · The separate [free-text and film tests](Agency.md#free-text-and-studio-work) use no example collection. The CEO rejected the first screen. The replacement reached a [lighting test](Agency.md#morning-checks) before the subscription sign-in expired. The account is available again and the [first look](Agency.md#resumed-design-trial) is in progress. The comparison below predates that instruction.
 
 The CEO wants commercials that differ in story, persuasion and filming. He asked whether prior preferences or the reference library were drawing the work toward comedy. Preserve the full Opus dialogue exercise for genuine exchanges. Keep each customer’s material private. This is a private paper trial. Client presentation is on hold. The live guide and company roles are unchanged.
 

@@ -73,6 +73,14 @@ The corrected service took a new German request and presented two proposals. Rel
 
 The 29 service, 42 editorial, 166 version and four browser harness checks passed again. Five additional checks used controlled responses with the real local service and editorial code. They covered revision after selection, reopening after restart, a provider interruption, separate language choices, refusing an answer and a review hold. The controlled successful revision does not establish a successful live revision. Twenty checks with the previously captured responses confirmed access to the proposals, earlier versions and hold reasons at four viewport widths. Those checks do not cover the separate studies page.
 
-The same account must be signed in before continuing the two Opus roles and new trials. The first design still needs browser checks, inspection by the two Opus roles and the CEO's decision. The independent behavior tests, full integration, fresh revision and implementation reviews remain open. No adoption, client delivery or release.
+The first design still needs browser checks, inspection by the two Opus roles and the CEO's decision. The independent behavior tests, full integration, fresh revision and implementation reviews remain open. No adoption, client delivery or release.
 
 [Private scope and checks](file:///home/dxb/.local/share/dxb/b43-nolib-1230/checks-0423/Scope.md) · [Measured handoff](file:///home/dxb/.local/share/dxb/b43-nolib-1230/Progress.md) · [Component results](file:///home/dxb/.local/share/dxb/b43-nolib-1230/checks-0423/evidence/AfterRenewal.md)
+
+## Resumed design trial
+
+On 30 December the CEO asked to continue this private trial under DxB 4. The restored subscription answered a real isolated Opus request. The Opus deputy resumed from its complete brief, the engineer’s saved files and the original source images. The first look is pending verification and his decision. The earlier orders and pilot are intact.
+
+The new Opus entry and proposal view were checked in an isolated Chrome session at 1366 by 720 with the trial policy. An initial startup error left no text. A second fault displayed a technical object name in place of a paragraph. After Opus corrected both, the entry had all five controls, text survived a Turkish to English round trip, and the saved three-proposal response rendered with its explanation. Both views had the right page width and no browser exception. The two quick pictures in the [private review folder](file:///home/dxb/.local/share/dxb/b43-nolib-1230/afternoon/shots/fixed/) are interim material. The full look, working stages, timeline, design reviews and CEO choice are still pending.
+
+A fresh fictional bookshop request for three concepts retained two and stopped. A different gift wrapping request reached both requested alternatives. Its selected revision was held after a second review found too many actions in one short shot. These were isolated service trials. No older request was restarted or changed.
