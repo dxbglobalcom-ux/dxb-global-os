@@ -1,6 +1,6 @@
 ---
 name: dxb-team3
-description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and gives each piece to one master, who holds it from contract to fixes, and verifies every piece; the auditor audits blind, read-only, two more beside it on a critical piece; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
+description: Default for construction jobs and planning requests ("plan konuşacağız", "plan moduna geçelim"). Use /dxb-team3 for one lead, one master per piece and blind checks. An explicit DxB 4 assignment uses the dxb-4 variation.
 ---
 
 # DxB 3 — one lead, one master per piece, blind auditors

@@ -190,7 +190,7 @@ See `ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md`.
 | For | Open |
 |---|---|
 | Holding orientation | `dxb-start` |
-| Running a job | `dxb-team3` |
+| Jobs | `dxb-team3`, `dxb-4` on request |
 | Closing a board row | `dxb-close-row` |
 | Before claiming completion | `dxb-verify` |
 | Changing anything the CEO sees | `dxb-surface` |
