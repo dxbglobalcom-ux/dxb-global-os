@@ -10,15 +10,22 @@ decisive output line, or the claim is not made. This is the CEO's oldest and har
 
 ## 1. Does it do what he asked? — always first, every job
 
-1. Write his request as one-line asks, in his words' sense, not the implementer's — and what he
-   said must stay as it was.
-2. Run each ask the way he will meet it: the command, the page, the API call, the tool, the file he
-   opens. Cite the output that shows it working. Example, 2026-11-07: the dictation fix was proven
-   by its log printing `enter: passed on, re-pressing` after his own Enter and his next sentence
-   arriving — not by the code reading right.
-3. Push once at the edge beside the ask: the key held down, the empty input, the second run, the
-   other terminal.
-4. An ask nobody ran is not done. Green tests prove the code, not the ask.
+The lead checks the final delivery against each requirement. Use the existing brief and
+evidence. A single request needs just its own check, without a separate form or review round.
+<!-- CEO-OK: lead-checks-each-delivery-requirement-2026-12-30 -->
+
+1. Start from the original request. Apply corrections where they belong. Identify each current
+   ask in one line, including what must stay unchanged. A worker's summary can omit an ask.
+2. Check each ask on the actual combined result as the recipient would use it. Run the command,
+   open the page or file, or exercise the feature within the authorized scope. Match each ask
+   to the observed result. One run can prove several. For example, the dictation check saw
+   `enter: passed on, re-pressing` after his own Enter and confirmed his next sentence arrived.
+3. Test a nearby edge, such as a held key, empty input, a second run or the other terminal.
+4. Return every omission or failure with its requirement and evidence through the selected
+   team's correction path. Keep its stop and escalation limits. After fixes, retest the gaps
+   and affected behavior, then check all asks against the final version, including preserved items.
+5. Keep missing, failed or untested work open even if the worker reports success. If blocked,
+   say exactly what remains and why. Report what awaits his own judgment separately (§3).
 
 ## 2. Did it break anything around it? — by the size of the change
 

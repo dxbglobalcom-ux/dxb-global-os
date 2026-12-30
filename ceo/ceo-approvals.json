@@ -5588,7 +5588,7 @@
   "original-ceo-authority-2026-12-30": {
     "date": "2026-12-30",
     "what": "The CEO chose the first remedy, checking the original authority behind an instruction. An agent's interpretation cannot confer CEO permission. His current instruction takes precedence over internal rules, including handover reminders.",
-    "conditions": "Check the original instruction and subsequent corrections. The example of a 60 percent exception concerned one session. It did not raise the shared 50 percent default. The separate proposal about checking finished work was a question.",
+    "conditions": "Check the original instruction and subsequent corrections. The example of a 60 percent exception concerned one session. It did not raise the shared 50 percent default. The separate question about checking finished work was settled later in lead-checks-each-delivery-requirement-2026-12-30.",
     "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, proposal 322, decision 329 and scope clarification 434.",
     "where": ".claude/CLAUDE.md section 1, applied by dxb-team3 and its handover procedure in both clients."
   },
@@ -5599,5 +5599,12 @@
     "conditions": "The lead conveys the quality expectations of the particular request. This replaces the universal quality level in h6-perfection-gate-for-deliverables-2026-09-24 and first-shot-ferrari-holding-rule-2026-10-21. It scopes the design directions of 24 and 25 December to the holding OS and briefs specifying them. Complete delivery and technical verification remain required.",
     "source": "Codex 01a2c77a-4651-79c0-9aba-d08a12cd5173, lines 1467 and 1512, options 1533, selection 1556, clarification 1584. Exact words at source.",
     "where": ".claude/CLAUDE.md, wishes section 14, RULE #0-B, dxb-team3, dxb-4 and dxb-verify."
+  },
+  "lead-checks-each-delivery-requirement-2026-12-30": {
+    "date": "2026-12-30",
+    "what": "The CEO chose item four of the final explanation. The lead compares actual delivery with every requirement, sends omissions back for completion, runs working features and verifies the corrected result.",
+    "conditions": "The ten-item example illustrates completeness. Verification follows the actual brief and the existing team structure. The CEO retains acceptance.",
+    "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, proposal at 1072, decision at 1079.",
+    "where": ".claude/skills/dxb-verify/SKILL.md section 1, referenced in DxB 3 and DxB 4, both clients."
   }
 }

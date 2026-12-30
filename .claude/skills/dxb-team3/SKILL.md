@@ -79,6 +79,8 @@ AUDIT     the auditor — on a critical piece three at once — one blind, read-
 FIX       the piece's master fixes; the lead verifies; no second audit round; the scope is taken again
           from the fixes and run (§5)
    │
+VERIFY    the lead checks the combined delivery against every current ask (dxb-verify §1)
+   │
 COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is left in hand
 ```
 

@@ -152,8 +152,8 @@ Hard work at High still gets every Critical check. High effort alone never sets 
    deliver it and pause for the applicable pre-build checks. Independent pieces may run in
    parallel with distinct ownership. Apply the same library access, limits on readers, scope,
    source discipline and evidence requirements as DxB 3. Do not add a role per skill.
-5. **Astra verifies.** Check actual work and evidence against the request, including substantive
-   quality and the purpose behind each requirement. Pass a gap to the deputy with the requirement,
+5. **Astra verifies.** Apply [dxb-verify §1](../dxb-verify/SKILL.md) to the combined delivery.
+   Check the quality and purpose of each current requirement. Pass a gap to the deputy with the requirement,
    evidence and what falls short. Leave the remedy to the deputy and engineer. Review again against
    the same requirement. Do not privately rewrite their result, coach the solution, insert a bypass,
    add an approval of their creative choices or make the CEO manage routine decisions.
