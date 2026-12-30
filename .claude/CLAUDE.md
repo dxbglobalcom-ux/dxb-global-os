@@ -196,10 +196,9 @@ See `ceo/directives/00-CEO-DIRECTIVE-LANGUAGE.md`.
 Open each matching `.claude/skills/<name>/SKILL.md` for procedure. Boundaries live here.
 If both state a rule, the door is wrong.
 
-Keep the lead in the CEO's VS Code conversation through delivery unless he directs otherwise.
-See `dxb-team3/continuity.md`. <!-- CEO-OK: visible-lead-2026-12-30 -->
-Run tools and helpers quietly in the background. Include this in every brief. Use the desktop only
-on his explicit request. <!-- CEO-OK: background-first-his-screen-last-2026-12-21 -->
+Work silently in the background; really try every road there. When none is left, tell him in one
+line, then use his screen: Chrome in your own muted tab, or `operator` <!-- CEO-OK: background-first-his-screen-last-2026-12-21 -->.
+Handover exception: `dxb-team3`. Put this in every helper brief.
 
 ## 5. Gotchas
 

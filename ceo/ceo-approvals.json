@@ -5138,7 +5138,7 @@
   },
   "background-first-his-screen-last-2026-12-21": {
     "date": "2026-12-21",
-    "what": "The background-first instruction covers tools and helpers, with the lead covered separately by visible-lead-2026-12-30. Try the background routes first. Desktop control follows his explicit direction for the current task. It replaces 'nothing comes in front of him while he works' and 'the operator only when he is not at the computer' of 2026-12-07.",
+    "what": "The rule on his screen is loosened, as a standing rule for every session: work is done in the background and every background road is really tried; when a thing can only be done in front, the session tells him it has to use his screen and does it. It replaces 'nothing comes in front of him while he works' and 'the operator only when he is not at the computer' of 2026-12-07.",
     "verbatim": "Ya önüme bir şey gelmemesi şöyle, o da yani mümkün olduğunca dedim hani tamam, arkada yapılacak işler arkada yapılsın ama yok illa önde yapılacak bir iş çıkarsa önde yapılsın yani. … Ekranınızı şu an kullanmak durumundayım derseniz arka planda mutlaka kolaya kaçmadan bakın, çok önemli. Yani arka planda yapılsın. || Tamam, evet diyorum.",
     "conditions": "The second sentence is his answer to two questions put together: whether to build the fourth guard, and whether to write this as a standing rule for all sessions. No video plays aloud; the hand-over's own tab stays as it was.",
     "source": "Claude Code session 10f23902-8488-4547-b370-01912bece7a9 (Opus 5.6), 2026-12-21, dictated.",
@@ -5609,9 +5609,9 @@
   },
   "visible-lead-2026-12-30": {
     "date": "2026-12-30",
-    "what": "The main lead stays reachable in VS Code from first assignment through delivery, supervises the work and reports progress and problems to the CEO in the conversation he can follow. Helpers can work in the background.",
-    "conditions": "A different location needs his direction. The existing job-specific absence exception and verified handovers remain in scope. This does not authorize taking control of his desktop.",
-    "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, instruction 1308, explanation and proposed coverage 1424, confirmation 1431.",
-    "where": ".claude/CLAUDE.md section 4, dxb-team3 continuity and dxb-4 entry in both clients."
+    "what": "Codex only in DxB Global OS. The main lead stays reachable in VS Code from first assignment through delivery, supervises the work and reports progress and problems to the CEO in the conversation he can follow. Helpers can work in the background.",
+    "conditions": "The CEO restricted this change to Astra in Codex. Claude Code keeps its prior instructions. A different location needs his direction. The existing job-specific absence exception and verified handovers remain in scope. This does not authorize taking control of his desktop.",
+    "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, instruction 1308, explanation and proposed coverage 1424, confirmation 1431, scope correction 1881.",
+    "where": "~/.codex/AGENTS.md, Visible lead. The single-session placement check is in the Astra workstation."
   }
 }

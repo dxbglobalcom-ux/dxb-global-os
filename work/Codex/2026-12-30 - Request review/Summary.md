@@ -78,9 +78,9 @@ Requested in 01a2c795 line 1308. Read-only investigation on 30 December, 18:47â€
 
 ## Lead visibility
 
-The CEO confirmed the proposed division of work in Codex 01a2c795-c584-7c01-b785-81721a7ff660, lines 1308, 1424 and 1431. The shared core now distinguishes the foreground lead conversation from background execution. [Continuity](../../../.claude/skills/dxb-team3/continuity.md#where-the-lead-works) covers the original caller, milestones, loss of placement, reporting and the existing absence exception. The [DxB 4 entry](../../../.claude/skills/dxb-4/SKILL.md) no longer starts a server-only manager by default.
+The CEO restricted this change to Astra in Codex at line 1881 of 01a2c795-c584-7c01-b785-81721a7ff660, following lines 1308, 1424 and 1431. The visibility instruction resides in the local Codex AGENTS file for this project. The six staged source and generated files were compared byte for byte with the parent of 9f1cc9922. All matched. The older shared handover and delivery decisions remain intact. The global Codex file matched the prior copy after subtracting the single new section.
 
-The workstation change 137736f adds a read-only single-session check. It requires a matching editor marker, live managed client and unambiguous placement evidence. It does not take focus. The workflow calls for repeated checks at transitions. This is not a continuous watchdog, an automatic forwarding service or a new registry lock. The technical marker check applies to routed Astra sessions. Claude Code uses the shared procedure.
+Astra workstation 137736f supplies the read-only editor check. No transfer or desktop change was made. This check is invoked at milestones, without a continuous watcher or automatic forwarding.
 
 * Sol found that an unmarked duplicate resume could escape the first check. The tool now rejects a second explicit binding to the same ID. It also replaced advice to open or close tabs on an uncertain reading with preservation and reporting. Separate tests reproduced both defects before correction.
 * In the workstation checkout python3 -B tests/test_placement.py, test_handoff.py and test_launcher.py passed 27, 30 and 7 cases. cmp matched the installed tool. Fixtures covered loss, a tab switch, resume, collision and unmarked clients. A separate five-scenario reading covered the lead, workers and explicit overnight exception.

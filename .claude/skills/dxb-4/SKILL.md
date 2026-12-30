@@ -31,7 +31,7 @@ or commission the job twice.
 ## 2. Enter from either client
 
 Astra is the single general manager. Check the actual client, model, effort, job status,
-writers, paths, bench and [lead location](../dxb-team3/continuity.md#where-the-lead-works) before assigning anything. Keep the existing owner until a verified
+writers, paths and bench before assigning anything. Keep the existing owner until a verified
 transfer. Use [continuity.md](../dxb-team3/continuity.md) for claims, checks and handoffs.
 
 - **Codex with Astra.** Continue an owned job from the last verified step. Claim only the
@@ -61,24 +61,22 @@ A skill lookup or a question never starts a thread.
 1. Run `python3 -B tools/scripts/ops/dxb_continuity.py status` per [continuity.md](../dxb-team3/continuity.md).
    Confirm that the job has no owner. If an assigned thread exists for the job, verify its ID
    and continue at step 3. Do not select an unrelated thread by recency.
-2. Resolve the lead with `node tools/scripts/governance/seats.mjs value lead --lead astra`
-   and the CEO's level or [effort.md](../dxb-team3/effort.md). Use a VS Code editor terminal
-   in the same group and `~/.local/bin/dxb-astra-placement open new LEVEL` at the checkout root.
-   Identify the exact new UUID. Follow [handover.md](../dxb-team3/handover.md) for a job-specific
-   background exception. Never use a server-only thread as a substitute for the editor terminal.
-3. Check [lead location](../dxb-team3/continuity.md#where-the-lead-works) for that exact ID.
-   On the managed server at `~/.codex/app-server-control/app-server-control.sock`, call
-   `thread/read` with `includeTurns` false. Confirm ID, checkout, model, effort, idle status
-   and `canAcceptDirectInput`. Resolve mismatches before dispatch. Report any blocker where
-   the CEO gave the job.
+2. Read the Astra model ID for a new job from the first field of
+   `node tools/scripts/governance/seats.mjs value lead --lead astra`. Take the lead's level from the
+   CEO's explicit choice, otherwise from [effort.md](../dxb-team3/effort.md). Connect to the managed
+   app-server at `~/.codex/app-server-control/app-server-control.sock` with the installed local
+   Unix-socket WebSocket client as in `tools/scripts/ops/dxb_standby.py`. Send `initialize`, then `initialized`, then `thread/start` with
+   the resolved `model`, the absolute checkout as `cwd` and the chosen lead level in
+   `config.model_reasoning_effort`. Keep the connection open through delivery.
+3. Before sending any work, call `thread/read` for the returned `thread.id` with `includeTurns`
+   false. Confirm the ID, `cwd`, `model`, `reasoningEffort`, idle status and
+   `canAcceptDirectInput`. On any mismatch send nothing and correct the route first.
 4. Send one message to that exact ID with
    `codex queue --remote "$endpoint" --thread "$id" --message "$text"`, where the endpoint
    is `unix://` plus the absolute socket path and the ID is the verified thread ID.
    In English, tell it to open this skill and give the CEO's explicit selection, the conveyed
    meaning, corrections and source line pointers. Include no secrets or copied transcript. A
    successful command shows queuing only. Confirm arrival and the reply on the same thread.
-   Before claiming work, the new lead checks its own exact ID and editor placement again.
-   A failed check goes back to the caller for reporting, without starting production.
 5. Astra checks the sources and claims the job under its own ID. The caller confirms that owner with
    `status JOB` and does not claim or write the job itself. Work starts after the owner check.
 
