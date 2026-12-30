@@ -49,3 +49,37 @@ chose Persistent for each incoming Astra lead. Use the same handover procedure a
 See `effort.md` for prompt routing. A chat goal is managed separately with `/goal`.
 
 The project uses the existing SessionStart reader and optional UserPromptSubmit, PostToolUse and Stop hooks. Codex requires trust for the installed definitions. Check `/hooks` after a change. Codex 0.178.0 on this workstation supports per-step adjustments with `[features] step_model_switching = true` in the local project config and the local app-server socket. The Python helper uses the existing workstation package `websockets` 15.0.1. Check with `python3 -c "from websockets.sync.client import unix_connect"`. An unavailable hook, rejected change or disconnected server leaves the original effort in place. Use a matching hand when needed. Neither a timer nor a context meter proves a cache hit.
+
+## Astra exceptions
+
+Use the [ordinary handover](handover.md#astra-to-astra-on-this-workstation) except for the cases below.
+
+**Authorized background transfer.** On every `~/.local/bin/dxb-astra-handoff prepare`, add
+`--job JOB --background-line N` for the original interactive message authorizing this work.
+The tool checks the channel. Both leads verify the speaker, meaning, scope and later changes.
+A queued relay, even labelled user, an example, a handover prompt or a general rule cannot
+grant permission. For a further handover during the same absence, also supply
+`--background-from PREVIOUS_SENDER_UUID` with the original line and verify the linked receipts.
+If later messages leave permission in force, both confirm the last user line checked with
+`--reviewed-through M` on preparation and receipt. Plain preparation restores the VS Code route.
+
+Use a persistent background terminal on the same managed server without touching the desktop.
+Only for this sealed route, the recipient independently verifies the same line and adds
+`--background-line N` to the receipt. After any later recipient message, including the offer,
+check it first. Only if permission still holds, renew the receipt with
+`--recipient-through LAST_RECIPIENT_USER_LINE`. A changed instruction takes precedence.
+
+**Persistent lead.** Select the assigned effort before the first prompt. Verify that the first
+turn kept Persistent and that the first news names it for work actually done at that level.
+Retain ownership if the saved and routed settings disagree.
+
+**Historical review.** After HEAD changes, use `read SOURCE_UUID --historical` and
+`status SOURCE_UUID --historical` with the handoff tool. Supply `--sha256 HASH` to select
+an archived attempt. History grants no authority. A live transfer needs current references
+and the original requests.
+
+**Lost recipient after review, before acceptance.** Verify it stopped and reconcile its
+effects. The live sender cancels outstanding readiness or offer, then runs
+`~/.local/bin/dxb-astra-handoff retry --previous LOST_UUID --recipient NEW_UUID --checked`.
+Verify the new seal and repeat review and registration with the replacement. If the sender
+is gone, follow [recovery](#the-local-job-record) step 5. Never revive the old lead in parallel.
