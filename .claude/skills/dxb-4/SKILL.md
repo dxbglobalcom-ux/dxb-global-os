@@ -87,7 +87,7 @@ second lead to work around it. If the server or Astra is unavailable, use DxB 3 
 
 | Role | Does | Does not |
 |---|---|---|
-| **Lead**, Astra | Conveys the outcome, facts, corrections, real constraints and quality bar. Follows progress, checks quality and fidelity, runs the independent checks, commits, speaks with the CEO | Narrow or coach the solution, write or embellish the engineer's brief, choose or hint at the engineer's level or method, write the piece |
+| **Lead**, Astra | Conveys the outcome, facts, corrections, real constraints and the job’s stated quality requirements. Follows progress, checks quality and fidelity, runs the independent checks, commits, speaks with the CEO | Narrow or coach the solution, write or embellish the engineer's brief, choose or hint at the engineer's level or method, write the piece |
 | **Deputy**, Opus | Supplies the plan's technical approach, writes the detailed brief, chooses the engineer and the level, hands over the brief, works with the engineer through delivery and corrections | Write the piece, commit, claim the job, widen the scope, act as an independent reviewer |
 | **Engineer**, a separate Opus or Sonnet session | Holds one coupled piece from contract to fixes, with technical freedom inside the brief | Lead, assign staff, commit, weaken a test, accept its own work |
 
@@ -123,7 +123,7 @@ Hard work at High still gets every Critical check. High effort alone never sets 
 
 1. **Astra conveys intent.** Follow the opening and source checks in DxB 3 §1 and
    [plan.md](../dxb-team3/plan.md) step 1. In English, relay his intended outcome, current
-   corrections, evidence, actual limits, dependencies and quality expectations. Keep the
+   corrections, evidence, actual limits, dependencies and the specific quality expectations for this job. Keep the
    holding reminder, relevant mission, safety, privacy and working boundaries. Relay every
    choice the CEO made as his requirement, with its source, including any method, style,
    technology or quantity he specified. Mark his examples and open suggestions as such. If the status of a remark is

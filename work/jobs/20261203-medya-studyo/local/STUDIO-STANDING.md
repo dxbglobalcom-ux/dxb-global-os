@@ -36,7 +36,7 @@ studio.
   storyboard → shots → generation → voice → subtitles → music → render → his accept/reject.
 - **Quality rule R11** (`B43:41`, 2026-08-31, no marker): *"Nike, Apple, Mercedes, Coca-Cola reklamı gibi gerçek
   çekilmiş sinematik reklam hissi"*; a better model alone never reaches it.
-- **First shot is the finished work** (holding rule, 2026-10-21) — ledger `first-shot-ferrari-holding-rule-2026-10-21`.
+- Deliver the requested work in full on the first attempt, even when a review follows. See the [job-specific delivery check](../../../../ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md).
 - **Hyper-realistic UGC and ads** (2026-11-07) — ledger `hyper-realistic-ugc-recipe-2026-11-07`: *"Bizim UGC ve
   reklam videolarımız çok önemli yani. Çok gerçekçi, ses, görüntü, her şey böyle orijinal. Yani hiçbir şekilde
   anlaşılmaması lazım … bizim stüdyoda gerçekçi üretilmezse de bizim paralı şeyler kullanılacak yani. Ama ilk

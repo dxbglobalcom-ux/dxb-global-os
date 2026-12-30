@@ -18,10 +18,10 @@
     "fingerprint": "DEADLY dangerous",
     "what": "RULE #0-A opening — the CEO's own framing of what guessing costs this project."
   },
-  "rule0b_ceiling": {
+  "rule0b_job_quality": {
     "owner": "ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md",
-    "fingerprint": "the ceiling-check",
-    "what": "RULE #0-B — the spec is the floor, the perfection gate is the ceiling."
+    "fingerprint": "The brief sets the quality expectations for that job",
+    "what": "RULE #0-B — quality comes from the job and verification applies to all work."
   },
   "rule0_design_pass": {
     "owner": ".claude/skills/dxb-surface/SKILL.md",

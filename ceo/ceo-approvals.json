@@ -1260,7 +1260,8 @@
     "what": "HIS WORD ON CARD H6 OF THE PROMPT AUDIT (board row B53): the perfection gate (RULE #0-B, directive of 2026-07-17) is for the holding's real work -- his example, the dashboard's CRM section being built -- and its measure is the one in .claude/CLAUDE.md, the Ferrari, a first-place candidate in a world competition; it is not for every small job. Applied (LAW A): dxb-verify states the bar once for a deliverable instead of a written three-question ritual before anything ships, and says small work (a fix, a record, a one-line change) does not go through it; the directive's 'applies at every altitude … a report sentence' bullet now carries his scope. Verbatim below. Not a new law: it narrows RULE #0-B on his word.",
     "verbatim": "ben bunu genel yapılan iş için diyorum mesela holdingin bir dashboard'ının crm kısmı yapılıor görev bu, bunun için söyledim ve aslında beklentimiz claude md de yazılan Kalitede Ölçü: Ferrari seviyesinde, ve dünya çapında yapılacak yarışmada birinciliğe aday olacak bir kalitede. Yani her ufak iş içinde değil.",
     "session": "Opus 5.5 (xhigh), session 89a2ab03-18b0-48da-9645-fdfe1b5393be, heard first-hand.",
-    "where": ".claude/skills/dxb-verify/SKILL.md § The perfection gate · ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md § Enforcement · memory perfection-gate-rule0b.md and MEMORY.md · board row B53 · page doc H6"
+    "where": ".claude/skills/dxb-verify/SKILL.md § The perfection gate · ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md § Enforcement · memory perfection-gate-rule0b.md and MEMORY.md · board row B53 · page doc H6",
+    "conditions": "Scope as of 2026-12-30 (quality-by-job-2026-12-30): The holding OS retains its specific target. Other jobs follow their own briefs."
   },
   "model-watch-sonnet-judge-serious-only-2026-09-24": {
     "date": "2026-09-24",
@@ -2783,7 +2784,7 @@
     "date": "2026-10-21",
     "what": "A holding rule, on his yes when asked whether it should become one: the first attempt is the finished work, at Ferrari level; a check that follows is never a reason to hand over less — in the holding and in the construction. Every employee carries it in the standing layer on every lane.",
     "verbatim": "Yani böyle bir kural var diye işi kaypak yapmasın yani. Bizim maliyetimizi yükseltmesinler yani. Anlatabildim mi? İşi en başta en mükemmel şekilde Ferrari seviyesinde ilk adımda, ilk atışta, ilk şutta Ferrari seviyesinde yapılmalı. Yani hem holdingde hem burada. — (asked: holdingin kuralı olsun mu?) Evet, yani bizim işlerdeki seviyeyi bilsin yani çalışanlarımız ilk seferde. Evet, tüm evet, onu da evet.",
-    "conditions": null,
+    "conditions": "Scope as of 2026-12-30 (quality-by-job-2026-12-30): A later check still cannot excuse incomplete work. The universal Ferrari target no longer applies.",
     "session": "Opus 5.5 session 40f6660d — heard first-hand, 2026-10-21.",
     "where": "packages/voice/src/prompt-core.ts firstShotLine() · .claude/skills/dxb-hamza-context/SKILL.md (the standing layer's table)"
   },
@@ -5480,7 +5481,7 @@
     "date": "2026-12-24",
     "what": "A rule for the holding and its construction, for everything that is designed: every design is classy and glass, three-dimensional and in motion (animated), with emoji and icons of the first rank, and the best that can be made; a simple design is forbidden, and so is taking the simple road; a poor design is not brought to him.",
     "verbatim": "[…] her zaman glassy olacak. Her şey class ve glassy. — and, some minutes later, as the order to write it: Bir de dizaynla ilgili bu holdingde, bu inşaatta kural olarak yazın. Dizaynla ilgili bir daha […] dizaynlar istemiyorum. Tamam mı? Class ve glassy ve mükemmel emoji şeyleri bulacaksınız. Moş dizayn şeylerini, tamam mı? Onları yapacaksınız. Web 5.6'yı yaptıracaksınız ve en mükemmelini yapacak. … Bu da bütün dizaynla ilgili şeyler için geçerli. — then: Nerede emoji, nerede bu 3 boyutlu 3D ve motion? … 3D'li böyle görüntü, böyle manyak bir şey istiyorum ya. animasyonlu — then: Bunu kural. Basite kaçmak yok. Basit dizayn sakın yasak. — then, once more: Bu holdingin inşaatında bütün her alandaki, tamam mı, yapılacak dizaynla ilgili bir şey varsa kesinlikle basit bir şey yapılamaz. Asla. Yasak.",
-    "conditions": "Said on seeing the two first drawings of the fast hand's box (flat opaque panels, one teal and amber, one charcoal and yellow), which he refused; in the same breath he repeated that what he once said fine to is not used as his taste (already written in dxb-surface). His later sentences settle two dictated places: 'emoji' is emoji, 'Moş dizayn' is motion design. One place is not clear and is NOT written as his decision until he has said what he meant: 'Web 5.6'yı yaptıracaksınız' (read by the lead as Opus 5.6, unconfirmed). Who draws (dxb-team3/seats.json) is unchanged by this entry. Open beside it, asked of him: the core's sentence that nothing moves for decoration.",
+    "conditions": "Said on seeing the two first drawings of the fast hand's box (flat opaque panels, one teal and amber, one charcoal and yellow), which he refused; in the same breath he repeated that what he once said fine to is not used as his taste (already written in dxb-surface). His later sentences settle two dictated places: 'emoji' is emoji, 'Moş dizayn' is motion design. One place is not clear and is NOT written as his decision until he has said what he meant: 'Web 5.6'yı yaptıracaksınız' (read by the lead as Opus 5.6, unconfirmed). Who draws (dxb-team3/seats.json) is unchanged by this entry. Open beside it, asked of him: the core's sentence that nothing moves for decoration. Scope as of 2026-12-30 (quality-by-job-2026-12-30): The holding OS design direction is retained. Other orders use their own requirements.",
     "session": "Fable 5.2 session 2c696664, first-hand, 2026-12-24, dictated.",
     "where": ".claude/skills/dxb-surface/SKILL.md, His standing rulings"
   },
@@ -5488,7 +5489,7 @@
     "date": "2026-12-25",
     "what": "Use the English visual quality brief in construction and the holding, with Opus 5.6 High as primary and GPT-6.3 Astra High as the independent alternative. Integrate professional expertise into the existing foundation plan.",
     "verbatim": "Opus dedim, Office yazmış. ... Kural olarak yaz dedim. Aynen. ... Başlayabilirsin, evet. ... Senin önerilerin ok. — Yasaya yapılan her şeyi kaydet. O listeye biz sonra devam ederiz.",
-    "conditions": "His response to both proposals. Preserve replaceable seats. This commissions planning and later staged construction. It does not settle twenty office assignments, open production or change the model room decision rights. The separate WhatsApp list review remains paused for later.",
+    "conditions": "His response to both proposals. Preserve replaceable seats. This commissions planning and later staged construction. It does not settle twenty office assignments, open production or change the model room decision rights. The separate WhatsApp list review remains paused for later. Scope as of 2026-12-30 (quality-by-job-2026-12-30): The award-level brief applies to the holding OS and jobs requesting that level. The roles and checks are unchanged.",
     "session": "Codex thread 01a2a853-7973-7ef2-92e2-084d9712a610, dictated, 2026-12-25.",
     "where": ".claude/skills/dxb-surface/SKILL.md, Who draws; work/jobs/20261117-temel/PLAN.md §4.1"
   },
@@ -5522,13 +5523,6 @@
     "conditions": "Each part of the plan is tried blind, with and without, and shown to him before the next opens. No spending. The five parts and their order are the lead's proposal, put to him the same night in the message he answers.",
     "session": "Opus 5.6 session a54e59f6-60a5-4cc6-8c3b-992411bb1c5e, heard first-hand, 2026-12-28, transcript line 945.",
     "where": "work/jobs/20261228-cekim-tarzlari/PLAN.md; B43"
-  },
-  "no-shortcuts-2026-12-28": {
-    "date": "2026-12-28",
-    "what": "The CEO confirmed the quality standard presented to him and explicitly extended it to construction as well as work throughout the holding.",
-    "conditions": "Explore the creative and technical possibilities of every job in full, reject shortcuts, ordinary results and gratuitous excess, and let every choice serve quality. The confirmation covers the standard, not any individual film, change to the advertising guide or spending.",
-    "source": "Codex 01a2bd1b-868a-70b0-8627-504360d18245, request at line 449, proposed wording and explicit question at line 483, confirmation and construction scope at line 490.",
-    "where": ".claude/CLAUDE.md, The holding’s OS, beside the Ferrari standard. AGENTS.md is generated from this source."
   },
   "six-scripts-high-and-xhigh-the-client-chooses-2026-12-28": {
     "date": "2026-12-28",
@@ -5597,5 +5591,13 @@
     "conditions": "Check the original instruction and subsequent corrections. The example of a 60 percent exception concerned one session. It did not raise the shared 50 percent default. The separate proposal about checking finished work was a question.",
     "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, proposal 322, decision 329 and scope clarification 434.",
     "where": ".claude/CLAUDE.md section 1, applied by dxb-team3 and its handover procedure in both clients."
+  },
+  "quality-by-job-2026-12-30": {
+    "date": "2026-12-30",
+    "what": "Set quality expectations per job. Retain the holding's vision. Measure and verify all work.",
+    "verbatim": null,
+    "conditions": "The lead conveys the quality expectations of the particular request. This replaces the universal quality level in h6-perfection-gate-for-deliverables-2026-09-24 and first-shot-ferrari-holding-rule-2026-10-21. It scopes the design directions of 24 and 25 December to the holding OS and briefs specifying them. Complete delivery and technical verification remain required.",
+    "source": "Codex 01a2c77a-4651-79c0-9aba-d08a12cd5173, lines 1467 and 1512, options 1533, selection 1556, clarification 1584. Exact words at source.",
+    "where": ".claude/CLAUDE.md, wishes section 14, RULE #0-B, dxb-team3, dxb-4 and dxb-verify."
   }
 }

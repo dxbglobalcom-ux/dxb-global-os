@@ -1,7 +1,7 @@
 # What the CEO wants from the holding
 
 What the CEO wants from the holding and any system built for it, by subject. Each item is his wish as it stands today; his recorded words are in the approvals ledger. A new item enters only on his word.
-The purpose, the three faces, the Ferrari standard and the aliveness law stand in `.claude/CLAUDE.md` and are not repeated here.
+The purpose, the three faces, the Ferrari ambition and the aliveness law stand in `.claude/CLAUDE.md` and are not repeated here.
 
 ## 0. It is global
 
@@ -206,8 +206,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 
 ## 14. Quality and how work is built
 
-- Before anything ships it is asked whether it is perfect, whether it is logical and whether it could be better, and the answers are acted on. Small fixes are exempt.
-- Quality and intelligence are the main goal in every job, and nothing is ever superficial.
+- For the quality expectations of each job, see [the delivery check](directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md).
 - Done means real function, real data and real control, tested and evidenced. A menu, a card, a row or a mention in a plan is not done.
 - Measure, never guess; what cannot be measured is called unverified. Before something is called broken, it is checked whether a fix is already planned.
 - The author of a piece of work never approves it; small, low-risk jobs are exempt.

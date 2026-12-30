@@ -27,6 +27,8 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 ## Where we left off
 
+2026-12-30 — [Job quality](Codex/2026-12-30%20-%20Job%20quality/Summary.md) is set per request. The vision stays intact. All work remains subject to measurement and verification.
+
 2026-12-30 — [DxB 4](Codex/2026-12-30%20-%20DxB%204/Summary.md) is in the shared skill inventory for explicit selection in Claude Code and Codex. DxB 3 remains the default.
 
 2026-12-30 — [Request review](Codex/2026-12-30%20-%20Request%20review/Summary.md#authority-correction) traced an unauthorized agency transfer to an Astra relay. The installed handover check rejects it. Both clients received scoped reminder wording. Local timing and paired response tests recorded.
@@ -142,6 +144,8 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
+Job quality — The lead passes along the specific requirements of the next order.
+
 Request review — Actual screen placement and exception behavior during a live transfer remain unverified. No transfer was started for testing.
 
 DxB 4 — The separate agency design trial is using the division of work he chose. The default remains unchanged.
@@ -234,6 +238,8 @@ real product photos — the setting must belong to the product.
    <!-- CEO-OK: b64-after-the-deal-and-plan-merge-rule-2026-10-27 -->.
 
 ## Waiting on his approval
+
+- Job quality — The selected scope is recorded. The wording is available for his review.
 
 - Request review — The source check and reminder changes are ready for his review. No permanent change to the default percentage.
 

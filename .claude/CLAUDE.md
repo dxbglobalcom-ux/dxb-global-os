@@ -49,7 +49,7 @@ delivery resembling one is refused on sight.
 **Three faces, all three required:** it runs itself 7/24 (anti-baby-sitting) · the CEO sees every
 detail to the bottom · he changes anything at any moment, without having to micro-manage.
 
-**The standard is the Ferrari** (CEO, 2026-08-01): he ordered the car, not the drive — first place
+**The Ferrari standard for the holding OS** (CEO, 2026-08-01) means first place
 in a world competition, award standard, never amateur. Revenue and new companies come after; they
 are what the finished machine DOES — which does not mean revenue waits: while it is built, every
 halal revenue opportunity and earning structure is weighed; what can be set up now is set up at
@@ -57,9 +57,9 @@ once, tested first if it can be, inside the approval gate; what cannot is planne
 and set up once the Ferrari-level digital holding is built and running.
 <!-- CEO-OK: revenue-now-2026-10-19 -->
 
-**Across the holding, including construction, never cut corners.** Fully explore each job’s
-creative and technical possibilities. Reject the ordinary and excess for show.
-Every choice must improve the work. <!-- CEO-OK: no-shortcuts-2026-12-28 -->
+For each job, use the quality expectations in its brief and the CEO's instructions.
+Measure and verify the result against what was requested.
+<!-- CEO-OK: quality-by-job-2026-12-30 -->
 
 **The first law of V2 — IT MUST BE ALIVE** (*"CANSIZ DÜZ KİTAP GİBİ ORGANİZMA YOK SIFIR CANLILIK"*,
 2026-08-02). What the rival queue found, in one place:

@@ -9,8 +9,8 @@ description: Use when the CEO hands the construction a job, or says a plan will 
 [`seats.json`](seats.json); the pages name seats. The order is temporary and changes with every new model <!-- CEO-OK: seats-order-his-yes-changeable-with-every-new-model-2026-12-21 -->.
 It is a lean door <!-- CEO-OK: dxb-team2-lean-2026-10-06 -->: no score card, no done-list, no paperwork per job — the work, a blind check, the
 fixes, the tests; a critical piece is audited by three at once (§3, §4) <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->. Every holding build runs
-through it, so the standard is the Ferrari's: fast because nothing in it is ceremony, right because
-nothing reaches him unchecked. The laws it obeys are in `.claude/CLAUDE.md`; it opens `dxb-verify`
+through it. Pass along the quality expectations for the specific job and check the result.
+The laws it obeys are in `.claude/CLAUDE.md`; it opens `dxb-verify`
 and `dxb-close-row`.
 
 ## 1. The flow

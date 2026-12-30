@@ -89,12 +89,7 @@ can check, a defect he caught → sweep its class) are in
 `ceo/directives/00-CEO-DIRECTIVE-AUDIT-TWIN.md` §4. A finding is evidence, never a verdict,
 and an auditor's CONFIRMED is never an acceptance.
 
-## 6. The perfection gate — RULE #0-B
+## 6. Check the result against the job — RULE #0-B
 
-A deliverable of the holding — a piece he will use, such as the dashboard's CRM section — ships
-when a world-class specialist would sign it: the Ferrari of `.claude/CLAUDE.md`, its structure
-matching the CEO's mental model rather than the implementer's convenience. "It satisfies the spec
-row" is not a defence; the spec is the floor, this is the ceiling. Small work — a fix, a record, a
-one-line change — does not go through this gate (his word, 2026-09-24)
-<!-- CEO-OK: h6-perfection-gate-for-deliverables-2026-09-24 -->. Full text:
-`ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md`.
+Use the [quality expectations for this job](../../../ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md).
+Keep the checks above for every job, including work with no extra quality requests.
