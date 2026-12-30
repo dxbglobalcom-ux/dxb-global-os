@@ -5583,5 +5583,12 @@
     "conditions": "The CEO confirmed the distinction and explicitly authorized recording it and correcting the tools. Neither his explanation of the rule nor a failed display check grants background permission for an actual job. The location choice does not change ownership, review or the scope of work.",
     "source": "Codex 01a2bed7-7062-73d1-b10f-e3d4777cc42e, clarification at 1300, confirmation at 1326, precise question at 1344, affirmative reply at 1351.",
     "where": ".claude/skills/dxb-team3/handover.md. Both clients."
+  },
+  "agency-one-or-more-product-aspects-2026-12-30": {
+    "date": "2026-12-30",
+    "what": "B28 assesses which aspect or aspects of the product to highlight in an advertisement.",
+    "conditions": "The wording permits one or several aspects. It does not prescribe a count.",
+    "source": "Codex 01a2c43d-dc82-7063-a273-b6ef14a3cad3, correction at line 944, recording check at 973 and instruction to write at 989.",
+    "where": "board/rows/B28.md, Agency strategy."
   }
 }
