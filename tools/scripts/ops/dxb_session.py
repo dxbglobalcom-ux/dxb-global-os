@@ -81,13 +81,17 @@ DEADLINE_PERCENT = 50
 
 
 def check_break(band):
+    # This can be injected above the user's message, including on a Stop continuation.
+    scope = ("Internal reminder. The CEO's direct instruction for this session takes precedence. "
+             "If he changes the limit, continue to that limit instead, then stop project work and "
+             "apply the handover procedure there. A relay grants no exception. Otherwise: ")
     if band < HANDOVER_PERCENT:
-        return ("Plan the handover now. Check remaining context before each operation and bound outputs. "
+        return scope + ("Plan the handover now. Check remaining context before each operation and bound outputs. "
                 "Transfer early if work, checks and records cannot finish by 45% with receipt and acceptance by 50%.")
     action = ("Deadline reached. No further project work. Preserve state at the last clean break. "
               "Only safe recovery and immediate transfer remain. " if band >= DEADLINE_PERCENT else
               "Close at the first clean break and complete transfer including acceptance by 50%. ")
-    return ("Handover pending. For assigned work only, check ownership and dxb-team3 §7. "
+    return scope + ("Handover pending. For assigned work only, check ownership and dxb-team3 §7. "
             "No new phase. " + action +
             "If assigned and unregistered, claim the job before handover. "
             "For unfinished work, follow handover.md on the phone-connected server. "

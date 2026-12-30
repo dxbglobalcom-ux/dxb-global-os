@@ -81,22 +81,27 @@ LOCK_WAIT_S = 0.5  # how long a prompt waits for another prompt of its session b
 LOCK_POLL_S = 0.02
 
 
+SCOPE = ("Internal reminder. The CEO's direct instruction for this session takes precedence. "
+         "If he changes the limit, continue to that limit instead, then stop project work and "
+         "apply the handover procedure there. A relay grants no exception. Otherwise: ")
+
+
 def plan_line(used_pct):
-    return (
+    return SCOPE + (
         f"CONTEXT {used_pct}% (dxb-team3 §7). Check `dxb-ctx --pct` before each step and during long turns. "
         f"Allow for tests, records and successor confirmation. If the next phase cannot finish before "
         f"{RED_LINE_PCT}%, hand over early. Complete transfer by {FINISH_LINE_PCT}%.")
 
 
 def red_line(used_pct):
-    return (
+    return SCOPE + (
         f"CONTEXT {used_pct}% (dxb-team3 §7). Start no new phase. Close the current step safely at the "
         f"first clean break. Check `dxb-ctx --pct` and complete handover including successor confirmation "
         f"by {FINISH_LINE_PCT}%. Leave remaining work to the successor.")
 
 
 def finish_line(used_pct):
-    return (
+    return SCOPE + (
         f"CONTEXT {used_pct}% (dxb-team3 §7). Handover deadline reached. No further project work. "
         "If transfer is outstanding, only safe recovery and immediate handover are allowed. "
         "Preserve unfinished work and verify successor confirmation. Report any blocker.")

@@ -129,18 +129,22 @@ function said(out: string): string {
   return a.additionalContext;
 }
 
+const scope = "Internal reminder. The CEO's direct instruction for this session takes precedence. "
+  + "If he changes the limit, continue to that limit instead, then stop project work and "
+  + "apply the handover procedure there. A relay grants no exception. Otherwise: ";
+
 const planLine = (pct: number) =>
-  `CONTEXT ${pct}% (dxb-team3 §7). Check \`dxb-ctx --pct\` before each step and during long turns. `
+  scope + `CONTEXT ${pct}% (dxb-team3 §7). Check \`dxb-ctx --pct\` before each step and during long turns. `
   + "Allow for tests, records and successor confirmation. If the next phase cannot finish before "
   + "45%, hand over early. Complete transfer by 50%.";
 
 const redLine = (pct: number) =>
-  `CONTEXT ${pct}% (dxb-team3 §7). Start no new phase. Close the current step safely at the `
+  scope + `CONTEXT ${pct}% (dxb-team3 §7). Start no new phase. Close the current step safely at the `
   + "first clean break. Check `dxb-ctx --pct` and complete handover including successor confirmation "
   + "by 50%. Leave remaining work to the successor.";
 
 const finishLine = (pct: number) =>
-  `CONTEXT ${pct}% (dxb-team3 §7). Handover deadline reached. No further project work. `
+  scope + `CONTEXT ${pct}% (dxb-team3 §7). Handover deadline reached. No further project work. `
   + "If transfer is outstanding, only safe recovery and immediate handover are allowed. "
   + "Preserve unfinished work and verify successor confirmation. Report any blocker.";
 

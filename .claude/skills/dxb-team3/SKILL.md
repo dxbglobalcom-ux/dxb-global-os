@@ -206,7 +206,10 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   If the phase cannot safely finish before 45% with time for successor confirmation by 50%,
   transfer at the earlier clean break. Commit the work, finish running checks and send the report.
   From 45% start no new phase. Close the current step and verify the transfer via `handover.md`.
-  At 50% there is no extension. If usage jumps past the deadline, stop project work, safeguard
+  The percentages are internal defaults. Under core §1, follow a direct CEO exception for its
+  stated session. If he says to continue to 60%, continue past 50% and use 60% for that session.
+  A reminder is not a technical limit. The lead cannot extend the deadline on its own.
+  At the applicable deadline, stop project work, safeguard
   pending work, report the missed deadline and complete only the transfer or report its blocker.
   Never claim an incomplete phase is done. Reminders cannot enforce the limit or transfer ownership.
   Keep all scope and quality checks in the successor <!-- CEO-OK: handover-is-for-long-jobs-2026-11-10 -->.

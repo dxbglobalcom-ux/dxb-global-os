@@ -5281,7 +5281,7 @@
   },
   "transfer-complete-by-50-2026-12-22": {
     "date": "2026-12-22",
-    "what": "Plan ahead and complete the DXB Team3 handover by 50% of usable context. No extension to 55% or beyond.",
+    "what": "Plan ahead and complete the DXB Team3 handover by 50% of usable context. The lead cannot grant itself an extension. A direct CEO exception applies only within its stated scope (original-ceo-authority-2026-12-30).",
     "conditions": "The shared 45% closeout remains. A planning reminder at 40% supports earlier transfer. The prior latitude to run late no longer applies.",
     "source": "Astra conversation 01a29e3e-4be7-7a71-b143-8e6ed383ddb3, lines 379 and 446.",
     "where": ".claude/skills/dxb-team3/SKILL.md §7 and handover.md"
@@ -5590,5 +5590,12 @@
     "conditions": "The wording permits one or several aspects. It does not prescribe a count.",
     "source": "Codex 01a2c43d-dc82-7063-a273-b6ef14a3cad3, correction at line 944, recording check at 973 and instruction to write at 989.",
     "where": "board/rows/B28.md, Agency strategy."
+  },
+  "original-ceo-authority-2026-12-30": {
+    "date": "2026-12-30",
+    "what": "The CEO chose the first remedy, checking the original authority behind an instruction. An agent's interpretation cannot confer CEO permission. His current instruction takes precedence over internal rules, including handover reminders.",
+    "conditions": "Check the original instruction and subsequent corrections. The example of a 60 percent exception concerned one session. It did not raise the shared 50 percent default. The separate proposal about checking finished work was a question.",
+    "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, proposal 322, decision 329 and scope clarification 434.",
+    "where": ".claude/CLAUDE.md section 1, applied by dxb-team3 and its handover procedure in both clients."
   }
 }

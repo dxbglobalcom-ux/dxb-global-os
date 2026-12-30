@@ -29,6 +29,8 @@ not here. What is accepted is read from `ceo/ceo-approvals.json`, never from mem
 
 2026-12-30 — [DxB 4](Codex/2026-12-30%20-%20DxB%204/Summary.md) is in the shared skill inventory for explicit selection in Claude Code and Codex. DxB 3 remains the default.
 
+2026-12-30 — [Request review](Codex/2026-12-30%20-%20Request%20review/Summary.md#authority-correction) traced an unauthorized agency transfer to an Astra relay. The installed handover check rejects it. Both clients received scoped reminder wording. Local timing and paired response tests recorded.
+
 2026-12-30 — B43. [Private agency trial](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md) tested typed orders, compared 180 proposals and preserved six film studies. He rejected the initial screen. Opus delivered the [lighting module](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md#morning-checks). Astra checked the [new glass and light](Codex/2026-12-30%20-%20Advertising%20format%20trial/Agency.md#design-review) on the Opus entry and proposals. The earlier order records are intact. The same lead held the work after checking the source of the transfer request. [Form and tone trial](Codex/2026-12-30%20-%20Advertising%20format%20trial/Summary.md) tested and reviewed in separate private writer rooms. The original dialogue exercise stayed intact. The production guide is unchanged. [Phone launch trial](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#phone-launch-trial) made privately with a fictional order. The Opus writer chose its own references. He enjoyed the script and raised a pronunciation question and later noted it could fit the character. [Format review](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#format-review). [Box performance trial](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#box-performance-trial) was judged flat. The [Opus box trial](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#opus-box-trial) uses the original idea, a working guide copy and Attım recipe, with Astra directing VoxCPM2. He especially liked the rewrite. [Writing inputs preserved](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#writing-preservation). Group 17, item 3. [Original creative inputs and independent copy](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#original-creative-writing-inputs) preserved. He likes the ideas in Dublajlı olsun and Üstü Sizde Kalsın. He found the latter’s delivery flat and the advertising lost in the later dialogue trials. [Revised Nuri trial brief](jobs/20261229-senaryo-tarifi/tarif.md) for a single client reading example. The [18 original scripts](jobs/20261229-senaryo-tarifi/README.md) remain unselected. No guide change. [ElevenLabs versions of the earlier PDF trio](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#elevenlabs-trio) are in player group 15. [VoxCPM2 references](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#two-voxcpm2-references) preserved and both edits reproduced. [Writing and performance provenance](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#writing-and-performance-provenance) checked across all three engines.
 
 2026-12-29 — B43. He found the cobbler preview unsuitable in speech and acting. He preferred the new script but rejected its voice performance. He preferred the third of the three performances. He heard the three engines. The [six direction tests](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#direction-test) are in DxB Ses Çalar. Two [Fish comparisons](Codex/2026-12-29%20-%20Dialogue%20trial/Summary.md#fish-comparison) of the bell film are in DxB Ses Çalar. ORIEL music C was a preference for this one watch.
@@ -140,6 +142,8 @@ Earlier days: `.planning/STATE-ARCHIVE.md` § "Moved out of STATE.md on 2026-11-
 
 ## Next
 
+Request review — Actual screen placement and exception behavior during a live transfer remain unverified. No transfer was started for testing.
+
 DxB 4 — The separate agency design trial is using the division of work he chose. The default remains unchanged.
 
 B43, scripts and voices — Resolve the placement of the lead before the next transfer. Then finish the private agency design review, check the two writers at work and the playing plan against the saved events, and show him the complete first look. The Opus deputy holds the brief and a separate Opus High engineer the whole design. Astra manages and verifies. The full study, order and revision checks follow the design decision. The private form and tone comparison is recorded. Any adoption awaits a separate decision. The independent camera work remains with its owner. The earlier isolated guide-access comparison is a different, unrun input. The original dialogue exercise remains separate from the production guide.
@@ -230,6 +234,8 @@ real product photos — the setting must belong to the product.
    <!-- CEO-OK: b64-after-the-deal-and-plan-merge-rule-2026-10-27 -->.
 
 ## Waiting on his approval
+
+- Request review — The source check and reminder changes are ready for his review. No permanent change to the default percentage.
 
 - DxB 4 — Any replacement of DxB 3 awaits his decision after trials.
 

@@ -14,6 +14,23 @@ from dxb_session import main
 
 
 class HandoverCases:
+    def test_direct_exception_precedes_defaults_even_on_repeated_and_stop_prompts(self):
+        self.run_job("claim", self.a, paths=["work/example"])
+        for pct in (40, 45, 50, 55, 60):
+            self.footer.write_text(json.dumps({"used_pct": pct}))
+            for event in ("PostToolUse", "UserPromptSubmit", "Stop"):
+                if pct == 40 and event != "PostToolUse":
+                    continue
+                hint = self.event(self.a, event, prompt="Continue to 60% for this session.",
+                                  stop_hook_active=False)
+                with self.subTest(pct=pct, event=event):
+                    scope, sep, default = hint.partition("Otherwise: ")
+                    self.assertTrue(sep)
+                    self.assertIn("direct instruction for this session takes precedence", scope)
+                    self.assertIn("continue to that limit", scope)
+                    self.assertIn("A relay grants no exception", scope)
+                    if pct >= 50:
+                        self.assertIn("Deadline reached", default)
     @patch("dxb_session.apply_turn", return_value=True)
     def test_project_pointers_reach_both_seats(self, _change):
         with patch("dxb_session.project_references", return_value="work/Codex/report") as lookup:
