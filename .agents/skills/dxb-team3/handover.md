@@ -60,9 +60,9 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    one uninterrupted turn. If another message, a note edit or a concurrent commit
    changes the references, pause the offer, refresh, review and seal again. Give the
    same recipient the new digest and repeat the review before proceeding.
-4. In VS Code, launch `~/.local/bin/dxb-astra-placement open new LEVEL` in a fresh editor terminal in
-   the same group. For an existing thread without the ID in its title, use the same helper with
-   `open UUID` to reconnect it. Keep the pair in the active group. For an authorized background
+4. Follow [Claude to Claude](#claude-to-claude) for the note, fresh terminal and reply.
+   For Astra, launch `~/.local/bin/dxb-astra-placement open new LEVEL` once in VS Code.
+   Check only the new terminal's placement. For an authorized background
    transfer, use a persistent background terminal on the same managed server without touching the
    desktop. Select the assigned effort, including Persistent when assigned, before the first prompt.
    Check the exact thread on the connected server with `thread/read` and compare the model, effort and checkout to the new terminal. A launch with the effort flag alone can start a local session. If the route or choice is wrong, correct it
