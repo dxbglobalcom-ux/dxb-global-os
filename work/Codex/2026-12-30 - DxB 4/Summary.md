@@ -1,5 +1,13 @@
 # DxB 4 — an explicit choice for one job
 
+## Current effort settings · 31 December
+
+The CEO confirmed the change in 01a2c95e, lines 1584–1602. The [shared skill](../../../.claude/skills/dxb-4/SKILL.md#effort-by-task) holds the current levels for both clients. The original launch settings below are historical. The [private comparison](../2026-12-30%20-%20Agency%20production%20comparison/Summary.md#graphite-and-sand--31-december) preceded this change.
+
+Checks on the update: mirror comparison passed. The ledger, opening and records checks passed. The seat, opening and continuity suites passed 51 tests. Both skill copies matched the approved task levels, including production retries. Live switching across the new task boundaries remains untested.
+
+## Original scope · 30 December
+
 The CEO requested a shared skill available on demand in Claude Code and Codex. Source conversation 01a2c4ab-f9e9-7db1-9c2a-4fbdb1a0927f, lines 928, 944, 984, 1030, 1092, 1122, 1149, 1180, 1278–1387, 1464, 1475, 1503, 1914 and 1934. The later corrections give the deputy the engineer's level and Astra the deputy's level. Future use and any change of default are separate decisions.
 
 ## Delivered

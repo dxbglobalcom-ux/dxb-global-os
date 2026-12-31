@@ -30,7 +30,7 @@ or commission the job twice.
 
 ## 2. Enter from either client
 
-Astra is the single general manager. Check the actual client, model, effort, job status,
+Astra leads at Persistent throughout DxB 4. Verify the actual client, model, effort, job status,
 writers, paths and bench before assigning anything. Keep the existing owner until a verified
 transfer. Use [continuity.md](../dxb-team3/continuity.md) for claims, checks and handoffs.
 
@@ -62,8 +62,8 @@ A skill lookup or a question never starts a thread.
    Confirm that the job has no owner. If an assigned thread exists for the job, verify its ID
    and continue at step 3. Do not select an unrelated thread by recency.
 2. Read the Astra model ID for a new job from the first field of
-   `node tools/scripts/governance/seats.mjs value lead --lead astra`. Take the lead's level from the
-   CEO's explicit choice, otherwise from [effort.md](../dxb-team3/effort.md). Connect to the managed
+   `node tools/scripts/governance/seats.mjs value lead --lead astra`. Set the lead's effort to `persistent`.
+   Connect to the managed
    app-server at `~/.codex/app-server-control/app-server-control.sock` with the installed local
    Unix-socket WebSocket client as in `tools/scripts/ops/dxb_standby.py`. Send `initialize`, then `initialized`, then `thread/start` with
    the resolved `model`, the absolute checkout as `cwd` and the chosen lead level in
@@ -94,22 +94,28 @@ second lead to work around it. If the server or Astra is unavailable, use DxB 3 
 One deputy holds the job. Independent pieces may each have their own engineer, under the parallel work
 rules in DxB 3 §3.
 
-### Two separate effort decisions
+### Effort by task
 
-**Astra chooses the Opus deputy's effort — High or XHigh — according to the difficulty of the job.**
-Set it before opening the deputy. The deputy does not choose its own effort.
-The lead's personal setting, including Persistent, is a separate matter.
-Use the explicitly selected levels in §3 for production instead of the DxB 3 fixed levels.
+<!-- CEO-OK: dxb4-effort-by-task-2026-12-31 -->
+Astra manages at **Persistent**, including entry from Claude Code, resumption and handover.
+Check both the saved setting and the actual turn. Apply this setting only to a DxB 4 lead.
 
-**The Opus deputy chooses the engineer and the engineer's effort** for each piece from the table
-below. Neither Astra nor a fixed seat preset selects this level. A change to the deputy's effort
-does not change any engineer's effort, or vice versa.
+The Opus deputy uses **XHigh only while writing the detailed production brief**.
+Use **High** for every other deputy duty, including any planning, engineer selection,
+dispatch, supervision, review and correction instructions. End the writing turn when the
+brief is ready. Carry the completed brief unchanged into the High turn. Do not select or
+launch the engineer, inspect a delivery or direct a fix in the XHigh turn.
+When no separate planning is needed the deputy can start with the detailed brief.
+
+The deputy chooses the engineer and **Medium or High** for production according to the
+difficulty of the piece. This applies to fixes and retries too. These settings replace
+the DxB 3 production defaults for this workflow. Independent checks keep their own seats.
 
 | Difficulty | Engineer | Level, chosen by the deputy |
 |---|---|---|
 | Easy | Sonnet | Medium or High |
 | Ordinary | Opus | Medium or High |
-| Hard (DxB 3 Critical) | Opus | High or XHigh |
+| Hard (DxB 3 Critical) | Opus | Medium or High |
 
 The deputy assesses the work, selects the engineer and chooses the level in the applicable row.
 Astra independently sets the required checks under DxB 3 §3 and audit.md §4. It has the final
@@ -117,7 +123,7 @@ call on risk and can raise the review weight. No one can waive a mandatory floor
 and approval gates require Critical checks. Apply all exclusions from light work. Where the
 assessment changes the applicable row, return that fact to the deputy for a valid selection.
 A risk finding is not an effort recommendation. The deputy cannot reduce review depth.
-Hard work at High still gets every Critical check. High effort alone never sets the review weight.
+Hard work at either production level still gets every Critical check.
 
 ## 4. From request to delivery
 
@@ -130,21 +136,18 @@ Hard work at High still gets every Critical check. High effort alone never sets 
    unclear, check the source under DxB 3 §1. Add no methods, style, technical choices, examples
    or quotas of your own, and leave the detailed production prompt to the deputy. Pass every later correction to the deputy
    promptly. Never let a superseded brief reach an engineer.
-2. **Open the deputy before planning.** Astra starts a distinct Opus deputy at the level
-   it chose in §3, with the intent, this skill and the deputy role. Where a plan is required,
-   the deputy first supplies its technical
-   approach. Astra assembles the single plan under [plan.md](../dxb-team3/plan.md). Astra checks the approach against
+2. **Open the Opus deputy.** When a plan is required, the deputy first supplies the technical
+   approach at High. Otherwise proceed to the detailed brief in step 3.
+   Astra assembles the single plan under [plan.md](../dxb-team3/plan.md). Astra checks the approach against
    the request and sources, returns any gap to the deputy, arranges the required
    independent pre-review for money, security or approval gates, signs and presents it once.
    No project changes before the CEO's yes where a plan is required. Keep light work light.
    Follow [dxb-surface](../dxb-surface/SKILL.md) for visible work. Keep both design eyes,
    independent tests, readers and auditors in their existing roles.
-3. **Opus prepares the work.** The same deputy now prepares production from the approved
-   plan, or from the conveyed intent where no plan is required.
-   Apply [effort.md](../dxb-team3/effort.md) to the unchanged roles. For the two production
-   choices, §3 replaces inherited fixed levels and brief-writing defaults. The deputy arranges pieces at
-   real seams, writes each complete working brief under [hands.md](../dxb-team3/hands.md)
-   and the shared brief rules, and conveys it to a separate engineer. Keep the engineer free
+3. **Opus prepares the work.** The deputy writes each detailed working brief at XHigh under
+   [hands.md](../dxb-team3/hands.md), using the approved plan or the conveyed intent.
+   At High the deputy selects the engineer and effort from §3 and sends the unchanged brief.
+   Keep the engineer free
    to solve the task. Include the relevant inputs, the CEO's own choices unchanged,
    required checks and actual constraints.
    The deputy reviews delivery, owns follow-ups and preserves the same coupled piece through fixes.
@@ -176,8 +179,8 @@ run owner-only commands or impersonate the lead.
   deputy. Never infer a level from quota, an agent preset or an example. Never change the roster.
 - Use an available launch mechanism that honors the selection. For a fresh local worker the
   existing CLI form is `claude -p --model "$model" --effort "$effort" < "$brief"` with the
-  verified model, level and private file. For the deputy use Astra's selected level and the
-  intent. For the engineer use the deputy's selected level and unchanged working brief.
+  verified model, level and private file. For the deputy use the task level in §3 on each invocation,
+  including a resume. For the engineer use the deputy's selected level and unchanged working brief.
   Use the lowercase CLI argument for the chosen level. Never fall back to a preset when it
   differs from the choice. Keep distinct session IDs and do not pass through a lead's identity.
   Before starting, a hand knows it is a worker rather than the job owner. Its output returns to
@@ -217,10 +220,9 @@ Keep the coupled piece with its engineer under the reuse rules in
 [hands.md](../dxb-team3/hands.md). The deputy runs the path below, which replaces that page's
 sequence of an XHigh retry, the step-up maker and then the lead.
 
-1. Find the cause from the evidence. The deputy corrects the brief or inputs where needed.
-   The same engineer retries once. The deputy chooses within the row, using the higher option
-   when a stronger attempt is needed. A High Ordinary attempt can retry at High with the cause
-   addressed. Never force XHigh outside the Hard row.
+1. At High the deputy identifies the cause from the evidence and corrects inputs or issues
+   correction instructions. The same engineer retries once at Medium or High as selected by
+   the deputy. A failed High attempt may retry at High with the cause addressed.
 2. If that fails, the deputy handles the DxB 3 step-up within the row. Transfer the whole
    piece once to a fresh engineer chosen by the deputy within that band, with the original
    request, brief, contract, work, tests and failure evidence.
@@ -253,7 +255,7 @@ A stop applies to the whole assignment, including outstanding hands. Confirm wha
 Preserve partial work and never repeat an uncertain effect.
 
 At transfer include the source of the CEO's choice for this job, the latest intent, deputy's brief
-and selection, worker identities, evidence and unresolved gaps. The successor checks the originals,
-opens DxB 3 and this page, verifies ownership and resumes only this job. Preserve the deputy and
+and selection, current task and effort, worker identities, evidence and unresolved gaps. The successor checks the originals,
+opens DxB 3 and this page, verifies ownership and resumes only this job. Recheck the task levels in §3 before resuming. Preserve the deputy and
 engineer's continuity under the same reuse rules. A fresh worker inherits its whole coupled piece
 without the lead rewriting the brief. A later selection by the CEO always governs.

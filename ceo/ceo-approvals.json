@@ -5620,5 +5620,12 @@
     "conditions": "Codex only in DxB Global OS. No new approval stages or changes to Claude Code.",
     "source": "Codex 01a2c795-c584-7c01-b785-81721a7ff660, proposal 2703, instruction to apply and commit 2718.",
     "where": "~/.codex/AGENTS.md, Visible lead. Workstation commit 12761c5, codex-workspace.md."
+  },
+  "dxb4-effort-by-task-2026-12-31": {
+    "date": "2026-12-31",
+    "what": "Set DxB 4 effort by task. Astra manages at Persistent. The Opus deputy writes the detailed brief at XHigh and handles all other work at High. The deputy chooses Medium or High for production by difficulty.",
+    "conditions": "Applies to DxB 4 in both clients. DxB 3 remains the default. The change concerns the lead, deputy and production engineer.",
+    "source": "Codex 01a2c95e-c87d-7ef3-ab87-fac73051d34f, lines 1584, 1593 and 1602. Exact words at source.",
+    "where": ".claude/skills/dxb-4/SKILL.md, sections 2 to 7."
   }
 }
