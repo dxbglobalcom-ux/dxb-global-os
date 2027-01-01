@@ -1,0 +1,5 @@
+# Five YouTube links and the Astra window
+
+The CEO requested the 500000 nominal trial and a quiet team review against the holding and the open board. Both user and project TOML have only the window value changed. Managed config/read showed 500000 in both directories. Two read-only codex exec smoke tests outside and inside the repo completed, with token_count model_context_window 475000 each. Existing thread retained 250000 after reload. Handover percentages unchanged. No live transfer tested.
+
+The five URLs and recommendations are in [Excel-turbo](../../../library/watch-links/2026-10-08-whatsapp/turbo/Excel-turbo.xlsx), 1 January tab. Original tabs compared equal via openpyxl, all five source links verified and desktop copy matched. Initial Chrome transcript retrieval coincided with three playing tabs. All five were confirmed paused. Analysis used Watch Links local timed transcripts, original-language subtitle retry, silent cut sheets and selected frames. No new customer contact, installation or production. Evidence directory outside Git ends in watch-20270101.IIhKJtma. Review the H7 product destination check first. No pilot started.
